@@ -1,0 +1,137 @@
+package ru.sfedu.syntara.domain.model
+
+import androidx.compose.runtime.Immutable
+
+/**
+ * Mastery status of a vocabulary flashcard as specified in the technical specification.
+ */
+enum class LearningStatus(val titleRu: String) {
+    NEW("Новое"),
+    LEARNING("На изучении"),
+    LEARNED("Выучено")
+}
+
+/**
+ * Supported interactive training and assessment modes.
+ */
+enum class TrainingMode(val titleRu: String, val subtitleRu: String) {
+    FLASHCARDS("Флэш-карточки", "3D-переворот и оценка знания"),
+    MULTIPLE_CHOICE("Выбор перевода", "Выбери верный вариант из 4"),
+    WORD_BUILDER("Сбор слова", "Составь английское слово из букв"),
+    MATCH_PAIRS("Сопоставление пар", "Соедини слова с переводами"),
+    CONTROL_TEST("Контрольный тест", "Итоговая проверка и оценка")
+}
+
+/**
+ * Application color theme preference.
+ */
+enum class ThemePreference(val titleRu: String) {
+    SYSTEM("Системная"),
+    LIGHT("Светлая"),
+    DARK("Тёмная")
+}
+
+@Immutable
+data class Deck(
+    val id: Long = 0L,
+    val title: String,
+    val description: String,
+    val levelTag: String,
+    val iconKey: String,
+    val accentHex: Long,
+    val isBuiltIn: Boolean = false,
+    val createdAt: Long = System.currentTimeMillis()
+)
+
+@Immutable
+data class DeckWithStats(
+    val deck: Deck,
+    val totalCards: Int,
+    val learnedCards: Int,
+    val learningCards: Int,
+    val newCards: Int,
+    val dueCards: Int
+) {
+    val progress: Float
+        get() = if (totalCards == 0) 0f else learnedCards.toFloat() / totalCards.toFloat()
+}
+
+@Immutable
+data class WordCard(
+    val id: Long = 0L,
+    val deckId: Long,
+    val english: String,
+    val transcription: String,
+    val russian: String,
+    val exampleEn: String,
+    val exampleRu: String,
+    val partOfSpeech: String,
+    val status: LearningStatus = LearningStatus.NEW,
+    val repetitions: Int = 0,
+    val easeFactor: Float = 2.5f,
+    val intervalDays: Int = 0,
+    val nextReviewAt: Long = 0L,
+    val correctCount: Int = 0,
+    val wrongCount: Int = 0,
+    val createdAt: Long = System.currentTimeMillis()
+)
+
+@Immutable
+data class TrainingSession(
+    val id: Long = 0L,
+    val deckId: Long?,
+    val deckTitle: String,
+    val mode: TrainingMode,
+    val totalQuestions: Int,
+    val correctAnswers: Int,
+    val durationSeconds: Int,
+    val completedAt: Long = System.currentTimeMillis()
+) {
+    val accuracyPercent: Int
+        get() = if (totalQuestions == 0) 0 else ((correctAnswers * 100f) / totalQuestions).toInt()
+}
+
+@Immutable
+data class DailyActivity(
+    val dateKey: String, // yyyy-MM-dd
+    val wordsReviewed: Int,
+    val sessionsCount: Int,
+    val correctAnswers: Int,
+    val totalAnswers: Int
+)
+
+@Immutable
+data class GrammarExample(
+    val english: String,
+    val russian: String
+)
+
+@Immutable
+data class GrammarTopic(
+    val id: String,
+    val category: String,
+    val level: String,
+    val title: String,
+    val summary: String,
+    val formula: String,
+    val explanation: String,
+    val keyRules: List<String>,
+    val examples: List<GrammarExample>,
+    val commonMistake: String? = null,
+    val isBookmarked: Boolean = false
+)
+
+@Immutable
+data class ProgressOverview(
+    val totalWords: Int = 0,
+    val learnedWords: Int = 0,
+    val learningWords: Int = 0,
+    val newWords: Int = 0,
+    val dueForReviewCount: Int = 0,
+    val totalSessions: Int = 0,
+    val overallAccuracyPercent: Int = 0,
+    val currentStreakDays: Int = 0,
+    val bestStreakDays: Int = 0,
+    val todayReviewedWords: Int = 0,
+    val dailyGoalWords: Int = 15
+)
