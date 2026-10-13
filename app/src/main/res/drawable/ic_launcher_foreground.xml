@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Stacked flashcard back layer -->
+    <path
+        android:fillColor="#4DD0C8"
+        android:fillAlpha="0.85"
+        android:pathData="M34,30 L74,26 C77.3,25.7 80.2,28.1 80.5,31.4 L84,65 C84.3,68.3 81.9,71.2 78.6,71.5 L38.6,75.5 C35.3,75.8 32.4,73.4 32.1,70.1 L28.6,36.5 C28.3,33.2 30.7,30.3 34,30 Z" />
+    <!-- Front flashcard -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M30,34 L70,34 C73.3,34 76,36.7 76,40 L76,74 C76,77.3 73.3,80 70,80 L30,80 C26.7,80 24,77.3 24,74 L24,40 C24,36.7 26.7,34 30,34 Z" />
+    <!-- Stylized "L" + accent spark -->
+    <path
+        android:fillColor="#0D7377"
+        android:pathData="M37,46 L44,46 L44,64 L57,64 L57,70 L37,70 Z" />
+    <path
+        android:fillColor="#D95D39"
+        android:pathData="M61,44 L63.2,49.8 L69,52 L63.2,54.2 L61,60 L58.8,54.2 L53,52 L58.8,49.8 Z" />
+</vector>
