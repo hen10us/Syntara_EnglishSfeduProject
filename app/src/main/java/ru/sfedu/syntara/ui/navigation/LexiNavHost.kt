@@ -15,17 +15,27 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
 import androidx.navigation.navDeepLink
+import ru.sfedu.syntara.di.AppContainer
 import ru.sfedu.syntara.ui.components.EmptyStateCard
+import ru.sfedu.syntara.ui.screens.dictionary.DeckDetailScreen
+import ru.sfedu.syntara.ui.screens.dictionary.DeckDetailViewModel
+import ru.sfedu.syntara.ui.screens.dictionary.DictionaryScreen
+import ru.sfedu.syntara.ui.screens.dictionary.DictionaryViewModel
+import ru.sfedu.syntara.ui.screens.home.HomeScreen
+import ru.sfedu.syntara.ui.screens.home.HomeViewModel
 
 @Composable
-fun SyntaraScaffold() {
+fun SyntaraScaffold(container: AppContainer) {
     val navController = rememberNavController()
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentDestination = backStackEntry?.destination
@@ -90,32 +100,109 @@ fun SyntaraScaffold() {
                 route = LexiRoute.Home.route,
                 deepLinks = listOf(navDeepLink { uriPattern = "syntara://home" })
             ) {
-                ScreenStub(title = "Главная", subtitle = "Панель обучения и ударный режим")
+                val vm: HomeViewModel = viewModel(factory = HomeViewModel.factory(container.repository))
+                HomeScreen(
+                    viewModel = vm,
+                    onOpenDeck = { deckId -> navController.navigate(LexiRoute.DeckDetail.createRoute(deckId)) },
+                    onStartTraining = { mode, deckId -> navController.navigate(LexiRoute.trainingRoute(mode, deckId)) },
+                    onOpenDictionary = {
+                        navController.navigate(LexiRoute.Dictionary.route) {
+                            popUpTo(navController.graph.findStartDestination().id) { saveState = true }
+                            launchSingleTop = true
+                            restoreState = true
+                        }
+                    },
+                    onOpenProfile = {
+                        navController.navigate(LexiRoute.Profile.route) {
+                            popUpTo(navController.graph.findStartDestination().id) { saveState = true }
+                            launchSingleTop = true
+                            restoreState = true
+                        }
+                    }
+                )
             }
+
             composable(
                 route = LexiRoute.Dictionary.route,
                 deepLinks = listOf(navDeepLink { uriPattern = "syntara://dictionary" })
             ) {
-                ScreenStub(title = "Словарь", subtitle = "Тематические колоды и пользовательские карточки")
+                val vm: DictionaryViewModel = viewModel(factory = DictionaryViewModel.factory(container.repository))
+                DictionaryScreen(
+                    viewModel = vm,
+                    onOpenDeck = { deckId -> navController.navigate(LexiRoute.DeckDetail.createRoute(deckId)) }
+                )
             }
+
+            composable(
+                route = LexiRoute.DeckDetail.route,
+                arguments = listOf(navArgument("deckId") { type = NavType.LongType }),
+                deepLinks = listOf(navDeepLink { uriPattern = "syntara://deck/{deckId}" })
+            ) { entry ->
+                val deckId = entry.arguments?.getLong("deckId") ?: return@composable
+                val vm: DeckDetailViewModel = viewModel(
+                    factory = DeckDetailViewModel.factory(deckId, container.repository)
+                )
+                DeckDetailScreen(
+                    viewModel = vm,
+                    onBack = { navController.popBackStack() },
+                    onStartTraining = { mode, id -> navController.navigate(LexiRoute.trainingRoute(mode, id)) }
+                )
+            }
+
+            composable(
+                route = LexiRoute.Flashcards.route,
+                arguments = listOf(navArgument("deckId") { type = NavType.LongType })
+            ) {
+                ScreenPlaceholder("Флэш-карточки", "Модуль тренировок подключается на этапе 5")
+            }
+
+            composable(
+                route = LexiRoute.MultipleChoice.route,
+                arguments = listOf(navArgument("deckId") { type = NavType.LongType })
+            ) {
+                ScreenPlaceholder("Выбор перевода", "Модуль тренировок подключается на этапе 6")
+            }
+
+            composable(
+                route = LexiRoute.WordBuilder.route,
+                arguments = listOf(navArgument("deckId") { type = NavType.LongType })
+            ) {
+                ScreenPlaceholder("Сбор слова", "Модуль тренировок подключается на этапе 6")
+            }
+
+            composable(
+                route = LexiRoute.MatchPairs.route,
+                arguments = listOf(navArgument("deckId") { type = NavType.LongType })
+            ) {
+                ScreenPlaceholder("Сопоставление пар", "Модуль тренировок подключается на этапе 6")
+            }
+
+            composable(
+                route = LexiRoute.ControlTest.route,
+                arguments = listOf(navArgument("deckId") { type = NavType.LongType })
+            ) {
+                ScreenPlaceholder("Контрольный тест", "Модуль тестирования подключается на этапе 7")
+            }
+
             composable(
                 route = LexiRoute.Grammar.route,
                 deepLinks = listOf(navDeepLink { uriPattern = "syntara://grammar" })
             ) {
-                ScreenStub(title = "Справочник", subtitle = "Правила грамматики и полезные фразы")
+                ScreenPlaceholder("Справочник", "Справочник грамматики подключается на этапе 8")
             }
+
             composable(
                 route = LexiRoute.Profile.route,
                 deepLinks = listOf(navDeepLink { uriPattern = "syntara://profile" })
             ) {
-                ScreenStub(title = "Профиль", subtitle = "Статистика, графики и настройки")
+                ScreenPlaceholder("Профиль и аналитика", "Графики и статистика подключаются на этапе 8")
             }
         }
     }
 }
 
 @Composable
-private fun ScreenStub(title: String, subtitle: String) {
+private fun ScreenPlaceholder(title: String, subtitle: String) {
     Box(
         modifier = Modifier
             .fillMaxSize()
