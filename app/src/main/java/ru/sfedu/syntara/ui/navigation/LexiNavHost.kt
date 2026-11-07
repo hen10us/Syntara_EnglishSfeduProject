@@ -33,6 +33,8 @@ import ru.sfedu.syntara.ui.screens.dictionary.DictionaryScreen
 import ru.sfedu.syntara.ui.screens.dictionary.DictionaryViewModel
 import ru.sfedu.syntara.ui.screens.home.HomeScreen
 import ru.sfedu.syntara.ui.screens.home.HomeViewModel
+import ru.sfedu.syntara.ui.screens.training.FlashcardsScreen
+import ru.sfedu.syntara.ui.screens.training.FlashcardsViewModel
 
 @Composable
 fun SyntaraScaffold(container: AppContainer) {
@@ -152,8 +154,15 @@ fun SyntaraScaffold(container: AppContainer) {
             composable(
                 route = LexiRoute.Flashcards.route,
                 arguments = listOf(navArgument("deckId") { type = NavType.LongType })
-            ) {
-                ScreenPlaceholder("Флэш-карточки", "Модуль тренировок подключается на этапе 5")
+            ) { entry ->
+                val deckId = entry.arguments?.getLong("deckId") ?: -1L
+                val vm: FlashcardsViewModel = viewModel(
+                    factory = FlashcardsViewModel.factory(deckId, container.repository)
+                )
+                FlashcardsScreen(
+                    viewModel = vm,
+                    onBack = { navController.popBackStack() }
+                )
             }
 
             composable(

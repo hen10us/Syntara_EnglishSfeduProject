@@ -1,0 +1,128 @@
+package ru.sfedu.syntara.ui.screens.training
+
+import androidx.compose.runtime.Immutable
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import ru.sfedu.syntara.data.repository.SyntaraRepository
+import ru.sfedu.syntara.domain.engine.ReviewOutcome
+import ru.sfedu.syntara.domain.engine.SpacedRepetitionEngine
+import ru.sfedu.syntara.domain.model.TrainingMode
+import ru.sfedu.syntara.domain.model.WordCard
+
+@Immutable
+data class FlashcardsUiState(
+    val isLoading: Boolean = true,
+    val deckTitle: String = "Повторение",
+    val cards: List<WordCard> = emptyList(),
+    val currentIndex: Int = 0,
+    val isFlipped: Boolean = false,
+    val knownCount: Int = 0,
+    val reviewAgainCount: Int = 0,
+    val isCompleted: Boolean = false,
+    val durationSeconds: Int = 0
+) {
+    val currentCard: WordCard? get() = cards.getOrNull(currentIndex)
+    val progress: Float get() = if (cards.isEmpty()) 0f else currentIndex.toFloat() / cards.size.toFloat()
+}
+
+class FlashcardsViewModel(
+    private val deckId: Long,
+    private val repository: SyntaraRepository
+) : ViewModel() {
+
+    private val _uiState = MutableStateFlow(FlashcardsUiState())
+    val uiState: StateFlow<FlashcardsUiState> = _uiState.asStateFlow()
+
+    private val updatedCards = mutableListOf<WordCard>()
+    private var startedAtMillis: Long = System.currentTimeMillis()
+
+    init {
+        loadSession()
+    }
+
+    fun loadSession() {
+        viewModelScope.launch {
+            _uiState.value = FlashcardsUiState(isLoading = true)
+            updatedCards.clear()
+            startedAtMillis = System.currentTimeMillis()
+
+            val deckTitle = if (deckId > 0L) {
+                repository.getDeckById(deckId)?.title ?: "Колода"
+            } else {
+                "Слова на повторение"
+            }
+            val rawCards = repository.getCardsForTraining(deckId)
+            val prioritized = SpacedRepetitionEngine.prioritizeForSession(rawCards, maxCount = 12)
+
+            _uiState.value = FlashcardsUiState(
+                isLoading = false,
+                deckTitle = deckTitle,
+                cards = prioritized
+            )
+        }
+    }
+
+    fun toggleFlip() {
+        _uiState.update { it.copy(isFlipped = !it.isFlipped) }
+    }
+
+    fun submitAnswer(knowsWord: Boolean) {
+        val state = _uiState.value
+        val card = state.currentCard ?: return
+        val outcome = if (knowsWord) ReviewOutcome.GOOD else ReviewOutcome.AGAIN
+        val updated = SpacedRepetitionEngine.applyReview(card, outcome)
+        updatedCards.add(updated)
+
+        val nextKnown = state.knownCount + if (knowsWord) 1 else 0
+        val nextAgain = state.reviewAgainCount + if (knowsWord) 0 else 1
+        val nextIndex = state.currentIndex + 1
+
+        if (nextIndex >= state.cards.size) {
+            val elapsed = ((System.currentTimeMillis() - startedAtMillis) / 1000L).toInt().coerceAtLeast(1)
+            _uiState.update {
+                it.copy(
+                    currentIndex = nextIndex,
+                    isFlipped = false,
+                    knownCount = nextKnown,
+                    reviewAgainCount = nextAgain,
+                    isCompleted = true,
+                    durationSeconds = elapsed
+                )
+            }
+            viewModelScope.launch {
+                repository.recordCompletedSession(
+                    deckId = deckId.takeIf { it > 0L },
+                    deckTitle = state.deckTitle,
+                    mode = TrainingMode.FLASHCARDS,
+                    totalQuestions = state.cards.size,
+                    correctAnswers = nextKnown,
+                    durationSeconds = elapsed,
+                    updatedCards = updatedCards.toList()
+                )
+            }
+        } else {
+            _uiState.update {
+                it.copy(
+                    currentIndex = nextIndex,
+                    isFlipped = false,
+                    knownCount = nextKnown,
+                    reviewAgainCount = nextAgain
+                )
+            }
+        }
+    }
+
+    companion object {
+        fun factory(deckId: Long, repository: SyntaraRepository) = object : ViewModelProvider.Factory {
+            @Suppress("UNCHECKED_CAST")
+            override fun <T : ViewModel> create(modelClass: Class<T>): T =
+                FlashcardsViewModel(deckId, repository) as T
+        }
+    }
+}
