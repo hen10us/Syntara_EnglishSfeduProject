@@ -33,6 +33,14 @@ import ru.sfedu.syntara.ui.screens.dictionary.DictionaryScreen
 import ru.sfedu.syntara.ui.screens.dictionary.DictionaryViewModel
 import ru.sfedu.syntara.ui.screens.home.HomeScreen
 import ru.sfedu.syntara.ui.screens.home.HomeViewModel
+import ru.sfedu.syntara.ui.screens.training.FlashcardsScreen
+import ru.sfedu.syntara.ui.screens.training.FlashcardsViewModel
+import ru.sfedu.syntara.ui.screens.training.MatchPairsScreen
+import ru.sfedu.syntara.ui.screens.training.MatchPairsViewModel
+import ru.sfedu.syntara.ui.screens.training.MultipleChoiceScreen
+import ru.sfedu.syntara.ui.screens.training.MultipleChoiceViewModel
+import ru.sfedu.syntara.ui.screens.training.WordBuilderScreen
+import ru.sfedu.syntara.ui.screens.training.WordBuilderViewModel
 
 @Composable
 fun SyntaraScaffold(container: AppContainer) {
@@ -152,29 +160,48 @@ fun SyntaraScaffold(container: AppContainer) {
             composable(
                 route = LexiRoute.Flashcards.route,
                 arguments = listOf(navArgument("deckId") { type = NavType.LongType })
-            ) {
-                ScreenPlaceholder("Флэш-карточки", "Модуль тренировок подключается на этапе 5")
+            ) { entry ->
+                val deckId = entry.arguments?.getLong("deckId") ?: -1L
+                val vm: FlashcardsViewModel = viewModel(
+                    factory = FlashcardsViewModel.factory(deckId, container.repository)
+                )
+                FlashcardsScreen(
+                    viewModel = vm,
+                    onBack = { navController.popBackStack() }
+                )
             }
 
             composable(
                 route = LexiRoute.MultipleChoice.route,
                 arguments = listOf(navArgument("deckId") { type = NavType.LongType })
-            ) {
-                ScreenPlaceholder("Выбор перевода", "Модуль тренировок подключается на этапе 6")
+            ) { entry ->
+                val deckId = entry.arguments?.getLong("deckId") ?: -1L
+                val vm: MultipleChoiceViewModel = viewModel(
+                    factory = MultipleChoiceViewModel.factory(deckId, container.repository)
+                )
+                MultipleChoiceScreen(viewModel = vm, onBack = { navController.popBackStack() })
             }
 
             composable(
                 route = LexiRoute.WordBuilder.route,
                 arguments = listOf(navArgument("deckId") { type = NavType.LongType })
-            ) {
-                ScreenPlaceholder("Сбор слова", "Модуль тренировок подключается на этапе 6")
+            ) { entry ->
+                val deckId = entry.arguments?.getLong("deckId") ?: -1L
+                val vm: WordBuilderViewModel = viewModel(
+                    factory = WordBuilderViewModel.factory(deckId, container.repository)
+                )
+                WordBuilderScreen(viewModel = vm, onBack = { navController.popBackStack() })
             }
 
             composable(
                 route = LexiRoute.MatchPairs.route,
                 arguments = listOf(navArgument("deckId") { type = NavType.LongType })
-            ) {
-                ScreenPlaceholder("Сопоставление пар", "Модуль тренировок подключается на этапе 6")
+            ) { entry ->
+                val deckId = entry.arguments?.getLong("deckId") ?: -1L
+                val vm: MatchPairsViewModel = viewModel(
+                    factory = MatchPairsViewModel.factory(deckId, container.repository)
+                )
+                MatchPairsScreen(viewModel = vm, onBack = { navController.popBackStack() })
             }
 
             composable(
