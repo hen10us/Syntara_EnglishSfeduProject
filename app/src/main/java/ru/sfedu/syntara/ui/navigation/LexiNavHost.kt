@@ -33,6 +33,8 @@ import ru.sfedu.syntara.ui.screens.dictionary.DictionaryScreen
 import ru.sfedu.syntara.ui.screens.dictionary.DictionaryViewModel
 import ru.sfedu.syntara.ui.screens.home.HomeScreen
 import ru.sfedu.syntara.ui.screens.home.HomeViewModel
+import ru.sfedu.syntara.ui.screens.test.ControlTestScreen
+import ru.sfedu.syntara.ui.screens.test.ControlTestViewModel
 import ru.sfedu.syntara.ui.screens.training.FlashcardsScreen
 import ru.sfedu.syntara.ui.screens.training.FlashcardsViewModel
 import ru.sfedu.syntara.ui.screens.training.MatchPairsScreen
@@ -207,8 +209,12 @@ fun SyntaraScaffold(container: AppContainer) {
             composable(
                 route = LexiRoute.ControlTest.route,
                 arguments = listOf(navArgument("deckId") { type = NavType.LongType })
-            ) {
-                ScreenPlaceholder("Контрольный тест", "Модуль тестирования подключается на этапе 7")
+            ) { entry ->
+                val deckId = entry.arguments?.getLong("deckId") ?: -1L
+                val vm: ControlTestViewModel = viewModel(
+                    factory = ControlTestViewModel.factory(deckId, container.repository)
+                )
+                ControlTestScreen(viewModel = vm, onBack = { navController.popBackStack() })
             }
 
             composable(
