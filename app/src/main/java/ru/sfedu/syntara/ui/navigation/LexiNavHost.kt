@@ -1,6 +1,5 @@
 package ru.sfedu.syntara.ui.navigation
 
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
@@ -12,7 +11,6 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -26,13 +24,17 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import androidx.navigation.navDeepLink
 import ru.sfedu.syntara.di.AppContainer
-import ru.sfedu.syntara.ui.components.EmptyStateCard
 import ru.sfedu.syntara.ui.screens.dictionary.DeckDetailScreen
 import ru.sfedu.syntara.ui.screens.dictionary.DeckDetailViewModel
 import ru.sfedu.syntara.ui.screens.dictionary.DictionaryScreen
 import ru.sfedu.syntara.ui.screens.dictionary.DictionaryViewModel
+import ru.sfedu.syntara.ui.screens.grammar.GrammarDetailScreen
+import ru.sfedu.syntara.ui.screens.grammar.GrammarScreen
+import ru.sfedu.syntara.ui.screens.grammar.GrammarViewModel
 import ru.sfedu.syntara.ui.screens.home.HomeScreen
 import ru.sfedu.syntara.ui.screens.home.HomeViewModel
+import ru.sfedu.syntara.ui.screens.profile.ProfileScreen
+import ru.sfedu.syntara.ui.screens.profile.ProfileViewModel
 import ru.sfedu.syntara.ui.screens.test.ControlTestScreen
 import ru.sfedu.syntara.ui.screens.test.ControlTestViewModel
 import ru.sfedu.syntara.ui.screens.training.FlashcardsScreen
@@ -51,6 +53,10 @@ fun SyntaraScaffold(container: AppContainer) {
     val currentDestination = backStackEntry?.destination
     val topLevelRoutes = BottomNavDestination.entries.map { it.route }.toSet()
     val showBottomBar = currentDestination?.route in topLevelRoutes
+
+    val grammarViewModel: GrammarViewModel = viewModel(
+        factory = GrammarViewModel.factory(container.repository)
+    )
 
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
@@ -167,10 +173,7 @@ fun SyntaraScaffold(container: AppContainer) {
                 val vm: FlashcardsViewModel = viewModel(
                     factory = FlashcardsViewModel.factory(deckId, container.repository)
                 )
-                FlashcardsScreen(
-                    viewModel = vm,
-                    onBack = { navController.popBackStack() }
-                )
+                FlashcardsScreen(viewModel = vm, onBack = { navController.popBackStack() })
             }
 
             composable(
@@ -221,27 +224,34 @@ fun SyntaraScaffold(container: AppContainer) {
                 route = LexiRoute.Grammar.route,
                 deepLinks = listOf(navDeepLink { uriPattern = "syntara://grammar" })
             ) {
-                ScreenPlaceholder("Справочник", "Справочник грамматики подключается на этапе 8")
+                GrammarScreen(
+                    viewModel = grammarViewModel,
+                    onOpenTopic = { topicId -> navController.navigate(LexiRoute.GrammarDetail.createRoute(topicId)) }
+                )
+            }
+
+            composable(
+                route = LexiRoute.GrammarDetail.route,
+                arguments = listOf(navArgument("topicId") { type = NavType.StringType }),
+                deepLinks = listOf(navDeepLink { uriPattern = "syntara://grammar/{topicId}" })
+            ) { entry ->
+                val topicId = entry.arguments?.getString("topicId") ?: return@composable
+                GrammarDetailScreen(
+                    topicId = topicId,
+                    viewModel = grammarViewModel,
+                    onBack = { navController.popBackStack() }
+                )
             }
 
             composable(
                 route = LexiRoute.Profile.route,
                 deepLinks = listOf(navDeepLink { uriPattern = "syntara://profile" })
             ) {
-                ScreenPlaceholder("Профиль и аналитика", "Графики и статистика подключаются на этапе 8")
+                val vm: ProfileViewModel = viewModel(
+                    factory = ProfileViewModel.factory(container.repository, container.preferences)
+                )
+                ProfileScreen(viewModel = vm)
             }
         }
-    }
-}
-
-@Composable
-private fun ScreenPlaceholder(title: String, subtitle: String) {
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(24.dp),
-        contentAlignment = Alignment.Center
-    ) {
-        EmptyStateCard(title = title, description = subtitle)
     }
 }
