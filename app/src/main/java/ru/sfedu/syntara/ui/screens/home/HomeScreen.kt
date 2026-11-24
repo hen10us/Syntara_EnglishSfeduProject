@@ -20,9 +20,9 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.CompareArrows
+import androidx.compose.material.icons.automirrored.rounded.FactCheck
 import androidx.compose.material.icons.rounded.Abc
-import androidx.compose.material.icons.rounded.CompareArrows
-import androidx.compose.material.icons.rounded.FactCheck
 import androidx.compose.material.icons.rounded.LocalFireDepartment
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Quiz
@@ -175,7 +175,7 @@ fun HomeScreen(
                     TrainingModeCard(
                         title = "Пары слов",
                         subtitle = "Сопоставление",
-                        icon = Icons.Rounded.CompareArrows,
+                        icon = Icons.AutoMirrored.Rounded.CompareArrows,
                         accent = LexiTheme.extended.success,
                         modifier = Modifier.weight(1f),
                         onClick = { onStartTraining(TrainingMode.MATCH_PAIRS, -1L) }
@@ -439,7 +439,7 @@ private fun ControlTestBannerCard(
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
-                    imageVector = Icons.Rounded.FactCheck,
+                    imageVector = Icons.AutoMirrored.Rounded.FactCheck,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.onSecondary,
                     modifier = Modifier.size(26.dp)

@@ -17,13 +17,13 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.automirrored.rounded.CompareArrows
+import androidx.compose.material.icons.automirrored.rounded.FactCheck
 import androidx.compose.material.icons.rounded.Abc
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.CompareArrows
 import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material.icons.rounded.Edit
-import androidx.compose.material.icons.rounded.FactCheck
 import androidx.compose.material.icons.rounded.Quiz
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Style
@@ -209,7 +209,7 @@ fun DeckDetailScreen(
                                 AssistChip(
                                     onClick = { onStartTraining(TrainingMode.MATCH_PAIRS, deck.id) },
                                     label = { Text("Пары") },
-                                    leadingIcon = { Icon(Icons.Rounded.CompareArrows, null, Modifier.size(18.dp)) },
+                                    leadingIcon = { Icon(Icons.AutoMirrored.Rounded.CompareArrows, null, Modifier.size(18.dp)) },
                                     modifier = Modifier.defaultMinSize(minHeight = 44.dp)
                                 )
                             }
@@ -217,7 +217,7 @@ fun DeckDetailScreen(
                                 AssistChip(
                                     onClick = { onStartTraining(TrainingMode.CONTROL_TEST, deck.id) },
                                     label = { Text("Тест") },
-                                    leadingIcon = { Icon(Icons.Rounded.FactCheck, null, Modifier.size(18.dp)) },
+                                    leadingIcon = { Icon(Icons.AutoMirrored.Rounded.FactCheck, null, Modifier.size(18.dp)) },
                                     modifier = Modifier.defaultMinSize(minHeight = 44.dp)
                                 )
                             }
