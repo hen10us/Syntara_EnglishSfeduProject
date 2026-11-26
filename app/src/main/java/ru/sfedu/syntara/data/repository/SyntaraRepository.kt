@@ -49,7 +49,12 @@ class SyntaraRepository(
                     if (deckDao.countDecks() == 0) {
                         SeedData.buildInitialDecks().forEach { bundle ->
                             val deckId = deckDao.insertDeck(bundle.deck)
-                            val cardsWithDeck = bundle.cards.map { it.copy(deckId = deckId) }
+                            val cardsWithDeck = bundle.cards.map {
+                                it.copy(
+                                    deckId = deckId,
+                                    cefrLevel = it.cefrLevel.ifBlank { bundle.deck.levelTag }
+                                )
+                            }
                             wordCardDao.insertCards(cardsWithDeck)
                         }
                     }

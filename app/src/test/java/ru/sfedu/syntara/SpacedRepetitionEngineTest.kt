@@ -24,26 +24,32 @@ class SpacedRepetitionEngineTest {
         exampleEn = "Achieve your goals.",
         exampleRu = "Достигай своих целей.",
         partOfSpeech = "verb",
+        cefrLevel = "A1",
         status = status,
         repetitions = reps,
         nextReviewAt = nextReviewAt
     )
 
     @Test
-    fun `three consecutive GOOD reviews promote card to LEARNED`() {
+    fun `two consecutive GOOD reviews promote card to LEARNED`() {
         val now = 1_700_000_000_000L
         val after1 = SpacedRepetitionEngine.applyReview(sampleCard(), ReviewOutcome.GOOD, now)
         assertEquals(LearningStatus.LEARNING, after1.status)
         assertEquals(1, after1.intervalDays)
 
         val after2 = SpacedRepetitionEngine.applyReview(after1, ReviewOutcome.GOOD, now)
-        assertEquals(LearningStatus.LEARNING, after2.status)
-        assertEquals(3, after2.intervalDays)
+        assertEquals(LearningStatus.LEARNED, after2.status)
+        assertTrue(after2.intervalDays >= 4)
+        assertEquals(2, after2.correctCount)
+    }
 
-        val after3 = SpacedRepetitionEngine.applyReview(after2, ReviewOutcome.GOOD, now)
-        assertEquals(LearningStatus.LEARNED, after3.status)
-        assertTrue(after3.intervalDays >= 4)
-        assertEquals(3, after3.correctCount)
+    @Test
+    fun `MASTERED outcome immediately promotes NEW card to LEARNED`() {
+        val now = 1_700_000_000_000L
+        val mastered = SpacedRepetitionEngine.applyReview(sampleCard(), ReviewOutcome.MASTERED, now)
+        assertEquals(LearningStatus.LEARNED, mastered.status)
+        assertTrue(mastered.intervalDays >= 4)
+        assertEquals(1, mastered.correctCount)
     }
 
     @Test

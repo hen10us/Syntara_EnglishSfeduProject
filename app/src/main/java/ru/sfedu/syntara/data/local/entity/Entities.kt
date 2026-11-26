@@ -7,6 +7,8 @@ import androidx.room.Index
 import androidx.room.PrimaryKey
 import ru.sfedu.syntara.domain.model.DailyActivity
 import ru.sfedu.syntara.domain.model.Deck
+import ru.sfedu.syntara.domain.model.GrammarExample
+import ru.sfedu.syntara.domain.model.GrammarTopic
 import ru.sfedu.syntara.domain.model.LearningStatus
 import ru.sfedu.syntara.domain.model.TrainingMode
 import ru.sfedu.syntara.domain.model.TrainingSession
@@ -37,7 +39,8 @@ data class DeckEntity(
     indices = [
         Index(value = ["deck_id"]),
         Index(value = ["status"]),
-        Index(value = ["next_review_at"])
+        Index(value = ["next_review_at"]),
+        Index(value = ["cefr_level"])
     ]
 )
 data class WordCardEntity(
@@ -49,6 +52,7 @@ data class WordCardEntity(
     @ColumnInfo(name = "example_en") val exampleEn: String,
     @ColumnInfo(name = "example_ru") val exampleRu: String,
     @ColumnInfo(name = "part_of_speech") val partOfSpeech: String,
+    @ColumnInfo(name = "cefr_level", defaultValue = "'A1'") val cefrLevel: String = "A1",
     val status: String = LearningStatus.NEW.name,
     val repetitions: Int = 0,
     @ColumnInfo(name = "ease_factor") val easeFactor: Float = 2.5f,
@@ -102,6 +106,21 @@ data class GrammarBookmarkEntity(
     @ColumnInfo(name = "bookmarked_at") val bookmarkedAt: Long = System.currentTimeMillis()
 )
 
+@Entity(tableName = "custom_grammar_topics")
+data class CustomGrammarTopicEntity(
+    @PrimaryKey
+    val id: String,
+    val category: String,
+    val level: String,
+    val title: String,
+    val summary: String,
+    val formula: String,
+    val explanation: String,
+    @ColumnInfo(name = "key_rules_joined") val keyRulesJoined: String,
+    @ColumnInfo(name = "examples_joined") val examplesJoined: String,
+    @ColumnInfo(name = "common_mistake") val commonMistake: String? = null
+)
+
 // Mappers
 fun DeckEntity.toDomain() = Deck(
     id = id,
@@ -134,6 +153,7 @@ fun WordCardEntity.toDomain() = WordCard(
     exampleEn = exampleEn,
     exampleRu = exampleRu,
     partOfSpeech = partOfSpeech,
+    cefrLevel = cefrLevel.ifBlank { "A1" },
     status = runCatching { LearningStatus.valueOf(status) }.getOrDefault(LearningStatus.NEW),
     repetitions = repetitions,
     easeFactor = easeFactor,
@@ -153,6 +173,7 @@ fun WordCard.toEntity() = WordCardEntity(
     exampleEn = exampleEn,
     exampleRu = exampleRu,
     partOfSpeech = partOfSpeech,
+    cefrLevel = cefrLevel.ifBlank { "A1" },
     status = status.name,
     repetitions = repetitions,
     easeFactor = easeFactor,
@@ -191,4 +212,37 @@ fun DailyActivityEntity.toDomain() = DailyActivity(
     sessionsCount = sessionsCount,
     correctAnswers = correctAnswers,
     totalAnswers = totalAnswers
+)
+
+private const val RULE_SEP = "\n|||\n"
+private const val EXAMPLE_PAIR_SEP = " => "
+
+fun GrammarTopic.toCustomEntity() = CustomGrammarTopicEntity(
+    id = id,
+    category = category,
+    level = level,
+    title = title,
+    summary = summary,
+    formula = formula,
+    explanation = explanation,
+    keyRulesJoined = keyRules.joinToString(RULE_SEP),
+    examplesJoined = examples.joinToString(RULE_SEP) { "${it.english}$EXAMPLE_PAIR_SEP${it.russian}" },
+    commonMistake = commonMistake
+)
+
+fun CustomGrammarTopicEntity.toDomain(isBookmarked: Boolean = false) = GrammarTopic(
+    id = id,
+    category = category,
+    level = level,
+    title = title,
+    summary = summary,
+    formula = formula,
+    explanation = explanation,
+    keyRules = keyRulesJoined.split(RULE_SEP).filter { it.isNotBlank() },
+    examples = examplesJoined.split(RULE_SEP).mapNotNull { line ->
+        val parts = line.split(EXAMPLE_PAIR_SEP)
+        if (parts.size >= 2) GrammarExample(parts[0].trim(), parts[1].trim()) else null
+    },
+    commonMistake = commonMistake,
+    isBookmarked = isBookmarked
 )

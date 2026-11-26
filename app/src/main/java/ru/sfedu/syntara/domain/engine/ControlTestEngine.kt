@@ -108,7 +108,7 @@ object ControlTestEngine {
         val (gradeNum, gradeLabel) = gradeForPercent(percent)
 
         val updatedCards = reviews.map { review ->
-            val outcome = if (review.isCorrect) ReviewOutcome.GOOD else ReviewOutcome.AGAIN
+            val outcome = if (review.isCorrect) ReviewOutcome.MASTERED else ReviewOutcome.AGAIN
             SpacedRepetitionEngine.applyReview(review.question.card, outcome, nowMillis)
         }
 

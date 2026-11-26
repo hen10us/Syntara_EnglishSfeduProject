@@ -3,6 +3,22 @@ package ru.sfedu.syntara.domain.model
 import androidx.compose.runtime.Immutable
 
 /**
+ * CEFR proficiency levels used for onboarding placement, word badges, and adaptive difficulty.
+ */
+enum class CefrLevel(val code: String, val titleRu: String, val order: Int) {
+    A1("A1", "Начальный", 1),
+    A2("A2", "Элементарный", 2),
+    B1("B1", "Средний", 3),
+    B2("B2", "Выше среднего", 4),
+    C1("C1", "Продвинутый", 5);
+
+    companion object {
+        fun fromCode(raw: String?): CefrLevel =
+            entries.firstOrNull { it.code.equals(raw?.trim(), ignoreCase = true) } ?: A1
+    }
+}
+
+/**
  * Mastery status of a vocabulary flashcard as specified in the technical specification.
  */
 enum class LearningStatus(val titleRu: String) {
@@ -66,6 +82,7 @@ data class WordCard(
     val exampleEn: String,
     val exampleRu: String,
     val partOfSpeech: String,
+    val cefrLevel: String = "A1",
     val status: LearningStatus = LearningStatus.NEW,
     val repetitions: Int = 0,
     val easeFactor: Float = 2.5f,

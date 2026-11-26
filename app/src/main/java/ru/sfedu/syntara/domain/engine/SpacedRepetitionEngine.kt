@@ -7,9 +7,12 @@ import kotlin.math.min
 import kotlin.math.roundToInt
 
 enum class ReviewOutcome {
+    /** User did not recall the word; resets repetitions and schedules immediate review. */
     AGAIN,
+    /** Standard correct recall during interactive practice; promotes to LEARNED after 2 successful reviews. */
     GOOD,
-    EASY
+    /** Confirmed mastery (e.g., passed Control Test or explicitly marked as known); promotes to LEARNED immediately. */
+    MASTERED
 }
 
 /**
@@ -44,10 +47,10 @@ object SpacedRepetitionEngine {
                 val nextEase = min(MAX_EASE_FACTOR, card.easeFactor + 0.08f)
                 val nextIntervalDays = when (nextReps) {
                     1 -> 1
-                    2 -> 3
-                    else -> max(4, (max(1, card.intervalDays) * nextEase).roundToInt())
+                    2 -> 4
+                    else -> max(5, (max(2, card.intervalDays) * nextEase).roundToInt())
                 }
-                val nextStatus = if (nextReps >= 3) LearningStatus.LEARNED else LearningStatus.LEARNING
+                val nextStatus = if (nextReps >= 2) LearningStatus.LEARNED else LearningStatus.LEARNING
                 card.copy(
                     status = nextStatus,
                     repetitions = nextReps,
@@ -58,9 +61,9 @@ object SpacedRepetitionEngine {
                 )
             }
 
-            ReviewOutcome.EASY -> {
-                val nextReps = max(card.repetitions + 2, 3)
-                val nextEase = min(MAX_EASE_FACTOR, card.easeFactor + 0.15f)
+            ReviewOutcome.MASTERED -> {
+                val nextReps = max(card.repetitions + 1, 3)
+                val nextEase = min(MAX_EASE_FACTOR, card.easeFactor + 0.12f)
                 val nextIntervalDays = max(4, (max(2, card.intervalDays) * nextEase).roundToInt())
                 card.copy(
                     status = LearningStatus.LEARNED,
