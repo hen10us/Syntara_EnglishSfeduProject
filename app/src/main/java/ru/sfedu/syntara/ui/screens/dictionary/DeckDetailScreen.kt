@@ -69,6 +69,7 @@ import ru.sfedu.syntara.ui.components.LevelTagChip
 import ru.sfedu.syntara.ui.components.StatusBadge
 
 private val PartOfSpeechOptions = listOf("noun", "verb", "adj", "adv", "phrase")
+private val CardLevelOptions = listOf("A1", "A2", "B1", "B2", "C1")
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -303,9 +304,10 @@ fun DeckDetailScreen(
     if (showCardSheet) {
         CardEditorBottomSheet(
             initialCard = editingCard,
+            defaultLevel = deck?.levelTag ?: "A1",
             validationError = state.validationError,
             onDismiss = { showCardSheet = false },
-            onSave = { en, tr, ru, exEn, exRu, pos ->
+            onSave = { en, tr, ru, exEn, exRu, pos, lvl ->
                 viewModel.saveCard(
                     existing = editingCard,
                     english = en,
@@ -313,7 +315,8 @@ fun DeckDetailScreen(
                     russian = ru,
                     exampleEn = exEn,
                     exampleRu = exRu,
-                    partOfSpeech = pos
+                    partOfSpeech = pos,
+                    cefrLevel = lvl
                 ) {
                     showCardSheet = false
                 }
@@ -378,6 +381,7 @@ private fun WordCardRow(
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onSurface
                         )
+                        LevelTagChip(level = card.cefrLevel)
                         Surface(
                             shape = RoundedCornerShape(6.dp),
                             color = MaterialTheme.colorScheme.surfaceVariant
@@ -463,9 +467,10 @@ private fun WordCardRow(
 @Composable
 private fun CardEditorBottomSheet(
     initialCard: WordCard?,
+    defaultLevel: String,
     validationError: String?,
     onDismiss: () -> Unit,
-    onSave: (en: String, tr: String, ru: String, exEn: String, exRu: String, pos: String) -> Unit
+    onSave: (en: String, tr: String, ru: String, exEn: String, exRu: String, pos: String, level: String) -> Unit
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     var english by remember(initialCard) { mutableStateOf(initialCard?.english.orEmpty()) }
@@ -474,6 +479,7 @@ private fun CardEditorBottomSheet(
     var exampleEn by remember(initialCard) { mutableStateOf(initialCard?.exampleEn.orEmpty()) }
     var exampleRu by remember(initialCard) { mutableStateOf(initialCard?.exampleRu.orEmpty()) }
     var partOfSpeech by remember(initialCard) { mutableStateOf(initialCard?.partOfSpeech ?: "noun") }
+    var cefrLevel by remember(initialCard) { mutableStateOf(initialCard?.cefrLevel ?: defaultLevel) }
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -541,6 +547,16 @@ private fun CardEditorBottomSheet(
                 }
             }
 
+            LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                items(CardLevelOptions, key = { it }) { lvl ->
+                    FilterChip(
+                        selected = cefrLevel == lvl,
+                        onClick = { cefrLevel = lvl },
+                        label = { Text("Уровень $lvl") }
+                    )
+                }
+            }
+
             if (validationError != null) {
                 Text(
                     text = validationError,
@@ -550,7 +566,7 @@ private fun CardEditorBottomSheet(
             }
 
             Button(
-                onClick = { onSave(english, transcription, russian, exampleEn, exampleRu, partOfSpeech) },
+                onClick = { onSave(english, transcription, russian, exampleEn, exampleRu, partOfSpeech, cefrLevel) },
                 modifier = Modifier
                     .fillMaxWidth()
                     .defaultMinSize(minHeight = 52.dp),

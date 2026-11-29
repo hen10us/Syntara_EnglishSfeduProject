@@ -72,10 +72,14 @@ class FlashcardsViewModel(
         _uiState.update { it.copy(isFlipped = !it.isFlipped) }
     }
 
-    fun submitAnswer(knowsWord: Boolean) {
+    fun submitAnswer(knowsWord: Boolean, markMasteredImmediately: Boolean = false) {
         val state = _uiState.value
         val card = state.currentCard ?: return
-        val outcome = if (knowsWord) ReviewOutcome.GOOD else ReviewOutcome.AGAIN
+        val outcome = when {
+            !knowsWord -> ReviewOutcome.AGAIN
+            markMasteredImmediately -> ReviewOutcome.MASTERED
+            else -> ReviewOutcome.GOOD
+        }
         val updated = SpacedRepetitionEngine.applyReview(card, outcome)
         updatedCards.add(updated)
 

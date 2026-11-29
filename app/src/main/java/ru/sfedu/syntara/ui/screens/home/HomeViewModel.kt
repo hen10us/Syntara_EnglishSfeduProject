@@ -9,19 +9,23 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import ru.sfedu.syntara.data.local.UserPreferencesStore
 import ru.sfedu.syntara.data.repository.SyntaraRepository
+import ru.sfedu.syntara.domain.model.CefrLevel
 import ru.sfedu.syntara.domain.model.DeckWithStats
 import ru.sfedu.syntara.domain.model.ProgressOverview
 
 @Immutable
 data class HomeUiState(
     val isLoading: Boolean = true,
+    val userLevel: CefrLevel = CefrLevel.A2,
     val overview: ProgressOverview = ProgressOverview(),
     val decks: List<DeckWithStats> = emptyList()
 )
 
 class HomeViewModel(
-    private val repository: SyntaraRepository
+    private val repository: SyntaraRepository,
+    private val preferences: UserPreferencesStore
 ) : ViewModel() {
 
     init {
@@ -32,10 +36,12 @@ class HomeViewModel(
 
     val uiState: StateFlow<HomeUiState> = combine(
         repository.observeProgressOverview(),
-        repository.observeDecksWithStats()
-    ) { overview, decks ->
+        repository.observeDecksWithStats(),
+        preferences.userLevel
+    ) { overview, decks, level ->
         HomeUiState(
             isLoading = false,
+            userLevel = level,
             overview = overview,
             decks = decks
         )
@@ -46,9 +52,13 @@ class HomeViewModel(
     )
 
     companion object {
-        fun factory(repository: SyntaraRepository) = object : ViewModelProvider.Factory {
+        fun factory(
+            repository: SyntaraRepository,
+            preferences: UserPreferencesStore
+        ) = object : ViewModelProvider.Factory {
             @Suppress("UNCHECKED_CAST")
-            override fun <T : ViewModel> create(modelClass: Class<T>): T = HomeViewModel(repository) as T
+            override fun <T : ViewModel> create(modelClass: Class<T>): T =
+                HomeViewModel(repository, preferences) as T
         }
     }
 }

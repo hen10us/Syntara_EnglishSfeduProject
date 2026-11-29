@@ -91,6 +91,7 @@ class DeckDetailViewModel(
         exampleEn: String,
         exampleRu: String,
         partOfSpeech: String,
+        cefrLevel: String,
         onSaved: () -> Unit
     ) {
         when (val result = CardValidator.validateCard(english, russian, transcription, exampleEn, exampleRu)) {
@@ -109,7 +110,8 @@ class DeckDetailViewModel(
                 russian = "",
                 exampleEn = "",
                 exampleRu = "",
-                partOfSpeech = "noun"
+                partOfSpeech = "noun",
+                cefrLevel = cefrLevel
             )).copy(
                 deckId = deckId,
                 english = english.trim(),
@@ -117,7 +119,8 @@ class DeckDetailViewModel(
                 russian = russian.trim(),
                 exampleEn = exampleEn.trim(),
                 exampleRu = exampleRu.trim(),
-                partOfSpeech = partOfSpeech
+                partOfSpeech = partOfSpeech,
+                cefrLevel = cefrLevel
             )
             repository.upsertCard(card)
             onSaved()

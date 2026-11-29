@@ -63,6 +63,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import ru.sfedu.syntara.domain.model.WordCard
 import ru.sfedu.syntara.ui.components.AnimatedLinearProgress
 import ru.sfedu.syntara.ui.components.EmptyStateCard
+import ru.sfedu.syntara.ui.components.LevelTagChip
 import ru.sfedu.syntara.ui.components.StatusBadge
 import ru.sfedu.syntara.ui.theme.LexiTheme
 import kotlin.math.roundToInt
@@ -239,7 +240,7 @@ fun FlashcardsScreen(
                                 Button(
                                     onClick = {
                                         haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                                        viewModel.submitAnswer(true)
+                                        viewModel.submitAnswer(knowsWord = true, markMasteredImmediately = false)
                                     },
                                     modifier = Modifier
                                         .weight(1f)
@@ -254,6 +255,18 @@ fun FlashcardsScreen(
                                     Spacer(modifier = Modifier.width(6.dp))
                                     Text("Знаю", style = MaterialTheme.typography.labelLarge)
                                 }
+                            }
+                            OutlinedButton(
+                                onClick = {
+                                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                    viewModel.submitAnswer(knowsWord = true, markMasteredImmediately = true)
+                                },
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .defaultMinSize(minHeight = 46.dp),
+                                shape = RoundedCornerShape(14.dp)
+                            ) {
+                                Text("Отметить сразу как «Выучено»", style = MaterialTheme.typography.labelMedium)
                             }
                         }
                     }
@@ -339,15 +352,21 @@ private fun FlipFlashcard3D(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         StatusBadge(status = card.status)
-                        Surface(
-                            shape = RoundedCornerShape(8.dp),
-                            color = MaterialTheme.colorScheme.surfaceVariant
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(6.dp)
                         ) {
-                            Text(
-                                text = card.partOfSpeech,
-                                style = MaterialTheme.typography.labelMedium,
-                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
-                            )
+                            LevelTagChip(level = card.cefrLevel)
+                            Surface(
+                                shape = RoundedCornerShape(8.dp),
+                                color = MaterialTheme.colorScheme.surfaceVariant
+                            ) {
+                                Text(
+                                    text = card.partOfSpeech,
+                                    style = MaterialTheme.typography.labelMedium,
+                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
+                                )
+                            }
                         }
                     }
 
@@ -402,12 +421,18 @@ private fun FlipFlashcard3D(
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Text(
-                            text = card.english,
-                            style = MaterialTheme.typography.titleMedium,
-                            color = MaterialTheme.colorScheme.primary,
-                            fontWeight = FontWeight.Bold
-                        )
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            Text(
+                                text = card.english,
+                                style = MaterialTheme.typography.titleMedium,
+                                color = MaterialTheme.colorScheme.primary,
+                                fontWeight = FontWeight.Bold
+                            )
+                            LevelTagChip(level = card.cefrLevel)
+                        }
                         StatusBadge(status = card.status)
                     }
 

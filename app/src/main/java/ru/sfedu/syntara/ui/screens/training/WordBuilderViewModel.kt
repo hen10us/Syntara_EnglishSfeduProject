@@ -9,11 +9,19 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import ru.sfedu.syntara.data.local.UserPreferencesStore
 import ru.sfedu.syntara.data.repository.SyntaraRepository
 import ru.sfedu.syntara.domain.engine.ReviewOutcome
 import ru.sfedu.syntara.domain.engine.SpacedRepetitionEngine
+import ru.sfedu.syntara.domain.model.CefrLevel
 import ru.sfedu.syntara.domain.model.TrainingMode
 import ru.sfedu.syntara.domain.model.WordCard
+
+enum class WordBuilderDifficulty(val titleRu: String, val hintRu: String) {
+    EASY("Лёгкий", "1-я буква открыта"),
+    NORMAL("Стандарт", "Точный набор букв"),
+    HARD("Сложный", "+ лишние буквы")
+}
 
 @Immutable
 data class LetterTile(
@@ -26,6 +34,9 @@ data class LetterTile(
 data class WordBuilderUiState(
     val isLoading: Boolean = true,
     val deckTitle: String = "",
+    val userLevel: CefrLevel = CefrLevel.A2,
+    val selectedLevelFilter: CefrLevel? = null,
+    val difficulty: WordBuilderDifficulty = WordBuilderDifficulty.NORMAL,
     val cards: List<WordCard> = emptyList(),
     val currentIndex: Int = 0,
     val targetLetters: String = "",
@@ -46,10 +57,24 @@ data class WordBuilderUiState(
 
 class WordBuilderViewModel(
     private val deckId: Long,
-    private val repository: SyntaraRepository
+    private val repository: SyntaraRepository,
+    private val preferences: UserPreferencesStore
 ) : ViewModel() {
 
-    private val _uiState = MutableStateFlow(WordBuilderUiState())
+    private val initialUserLevel = preferences.userLevel.value
+    private val initialDifficulty = when (initialUserLevel) {
+        CefrLevel.A1 -> WordBuilderDifficulty.EASY
+        CefrLevel.A2, CefrLevel.B1 -> WordBuilderDifficulty.NORMAL
+        CefrLevel.B2, CefrLevel.C1 -> WordBuilderDifficulty.HARD
+    }
+
+    private val _uiState = MutableStateFlow(
+        WordBuilderUiState(
+            userLevel = initialUserLevel,
+            selectedLevelFilter = if (deckId <= 0L) initialUserLevel else null,
+            difficulty = initialDifficulty
+        )
+    )
     val uiState: StateFlow<WordBuilderUiState> = _uiState.asStateFlow()
 
     private val updatedCards = mutableListOf<WordCard>()
@@ -59,27 +84,77 @@ class WordBuilderViewModel(
         loadSession()
     }
 
+    fun selectLevelFilter(level: CefrLevel?) {
+        _uiState.update { it.copy(selectedLevelFilter = level) }
+        loadSession()
+    }
+
+    fun selectDifficulty(difficulty: WordBuilderDifficulty) {
+        _uiState.update { it.copy(difficulty = difficulty) }
+        loadSession()
+    }
+
     fun loadSession() {
         viewModelScope.launch {
-            _uiState.value = WordBuilderUiState(isLoading = true)
+            val currentFilter = _uiState.value.selectedLevelFilter
+            val currentDifficulty = _uiState.value.difficulty
+            val currentUserLevel = preferences.userLevel.value
+
+            _uiState.update {
+                it.copy(
+                    isLoading = true,
+                    userLevel = currentUserLevel,
+                    isCompleted = false
+                )
+            }
             updatedCards.clear()
             startedAtMillis = System.currentTimeMillis()
 
             val deckTitle = if (deckId > 0L) {
                 repository.getDeckById(deckId)?.title ?: "Колода"
             } else {
-                "Слова на повторение"
+                currentFilter?.let { "Уровень ${it.code}" } ?: "Все уровни"
             }
-            val raw = repository.getCardsForTraining(deckId)
-                .filter { extractLetters(it.english).length in 2..14 }
-            val sessionCards = SpacedRepetitionEngine.prioritizeForSession(raw, maxCount = 8)
+
+            val allEligible = (if (deckId > 0L) {
+                repository.getCardsForTraining(deckId)
+            } else {
+                repository.getAllCardsSnapshot()
+            }).filter { extractLetters(it.english).length in 2..14 }
+
+            val filtered = if (currentFilter != null) {
+                val exact = allEligible.filter { CefrLevel.fromCode(it.cefrLevel) == currentFilter }
+                if (exact.isNotEmpty()) exact else {
+                    // Fallback to nearest CEFR levels so user never hits an empty screen unnecessarily
+                    allEligible.sortedBy {
+                        kotlin.math.abs(CefrLevel.fromCode(it.cefrLevel).order - currentFilter.order)
+                    }
+                }
+            } else {
+                // Adapt ordering toward user's CEFR level
+                allEligible.sortedBy {
+                    kotlin.math.abs(CefrLevel.fromCode(it.cefrLevel).order - currentUserLevel.order)
+                }
+            }
+
+            val sessionCards = SpacedRepetitionEngine.prioritizeForSession(filtered, maxCount = 8)
 
             if (sessionCards.isEmpty()) {
-                _uiState.value = WordBuilderUiState(isLoading = false, deckTitle = deckTitle)
+                _uiState.value = WordBuilderUiState(
+                    isLoading = false,
+                    deckTitle = deckTitle,
+                    userLevel = currentUserLevel,
+                    selectedLevelFilter = currentFilter,
+                    difficulty = currentDifficulty
+                )
                 return@launch
             }
+
             _uiState.value = buildQuestionState(
                 deckTitle = deckTitle,
+                userLevel = currentUserLevel,
+                levelFilter = currentFilter,
+                difficulty = currentDifficulty,
                 cards = sessionCards,
                 index = 0,
                 correctCount = 0
@@ -134,7 +209,6 @@ class WordBuilderViewModel(
         val nextPos = state.selectedTileIds.size
         if (nextPos >= state.targetLetters.length) return
 
-        // Reset wrong prefix if needed
         val currentAssembled = state.assembledWord
         val expectedPrefix = state.targetLetters.take(currentAssembled.length)
         if (currentAssembled != expectedPrefix) {
@@ -202,6 +276,9 @@ class WordBuilderViewModel(
         } else {
             _uiState.value = buildQuestionState(
                 deckTitle = state.deckTitle,
+                userLevel = state.userLevel,
+                levelFilter = state.selectedLevelFilter,
+                difficulty = state.difficulty,
                 cards = state.cards,
                 index = nextIndex,
                 correctCount = state.correctCount
@@ -211,24 +288,50 @@ class WordBuilderViewModel(
 
     private fun buildQuestionState(
         deckTitle: String,
+        userLevel: CefrLevel,
+        levelFilter: CefrLevel?,
+        difficulty: WordBuilderDifficulty,
         cards: List<WordCard>,
         index: Int,
         correctCount: Int
     ): WordBuilderUiState {
         val card = cards[index]
         val cleanTarget = extractLetters(card.english)
-        var shuffled = cleanTarget.toList().shuffled()
+
+        val extraDecoys = if (difficulty == WordBuilderDifficulty.HARD) {
+            val pool = "etaoinshrdlcumwfgypbvk".filter { it !in cleanTarget }
+            pool.toList().shuffled().take(if (cleanTarget.length >= 7) 3 else 2)
+        } else {
+            emptyList()
+        }
+
+        var shuffled = (cleanTarget.toList() + extraDecoys).shuffled()
         if (shuffled.joinToString("") == cleanTarget && cleanTarget.length > 2) {
             shuffled = shuffled.reversed()
         }
-        val tiles = shuffled.mapIndexed { idx, c -> LetterTile(id = idx, char = c) }
+        val baseTiles = shuffled.mapIndexed { idx, c -> LetterTile(id = idx, char = c) }
+
+        // On EASY mode, auto-place the first letter as a scaffold
+        val (tiles, selectedIds) = if (difficulty == WordBuilderDifficulty.EASY && cleanTarget.length >= 3) {
+            val firstTile = baseTiles.firstOrNull { it.char == cleanTarget.first() }
+            if (firstTile != null) {
+                baseTiles.map { if (it.id == firstTile.id) it.copy(isUsed = true) else it } to listOf(firstTile.id)
+            } else baseTiles to emptyList()
+        } else {
+            baseTiles to emptyList()
+        }
+
         return WordBuilderUiState(
             isLoading = false,
             deckTitle = deckTitle,
+            userLevel = userLevel,
+            selectedLevelFilter = levelFilter,
+            difficulty = difficulty,
             cards = cards,
             currentIndex = index,
             targetLetters = cleanTarget,
             tiles = tiles,
+            selectedTileIds = selectedIds,
             correctCount = correctCount
         )
     }
@@ -237,10 +340,14 @@ class WordBuilderViewModel(
         word.lowercase().filter { it in 'a'..'z' }
 
     companion object {
-        fun factory(deckId: Long, repository: SyntaraRepository) = object : ViewModelProvider.Factory {
+        fun factory(
+            deckId: Long,
+            repository: SyntaraRepository,
+            preferences: UserPreferencesStore
+        ) = object : ViewModelProvider.Factory {
             @Suppress("UNCHECKED_CAST")
             override fun <T : ViewModel> create(modelClass: Class<T>): T =
-                WordBuilderViewModel(deckId, repository) as T
+                WordBuilderViewModel(deckId, repository, preferences) as T
         }
     }
 }

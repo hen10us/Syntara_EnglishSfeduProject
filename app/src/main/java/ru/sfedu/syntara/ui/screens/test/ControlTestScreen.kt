@@ -60,6 +60,7 @@ import ru.sfedu.syntara.ui.components.AnimatedLinearProgress
 import ru.sfedu.syntara.ui.components.CircularProgressRing
 import ru.sfedu.syntara.ui.components.DeckIconBadge
 import ru.sfedu.syntara.ui.components.EmptyStateCard
+import ru.sfedu.syntara.ui.components.LevelTagChip
 import ru.sfedu.syntara.ui.theme.LexiTheme
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -192,6 +193,7 @@ fun ControlTestScreen(
                                 horizontalAlignment = Alignment.CenterHorizontally,
                                 verticalArrangement = Arrangement.spacedBy(8.dp)
                             ) {
+                                LevelTagChip(level = question.card.cefrLevel)
                                 Text(
                                     text = question.prompt,
                                     style = MaterialTheme.typography.headlineMedium,

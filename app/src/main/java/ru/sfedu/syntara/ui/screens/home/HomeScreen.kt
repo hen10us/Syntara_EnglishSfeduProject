@@ -68,7 +68,8 @@ fun HomeScreen(
     onOpenDeck: (Long) -> Unit,
     onStartTraining: (TrainingMode, Long) -> Unit,
     onOpenDictionary: () -> Unit,
-    onOpenProfile: () -> Unit
+    onOpenProfile: () -> Unit,
+    onOpenPlacementTest: () -> Unit
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val haptic = LocalHapticFeedback.current
@@ -113,10 +114,33 @@ fun HomeScreen(
                         color = MaterialTheme.colorScheme.onBackground
                     )
                 }
-                StreakBadgePill(
-                    streakDays = state.overview.currentStreakDays,
-                    onClick = onOpenProfile
-                )
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Surface(
+                        onClick = onOpenPlacementTest,
+                        shape = CircleShape,
+                        color = MaterialTheme.colorScheme.primaryContainer,
+                        modifier = Modifier.defaultMinSize(minHeight = 48.dp)
+                    ) {
+                        Box(
+                            modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(
+                                text = state.userLevel.code,
+                                style = MaterialTheme.typography.labelLarge,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onPrimaryContainer
+                            )
+                        }
+                    }
+                    StreakBadgePill(
+                        streakDays = state.overview.currentStreakDays,
+                        onClick = onOpenProfile
+                    )
+                }
             }
         }
 
