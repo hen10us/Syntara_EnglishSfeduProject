@@ -46,6 +46,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import ru.sfedu.syntara.ui.components.AnimatedLinearProgress
 import ru.sfedu.syntara.ui.components.EmptyStateCard
+import ru.sfedu.syntara.ui.components.LevelTagChip
 import ru.sfedu.syntara.ui.theme.LexiTheme
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -167,11 +168,17 @@ fun MultipleChoiceScreen(
                                 horizontalAlignment = Alignment.CenterHorizontally,
                                 verticalArrangement = Arrangement.spacedBy(8.dp)
                             ) {
-                                Text(
-                                    text = "Выберите правильный перевод",
-                                    style = MaterialTheme.typography.labelMedium,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                ) {
+                                    LevelTagChip(level = question.card.cefrLevel)
+                                    Text(
+                                        text = "Выберите правильный перевод",
+                                        style = MaterialTheme.typography.labelMedium,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                }
                                 Text(
                                     text = question.card.english,
                                     style = MaterialTheme.typography.headlineLarge,

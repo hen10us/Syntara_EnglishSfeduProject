@@ -12,11 +12,11 @@ import ru.sfedu.syntara.domain.model.WordCard
 class ControlTestEngineTest {
 
     private fun sampleDeck(): List<WordCard> = listOf(
-        WordCard(1, 1, "deploy", "/dɪˈplɔɪ/", "развёртывать", "", "", "verb"),
-        WordCard(2, 1, "habit", "/ˈhæb.ɪt/", "привычка", "", "", "noun"),
-        WordCard(3, 1, "reliable", "/rɪˈlaɪ.ə.bəl/", "надёжный", "", "", "adj"),
-        WordCard(4, 1, "schedule", "/ˈʃed.juːl/", "расписание", "", "", "noun"),
-        WordCard(5, 1, "outcome", "/ˈaʊt.kʌm/", "результат", "", "", "noun")
+        WordCard(1, 1, "deploy", "/dɪˈplɔɪ/", "развёртывать", "", "", "verb", "B1"),
+        WordCard(2, 1, "habit", "/ˈhæb.ɪt/", "привычка", "", "", "noun", "A1"),
+        WordCard(3, 1, "reliable", "/rɪˈlaɪ.ə.bəl/", "надёжный", "", "", "adj", "A2"),
+        WordCard(4, 1, "schedule", "/ˈʃed.juːl/", "расписание", "", "", "noun", "A1"),
+        WordCard(5, 1, "outcome", "/ˈaʊt.kʌm/", "результат", "", "", "noun", "B1")
     )
 
     @Test
@@ -33,7 +33,7 @@ class ControlTestEngineTest {
     }
 
     @Test
-    fun `evaluateTest scores answers accurately and updates card statuses`() {
+    fun `evaluateTest promotes every correctly answered word to LEARNED and demotes wrong ones to LEARNING`() {
         val cards = sampleDeck()
         val questions = ControlTestEngine.generateQuestions(cards, cards, maxQuestions = 4)
         val answers = questions.associate { q ->
@@ -46,7 +46,20 @@ class ControlTestEngineTest {
         assertEquals(75, summary.scorePercent)
         assertEquals(4, summary.gradeNumeric)
         assertFalse(summary.reviews.first().isCorrect)
-        assertTrue(summary.updatedCards.all { it.status == LearningStatus.LEARNING })
+
+        assertEquals(LearningStatus.LEARNING, summary.updatedCards.first().status)
+        assertEquals(3, summary.updatedCards.count { it.status == LearningStatus.LEARNED })
+    }
+
+    @Test
+    fun `passing all 5 questions marks all 5 cards as LEARNED`() {
+        val cards = sampleDeck()
+        val questions = ControlTestEngine.generateQuestions(cards, cards, maxQuestions = 5)
+        val allRight = questions.associate { it.id to it.expectedAnswer }
+        val summary = ControlTestEngine.evaluateTest(questions, allRight)
+
+        assertEquals(5, summary.correctAnswers)
+        assertEquals(5, summary.updatedCards.count { it.status == LearningStatus.LEARNED })
     }
 
     @Test

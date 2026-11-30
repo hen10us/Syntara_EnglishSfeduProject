@@ -28,6 +28,7 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -48,6 +49,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import ru.sfedu.syntara.domain.model.CefrLevel
 import ru.sfedu.syntara.domain.model.ProgressOverview
 import ru.sfedu.syntara.domain.model.ThemePreference
 import ru.sfedu.syntara.domain.model.TrainingSession
@@ -61,7 +63,8 @@ private val DailyGoalOptions = listOf(10, 15, 25, 40)
 
 @Composable
 fun ProfileScreen(
-    viewModel: ProfileViewModel
+    viewModel: ProfileViewModel,
+    onRetakePlacementTest: () -> Unit
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val extended = LexiTheme.extended
@@ -146,9 +149,12 @@ fun ProfileScreen(
 
         item(key = "settings") {
             SettingsCard(
+                userLevel = state.userLevel,
                 themePreference = state.themePreference,
                 dailyGoal = state.overview.dailyGoalWords,
                 dynamicColor = state.dynamicColor,
+                onUserLevelSelect = viewModel::setUserLevel,
+                onRetakePlacementTest = onRetakePlacementTest,
                 onThemeSelect = viewModel::setTheme,
                 onDailyGoalSelect = viewModel::setDailyGoal,
                 onDynamicColorToggle = viewModel::setDynamicColor
@@ -441,9 +447,12 @@ private fun LegendRow(label: String, count: Int, color: Color) {
 
 @Composable
 private fun SettingsCard(
+    userLevel: CefrLevel,
     themePreference: ThemePreference,
     dailyGoal: Int,
     dynamicColor: Boolean,
+    onUserLevelSelect: (CefrLevel) -> Unit,
+    onRetakePlacementTest: () -> Unit,
     onThemeSelect: (ThemePreference) -> Unit,
     onDailyGoalSelect: (Int) -> Unit,
     onDynamicColorToggle: (Boolean) -> Unit
@@ -457,7 +466,31 @@ private fun SettingsCard(
             modifier = Modifier.padding(18.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
-            Text("Персонализация", style = MaterialTheme.typography.titleMedium)
+            Text("Уровень и персонализация", style = MaterialTheme.typography.titleMedium)
+
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(
+                    text = "Ваш уровень английского (${userLevel.code} — ${userLevel.titleRu})",
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    CefrLevel.entries.forEach { lvl ->
+                        FilterChip(
+                            selected = userLevel == lvl,
+                            onClick = { onUserLevelSelect(lvl) },
+                            label = { Text(lvl.code) }
+                        )
+                    }
+                }
+                OutlinedButton(
+                    onClick = onRetakePlacementTest,
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(14.dp)
+                ) {
+                    Text("Пройти входной тест уровня заново")
+                }
+            }
 
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(

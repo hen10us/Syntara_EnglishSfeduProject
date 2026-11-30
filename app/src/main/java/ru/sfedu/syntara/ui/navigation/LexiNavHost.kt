@@ -11,6 +11,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -33,6 +34,8 @@ import ru.sfedu.syntara.ui.screens.grammar.GrammarScreen
 import ru.sfedu.syntara.ui.screens.grammar.GrammarViewModel
 import ru.sfedu.syntara.ui.screens.home.HomeScreen
 import ru.sfedu.syntara.ui.screens.home.HomeViewModel
+import ru.sfedu.syntara.ui.screens.onboarding.PlacementTestScreen
+import ru.sfedu.syntara.ui.screens.onboarding.PlacementTestViewModel
 import ru.sfedu.syntara.ui.screens.profile.ProfileScreen
 import ru.sfedu.syntara.ui.screens.profile.ProfileViewModel
 import ru.sfedu.syntara.ui.screens.test.ControlTestScreen
@@ -53,6 +56,14 @@ fun SyntaraScaffold(container: AppContainer) {
     val currentDestination = backStackEntry?.destination
     val topLevelRoutes = BottomNavDestination.entries.map { it.route }.toSet()
     val showBottomBar = currentDestination?.route in topLevelRoutes
+
+    val startDestination = remember {
+        if (container.preferences.placementCompleted.value) {
+            LexiRoute.Home.route
+        } else {
+            LexiRoute.PlacementTest.route
+        }
+    }
 
     val grammarViewModel: GrammarViewModel = viewModel(
         factory = GrammarViewModel.factory(container.repository)
@@ -107,16 +118,33 @@ fun SyntaraScaffold(container: AppContainer) {
     ) { innerPadding ->
         NavHost(
             navController = navController,
-            startDestination = LexiRoute.Home.route,
+            startDestination = startDestination,
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)
         ) {
+            composable(route = LexiRoute.PlacementTest.route) {
+                val vm: PlacementTestViewModel = viewModel(
+                    factory = PlacementTestViewModel.factory(container.preferences)
+                )
+                PlacementTestScreen(
+                    viewModel = vm,
+                    onCompleted = {
+                        navController.navigate(LexiRoute.Home.route) {
+                            popUpTo(LexiRoute.PlacementTest.route) { inclusive = true }
+                            launchSingleTop = true
+                        }
+                    }
+                )
+            }
+
             composable(
                 route = LexiRoute.Home.route,
                 deepLinks = listOf(navDeepLink { uriPattern = "syntara://home" })
             ) {
-                val vm: HomeViewModel = viewModel(factory = HomeViewModel.factory(container.repository))
+                val vm: HomeViewModel = viewModel(
+                    factory = HomeViewModel.factory(container.repository, container.preferences)
+                )
                 HomeScreen(
                     viewModel = vm,
                     onOpenDeck = { deckId -> navController.navigate(LexiRoute.DeckDetail.createRoute(deckId)) },
@@ -134,6 +162,9 @@ fun SyntaraScaffold(container: AppContainer) {
                             launchSingleTop = true
                             restoreState = true
                         }
+                    },
+                    onOpenPlacementTest = {
+                        navController.navigate(LexiRoute.PlacementTest.route)
                     }
                 )
             }
@@ -193,7 +224,7 @@ fun SyntaraScaffold(container: AppContainer) {
             ) { entry ->
                 val deckId = entry.arguments?.getLong("deckId") ?: -1L
                 val vm: WordBuilderViewModel = viewModel(
-                    factory = WordBuilderViewModel.factory(deckId, container.repository)
+                    factory = WordBuilderViewModel.factory(deckId, container.repository, container.preferences)
                 )
                 WordBuilderScreen(viewModel = vm, onBack = { navController.popBackStack() })
             }
@@ -250,7 +281,10 @@ fun SyntaraScaffold(container: AppContainer) {
                 val vm: ProfileViewModel = viewModel(
                     factory = ProfileViewModel.factory(container.repository, container.preferences)
                 )
-                ProfileScreen(viewModel = vm)
+                ProfileScreen(
+                    viewModel = vm,
+                    onRetakePlacementTest = { navController.navigate(LexiRoute.PlacementTest.route) }
+                )
             }
         }
     }

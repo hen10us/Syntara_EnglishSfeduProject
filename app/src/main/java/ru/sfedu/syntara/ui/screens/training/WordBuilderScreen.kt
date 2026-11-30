@@ -16,6 +16,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -31,6 +33,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -50,8 +53,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import ru.sfedu.syntara.domain.model.CefrLevel
 import ru.sfedu.syntara.ui.components.AnimatedLinearProgress
 import ru.sfedu.syntara.ui.components.EmptyStateCard
+import ru.sfedu.syntara.ui.components.LevelTagChip
 import ru.sfedu.syntara.ui.theme.LexiTheme
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
@@ -72,7 +77,7 @@ fun WordBuilderScreen(
                     Column {
                         Text("Сбор слова из букв", style = MaterialTheme.typography.titleMedium)
                         Text(
-                            text = state.deckTitle,
+                            text = "${state.deckTitle} • ${state.difficulty.titleRu}",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -107,16 +112,16 @@ fun WordBuilderScreen(
                 ) {
                     EmptyStateCard(
                         title = "Нет подходящих слов",
-                        description = "Добавьте слова длиной от 2 до 14 букв в колоду.",
-                        actionLabel = "Назад",
-                        onAction = onBack
+                        description = "Попробуйте выбрать другой уровень CEFR или добавьте слова в колоду.",
+                        actionLabel = "Показать все уровни",
+                        onAction = { viewModel.selectLevelFilter(null) }
                     )
                 }
             }
 
             state.isCompleted -> {
                 TrainingSummaryView(
-                    title = "Сбор слова",
+                    title = "Сбор слова (${state.difficulty.titleRu})",
                     deckTitle = state.deckTitle,
                     correctCount = state.correctCount,
                     totalCount = state.cards.size,
@@ -133,15 +138,50 @@ fun WordBuilderScreen(
                     modifier = Modifier
                         .fillMaxSize()
                         .padding(innerPadding)
-                        .padding(horizontal = 20.dp, vertical = 12.dp),
+                        .padding(horizontal = 20.dp, vertical = 10.dp),
                     verticalArrangement = Arrangement.SpaceBetween
                 ) {
                     Column(
                         modifier = Modifier
                             .weight(1f)
                             .verticalScroll(rememberScrollState()),
-                        verticalArrangement = Arrangement.spacedBy(18.dp)
+                        verticalArrangement = Arrangement.spacedBy(14.dp)
                     ) {
+                        // Adaptive CEFR Level + Difficulty selectors
+                        LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            item(key = "lvl_all") {
+                                FilterChip(
+                                    selected = state.selectedLevelFilter == null,
+                                    onClick = { viewModel.selectLevelFilter(null) },
+                                    label = { Text("Все") }
+                                )
+                            }
+                            items(CefrLevel.entries, key = { it.code }) { level ->
+                                val isUserLvl = level == state.userLevel
+                                FilterChip(
+                                    selected = state.selectedLevelFilter == level,
+                                    onClick = { viewModel.selectLevelFilter(level) },
+                                    label = {
+                                        Text(if (isUserLvl) "${level.code} ★" else level.code)
+                                    }
+                                )
+                            }
+                        }
+
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            WordBuilderDifficulty.entries.forEach { mode ->
+                                FilterChip(
+                                    selected = state.difficulty == mode,
+                                    onClick = { viewModel.selectDifficulty(mode) },
+                                    label = { Text(mode.titleRu) },
+                                    modifier = Modifier.weight(1f)
+                                )
+                            }
+                        }
+
                         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
@@ -169,31 +209,34 @@ fun WordBuilderScreen(
                             Column(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .padding(22.dp),
+                                    .padding(20.dp),
                                 horizontalAlignment = Alignment.CenterHorizontally,
                                 verticalArrangement = Arrangement.spacedBy(8.dp)
                             ) {
-                                Text(
-                                    text = "Соберите перевод на английском",
-                                    style = MaterialTheme.typography.labelMedium,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                                Text(
-                                    text = card.russian,
-                                    style = MaterialTheme.typography.headlineMedium,
-                                    textAlign = TextAlign.Center
-                                )
-                                if (card.transcription.isNotBlank()) {
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                ) {
+                                    LevelTagChip(level = card.cefrLevel)
                                     Text(
                                         text = "${card.partOfSpeech} • ${state.targetLetters.length} букв",
                                         style = MaterialTheme.typography.labelMedium,
                                         color = MaterialTheme.colorScheme.primary
                                     )
                                 }
+                                Text(
+                                    text = card.russian,
+                                    style = MaterialTheme.typography.headlineMedium,
+                                    textAlign = TextAlign.Center
+                                )
+                                Text(
+                                    text = state.difficulty.hintRu,
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
                             }
                         }
 
-                        // Answer slots
                         val slotBorderColor = when {
                             !state.isChecked -> MaterialTheme.colorScheme.primary
                             state.isCorrect -> extended.success
@@ -268,7 +311,6 @@ fun WordBuilderScreen(
                             }
                         }
 
-                        // Scrambled 48dp letter tiles
                         FlowRow(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally),
@@ -312,7 +354,7 @@ fun WordBuilderScreen(
                         }
                     }
 
-                    Spacer(modifier = Modifier.height(12.dp))
+                    Spacer(modifier = Modifier.height(10.dp))
 
                     if (!state.isChecked) {
                         Row(

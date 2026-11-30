@@ -17,6 +17,7 @@ import ru.sfedu.syntara.domain.model.TrainingMode
  */
 sealed class LexiRoute(val route: String) {
     data object Home : LexiRoute("home")
+    data object PlacementTest : LexiRoute("placement")
     data object Dictionary : LexiRoute("dictionary")
     data object Grammar : LexiRoute("grammar")
     data object Profile : LexiRoute("profile")

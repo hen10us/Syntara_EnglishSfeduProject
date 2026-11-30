@@ -345,16 +345,30 @@ fun LevelTagChip(
     level: String,
     modifier: Modifier = Modifier
 ) {
+    val cleanCode = level.uppercase().trim()
+    val (bg, fg) = when {
+        cleanCode.contains("C1") || cleanCode.contains("C2") ->
+            Color(0xFFFDE2D8) to Color(0xFF9A2B12)
+        cleanCode.contains("B2") ->
+            Color(0xFFFEF3C7) to Color(0xFF92400E)
+        cleanCode.contains("B1") ->
+            Color(0xFFE0F2FE) to Color(0xFF075985)
+        cleanCode.contains("A2") ->
+            Color(0xFFCFF3F2) to Color(0xFF065F63)
+        else ->
+            Color(0xFFDCFCE7) to Color(0xFF166534)
+    }
+
     Surface(
         modifier = modifier,
         shape = RoundedCornerShape(8.dp),
-        color = MaterialTheme.colorScheme.secondaryContainer
+        color = bg
     ) {
         Text(
             text = level,
             style = MaterialTheme.typography.labelSmall,
             fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.onSecondaryContainer,
+            color = fg,
             modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
         )
     }

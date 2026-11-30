@@ -7,6 +7,7 @@ import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Update
 import kotlinx.coroutines.flow.Flow
+import ru.sfedu.syntara.data.local.entity.CustomGrammarTopicEntity
 import ru.sfedu.syntara.data.local.entity.DailyActivityEntity
 import ru.sfedu.syntara.data.local.entity.DeckEntity
 import ru.sfedu.syntara.data.local.entity.GrammarBookmarkEntity
@@ -23,6 +24,9 @@ interface DeckDao {
 
     @Query("SELECT * FROM decks WHERE id = :deckId LIMIT 1")
     suspend fun getDeckById(deckId: Long): DeckEntity?
+
+    @Query("SELECT * FROM decks")
+    suspend fun getAllDecks(): List<DeckEntity>
 
     @Query("SELECT COUNT(*) FROM decks")
     suspend fun countDecks(): Int
@@ -119,4 +123,13 @@ interface GrammarBookmarkDao {
 
     @Query("DELETE FROM grammar_bookmarks WHERE topic_id = :topicId")
     suspend fun removeBookmark(topicId: String)
+}
+
+@Dao
+interface CustomGrammarTopicDao {
+    @Query("SELECT * FROM custom_grammar_topics ORDER BY level ASC, title ASC")
+    fun observeCustomTopics(): Flow<List<CustomGrammarTopicEntity>>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertTopics(topics: List<CustomGrammarTopicEntity>)
 }
