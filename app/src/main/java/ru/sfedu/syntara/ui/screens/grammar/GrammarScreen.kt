@@ -228,7 +228,9 @@ fun GrammarDetailScreen(
     onBack: () -> Unit
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
-    val topic = state.topics.firstOrNull { it.id == topicId } ?: GrammarCatalog.findById(topicId)
+    val topic = state.allTopics.firstOrNull { it.id == topicId }
+        ?: state.topics.firstOrNull { it.id == topicId }
+        ?: GrammarCatalog.findById(topicId)
     val extended = LexiTheme.extended
 
     Scaffold(
