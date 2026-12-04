@@ -9,7 +9,7 @@ data class SeedDeckBundle(
 )
 
 /**
- * Curated offline vocabulary decks (A1–B2, 66 cards) preloaded on first launch.
+ * Curated offline vocabulary decks (A1–B2, 70 cards) preloaded on first launch.
  */
 object SeedData {
 
@@ -36,7 +36,9 @@ object SeedData {
                 card("prepare", "/prɪˈpeər/", "готовиться", "We need to prepare for the exam.", "Нам нужно подготовиться к экзамену.", "verb"),
                 card("effort", "/ˈef.ət/", "усилие", "Consistent effort brings real progress.", "Последовательные усилия приносят реальный прогресс.", "noun"),
                 card("solution", "/səˈluː.ʃən/", "решение", "They found a simple solution quickly.", "Они быстро нашли простое решение.", "noun"),
-                card("confident", "/ˈkɒn.fɪ.dənt/", "уверенный", "Practice makes you feel more confident.", "Практика помогает чувствовать себя увереннее.", "adj")
+                card("confident", "/ˈkɒn.fɪ.dənt/", "уверенный", "Practice makes you feel more confident.", "Практика помогает чувствовать себя увереннее.", "adj"),
+                card("compare", "/kəmˈpeər/", "сравнивать", "Compare both translations carefully.", "Внимательно сравни оба перевода.", "verb"),
+                card("attention", "/əˈten.ʃən/", "внимание", "Pay close attention to word stress.", "Обращай пристальное внимание на ударение в словах.", "noun")
             )
         ),
         SeedDeckBundle(
@@ -60,7 +62,9 @@ object SeedData {
                 card("reservation", "/ˌrez.əˈveɪ.ʃən/", "бронирование", "I have a hotel reservation under my name.", "У меня бронь в отеле на моё имя.", "noun"),
                 card("delayed", "/dɪˈleɪd/", "задержанный", "The train was delayed due to heavy rain.", "Поезд задержали из-за сильного дождя.", "adj"),
                 card("landmark", "/ˈlænd.mɑːk/", "достопримечательность", "This bridge is the city's famous landmark.", "Этот мост — знаменитая достопримечательность города.", "noun"),
-                card("commute", "/kəˈmjuːt/", "поездка на работу", "Her daily commute by metro takes half an hour.", "Её ежедневная поездка на метро занимает полчаса.", "noun")
+                card("commute", "/kəˈmjuːt/", "поездка на работу", "Her daily commute by metro takes half an hour.", "Её ежедневная поездка на метро занимает полчаса.", "noun"),
+                card("arrival", "/əˈraɪ.vəl/", "прибытие", "The arrival hall was bright and spacious.", "Зал прибытия был светлым и просторным.", "noun"),
+                card("ticket", "/ˈtɪk.ɪt/", "билет", "Keep your digital ticket ready at the gate.", "Держите электронный билет наготове у выхода.", "noun")
             )
         ),
         SeedDeckBundle(

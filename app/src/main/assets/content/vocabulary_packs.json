@@ -1,5 +1,5 @@
 {
-  "packVersion": 2,
+  "packVersion": 3,
   "decks": [
     {
       "title": "Базовый словарь A1",
@@ -23,7 +23,9 @@
         {"english": "simple", "transcription": "/ˈsɪm.pəl/", "russian": "простой", "exampleEn": "This rule is surprisingly simple.", "exampleRu": "Это правило на удивление простое.", "partOfSpeech": "adj", "cefrLevel": "A1"},
         {"english": "useful", "transcription": "/ˈjuːs.fəl/", "russian": "полезный", "exampleEn": "Flashcards are a very useful tool.", "exampleRu": "Флэш-карточки — очень полезный инструмент.", "partOfSpeech": "adj", "cefrLevel": "A1"},
         {"english": "decide", "transcription": "/dɪˈsaɪd/", "russian": "решать", "exampleEn": "Let us decide which deck to study next.", "exampleRu": "Давай решим, какую колоду учить следующей.", "partOfSpeech": "verb", "cefrLevel": "A1"},
-        {"english": "curious", "transcription": "/ˈkjʊə.ri.əs/", "russian": "любознательный", "exampleEn": "Curious students ask thoughtful questions.", "exampleRu": "Любознательные студенты задают вдумчивые вопросы.", "partOfSpeech": "adj", "cefrLevel": "A2"}
+        {"english": "curious", "transcription": "/ˈkjʊə.ri.əs/", "russian": "любознательный", "exampleEn": "Curious students ask thoughtful questions.", "exampleRu": "Любознательные студенты задают вдумчивые вопросы.", "partOfSpeech": "adj", "cefrLevel": "A2"},
+        {"english": "compare", "transcription": "/kəmˈpeər/", "russian": "сравнивать", "exampleEn": "Compare both translations carefully.", "exampleRu": "Внимательно сравни оба перевода.", "partOfSpeech": "verb", "cefrLevel": "A1"},
+        {"english": "attention", "transcription": "/əˈten.ʃən/", "russian": "внимание", "exampleEn": "Pay close attention to word stress.", "exampleRu": "Обращай пристальное внимание на ударение в словах.", "partOfSpeech": "noun", "cefrLevel": "A2"}
       ]
     },
     {
@@ -73,7 +75,9 @@
         {"english": "passport", "transcription": "/ˈpɑːs.pɔːt/", "russian": "загранпаспорт", "exampleEn": "Make sure your passport is valid.", "exampleRu": "Убедитесь, что ваш паспорт действителен.", "partOfSpeech": "noun", "cefrLevel": "A1"},
         {"english": "souvenir", "transcription": "/ˌsuː.vənˈɪər/", "russian": "сувенир", "exampleEn": "She bought a handmade souvenir at the market.", "exampleRu": "Она купила сувенир ручной работы на рынке.", "partOfSpeech": "noun", "cefrLevel": "A2"},
         {"english": "accommodation", "transcription": "/əˌkɒm.əˈdeɪ.ʃən/", "russian": "жильё, размещение", "exampleEn": "Book accommodation early during peak season.", "exampleRu": "Бронируйте жильё заранее в высокий сезон.", "partOfSpeech": "noun", "cefrLevel": "B1"},
-        {"english": "scenic", "transcription": "/ˈsiː.nɪk/", "russian": "живописный", "exampleEn": "We chose the scenic mountain road.", "exampleRu": "Мы выбрали живописную горную дорогу.", "partOfSpeech": "adj", "cefrLevel": "B2"}
+        {"english": "scenic", "transcription": "/ˈsiː.nɪk/", "russian": "живописный", "exampleEn": "We chose the scenic mountain road.", "exampleRu": "Мы выбрали живописную горную дорогу.", "partOfSpeech": "adj", "cefrLevel": "B2"},
+        {"english": "arrival", "transcription": "/əˈraɪ.vəl/", "russian": "прибытие", "exampleEn": "The arrival hall was bright and spacious.", "exampleRu": "Зал прибытия был светлым и просторным.", "partOfSpeech": "noun", "cefrLevel": "A2"},
+        {"english": "ticket", "transcription": "/ˈtɪk.ɪt/", "russian": "билет", "exampleEn": "Keep your digital ticket ready at the gate.", "exampleRu": "Держите электронный билет наготове у выхода.", "partOfSpeech": "noun", "cefrLevel": "A1"}
       ]
     },
     {

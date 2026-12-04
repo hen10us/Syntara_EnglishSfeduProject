@@ -392,7 +392,7 @@ class SyntaraRepository(
     }
 
     companion object {
-        const val CURRENT_ASSET_PACK_VERSION = 2
+        const val CURRENT_ASSET_PACK_VERSION = 3
         private const val ASSET_VOCAB_PATH = "content/vocabulary_packs.json"
         private const val ASSET_GRAMMAR_PATH = "content/grammar_topics.json"
         private val DATE_FORMAT = DateTimeFormatter.ISO_LOCAL_DATE
