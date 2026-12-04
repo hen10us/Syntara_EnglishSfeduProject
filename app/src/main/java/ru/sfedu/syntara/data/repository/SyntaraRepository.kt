@@ -1,23 +1,31 @@
 package ru.sfedu.syntara.data.repository
 
 import androidx.room.withTransaction
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
+import ru.sfedu.syntara.data.content.ContentPackManager
+import ru.sfedu.syntara.data.content.ImportSummary
+import ru.sfedu.syntara.data.local.GrammarCatalog
 import ru.sfedu.syntara.data.local.SyntaraDatabase
 import ru.sfedu.syntara.data.local.SeedData
+import ru.sfedu.syntara.data.local.SeedDeckBundle
 import ru.sfedu.syntara.data.local.UserPreferencesStore
 import ru.sfedu.syntara.data.local.entity.DailyActivityEntity
 import ru.sfedu.syntara.data.local.entity.DeckEntity
 import ru.sfedu.syntara.data.local.entity.GrammarBookmarkEntity
 import ru.sfedu.syntara.data.local.entity.TrainingSessionEntity
+import ru.sfedu.syntara.data.local.entity.toCustomEntity
 import ru.sfedu.syntara.data.local.entity.toDomain
 import ru.sfedu.syntara.data.local.entity.toEntity
 import ru.sfedu.syntara.domain.model.DailyActivity
 import ru.sfedu.syntara.domain.model.Deck
 import ru.sfedu.syntara.domain.model.DeckWithStats
+import ru.sfedu.syntara.domain.model.GrammarTopic
 import ru.sfedu.syntara.domain.model.LearningStatus
 import ru.sfedu.syntara.domain.model.ProgressOverview
 import ru.sfedu.syntara.domain.model.TrainingMode
@@ -28,13 +36,15 @@ import java.time.format.DateTimeFormatter
 
 class SyntaraRepository(
     private val database: SyntaraDatabase,
-    private val preferences: UserPreferencesStore
+    private val preferences: UserPreferencesStore,
+    private val assetReader: (String) -> String? = { null }
 ) {
     private val deckDao = database.deckDao()
     private val wordCardDao = database.wordCardDao()
     private val sessionDao = database.trainingSessionDao()
     private val activityDao = database.dailyActivityDao()
     private val bookmarkDao = database.grammarBookmarkDao()
+    private val customGrammarDao = database.customGrammarTopicDao()
 
     private val seedMutex = Mutex()
     @Volatile
@@ -44,25 +54,144 @@ class SyntaraRepository(
         if (seeded) return
         seedMutex.withLock {
             if (seeded) return
-            if (deckDao.countDecks() == 0) {
+            val needsSeedOrUpgrade = deckDao.countDecks() == 0 ||
+                preferences.getContentPackVersion() < CURRENT_ASSET_PACK_VERSION
+
+            if (needsSeedOrUpgrade) {
+                val vocabJson = assetReader(ASSET_VOCAB_PATH)
+                val vocabBundles = if (!vocabJson.isNullOrBlank()) {
+                    runCatching { ContentPackManager.parsePack(vocabJson, markDecksBuiltIn = true).decks }
+                        .getOrElse { SeedData.buildInitialDecks() }
+                        .ifEmpty { SeedData.buildInitialDecks() }
+                } else {
+                    SeedData.buildInitialDecks()
+                }
+
+                val grammarJson = assetReader(ASSET_GRAMMAR_PATH)
+                val assetGrammarTopics = if (!grammarJson.isNullOrBlank()) {
+                    runCatching { ContentPackManager.parsePack(grammarJson).grammarTopics }
+                        .getOrElse { GrammarCatalog.topics }
+                } else {
+                    GrammarCatalog.topics
+                }
+
                 database.withTransaction {
-                    if (deckDao.countDecks() == 0) {
-                        SeedData.buildInitialDecks().forEach { bundle ->
-                            val deckId = deckDao.insertDeck(bundle.deck)
-                            val cardsWithDeck = bundle.cards.map {
-                                it.copy(
-                                    deckId = deckId,
-                                    cefrLevel = it.cefrLevel.ifBlank { bundle.deck.levelTag }
-                                )
-                            }
-                            wordCardDao.insertCards(cardsWithDeck)
-                        }
+                    mergeDecksSafely(vocabBundles)
+                    if (assetGrammarTopics.isNotEmpty()) {
+                        customGrammarDao.upsertTopics(assetGrammarTopics.map { it.toCustomEntity() })
                     }
                 }
+                preferences.setContentPackVersion(CURRENT_ASSET_PACK_VERSION)
             }
             seeded = true
         }
     }
+
+    private suspend fun mergeDecksSafely(bundles: List<SeedDeckBundle>): Pair<Int, Int> {
+        val existingDecksByTitle = deckDao.getAllDecks()
+            .associateBy { it.title.trim().lowercase() }
+            .toMutableMap()
+
+        var decksAddedOrUpdated = 0
+        var cardsInserted = 0
+
+        bundles.forEach { bundle ->
+            val normalizedTitle = bundle.deck.title.trim().lowercase()
+            val existingDeck = existingDecksByTitle[normalizedTitle]
+            val targetDeckId = if (existingDeck != null) {
+                existingDeck.id
+            } else {
+                val newId = deckDao.insertDeck(bundle.deck)
+                existingDecksByTitle[normalizedTitle] = bundle.deck.copy(id = newId)
+                decksAddedOrUpdated++
+                newId
+            }
+
+            val existingWords = wordCardDao.getCardsByDeck(targetDeckId)
+                .map { it.english.trim().lowercase() }
+                .toHashSet()
+
+            val newCards = bundle.cards
+                .filter { card ->
+                    val key = card.english.trim().lowercase()
+                    key.isNotEmpty() && existingWords.add(key)
+                }
+                .map { card ->
+                    card.copy(
+                        deckId = targetDeckId,
+                        cefrLevel = card.cefrLevel.ifBlank { bundle.deck.levelTag }
+                    )
+                }
+
+            if (newCards.isNotEmpty()) {
+                wordCardDao.insertCards(newCards)
+                cardsInserted += newCards.size
+                if (existingDeck != null) {
+                    decksAddedOrUpdated++
+                }
+            }
+        }
+        return decksAddedOrUpdated to cardsInserted
+    }
+
+    suspend fun importPackFromJson(jsonText: String): ImportSummary {
+        ensureSeeded()
+        val parsed = ContentPackManager.parsePack(jsonText, markDecksBuiltIn = false)
+        if (parsed.decks.isEmpty() && parsed.grammarTopics.isEmpty()) {
+            throw IllegalArgumentException("Пакет не содержит валидных колод или правил грамматики")
+        }
+
+        var decksCount = 0
+        var cardsCount = 0
+        database.withTransaction {
+            val (dCount, cCount) = mergeDecksSafely(parsed.decks)
+            decksCount = dCount
+            cardsCount = cCount
+            if (parsed.grammarTopics.isNotEmpty()) {
+                customGrammarDao.upsertTopics(parsed.grammarTopics.map { it.toCustomEntity() })
+            }
+        }
+        return ImportSummary(
+            decksImported = decksCount,
+            cardsImported = cardsCount,
+            grammarTopicsImported = parsed.grammarTopics.size
+        )
+    }
+
+    suspend fun downloadAndImportPackFromUrl(url: String): ImportSummary {
+        val json = withContext(Dispatchers.IO) {
+            ContentPackManager.downloadJsonOverHttps(url)
+        }
+        return importPackFromJson(json)
+    }
+
+    suspend fun exportDeckToJson(deckId: Long): Pair<String, String> {
+        val deck = deckDao.getDeckById(deckId)?.toDomain()
+            ?: throw IllegalArgumentException("Колода не найдена")
+        val cards = wordCardDao.getCardsByDeck(deckId).map { it.toDomain() }
+        val safeName = deck.title
+            .lowercase()
+            .replace(Regex("[^a-zа-я0-9_-]+"), "_")
+            .trim('_')
+            .ifEmpty { "deck_$deckId" }
+        return "${safeName}.json" to ContentPackManager.exportDeckToJson(deck, cards)
+    }
+
+    fun observeAllGrammarTopics(): Flow<List<GrammarTopic>> =
+        combine(
+            customGrammarDao.observeCustomTopics(),
+            bookmarkDao.observeBookmarkedTopicIds()
+        ) { customEntities, bookmarkedIdsList ->
+            val bookmarked = bookmarkedIdsList.toSet()
+            val mergedById = LinkedHashMap<String, GrammarTopic>()
+            GrammarCatalog.topics.forEach { topic ->
+                mergedById[topic.id] = topic.copy(isBookmarked = topic.id in bookmarked)
+            }
+            customEntities.forEach { entity ->
+                mergedById[entity.id] = entity.toDomain(isBookmarked = entity.id in bookmarked)
+            }
+            mergedById.values.toList()
+        }
 
     fun observeDecksWithStats(): Flow<List<DeckWithStats>> =
         combine(
@@ -263,6 +392,9 @@ class SyntaraRepository(
     }
 
     companion object {
+        const val CURRENT_ASSET_PACK_VERSION = 3
+        private const val ASSET_VOCAB_PATH = "content/vocabulary_packs.json"
+        private const val ASSET_GRAMMAR_PATH = "content/grammar_topics.json"
         private val DATE_FORMAT = DateTimeFormatter.ISO_LOCAL_DATE
 
         fun todayDateKey(today: LocalDate = LocalDate.now()): String = today.format(DATE_FORMAT)

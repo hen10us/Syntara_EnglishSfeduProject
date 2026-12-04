@@ -144,7 +144,7 @@ private fun WelcomeStage(
                         )
                     }
                     Text(
-                        text = "Добро пожаловать в Syntara",
+                        text = "Добро пожаловать в «Синтара»",
                         style = MaterialTheme.typography.headlineMedium,
                         color = Color.White
                     )

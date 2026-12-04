@@ -20,7 +20,8 @@ data class GrammarUiState(
     val selectedCategory: String? = null,
     val onlyBookmarked: Boolean = false,
     val categories: List<String> = GrammarCatalog.categories,
-    val topics: List<GrammarTopic> = emptyList()
+    val topics: List<GrammarTopic> = emptyList(),
+    val allTopics: List<GrammarTopic> = emptyList()
 )
 
 class GrammarViewModel(
@@ -31,16 +32,20 @@ class GrammarViewModel(
     private val categoryFlow = MutableStateFlow<String?>(null)
     private val bookmarksOnlyFlow = MutableStateFlow(false)
 
+    init {
+        viewModelScope.launch {
+            repository.ensureSeeded()
+        }
+    }
+
     val uiState: StateFlow<GrammarUiState> = combine(
         queryFlow,
         categoryFlow,
         bookmarksOnlyFlow,
-        repository.observeBookmarkedGrammarIds()
-    ) { query, category, onlyBookmarked, bookmarkedIds ->
+        repository.observeAllGrammarTopics()
+    ) { query, category, onlyBookmarked, allTopics ->
         val trimmed = query.trim()
-        val enriched = GrammarCatalog.topics.map { topic ->
-            topic.copy(isBookmarked = topic.id in bookmarkedIds)
-        }.filter { topic ->
+        val filtered = allTopics.filter { topic ->
             val matchesCat = category == null || topic.category == category
             val matchesBm = !onlyBookmarked || topic.isBookmarked
             val matchesQuery = trimmed.isEmpty() ||
@@ -50,11 +55,16 @@ class GrammarViewModel(
                 topic.category.contains(trimmed, ignoreCase = true)
             matchesCat && matchesBm && matchesQuery
         }
+        val dynamicCategories = allTopics.map { it.category }.distinct()
+            .ifEmpty { GrammarCatalog.categories }
+
         GrammarUiState(
             query = query,
             selectedCategory = category,
             onlyBookmarked = onlyBookmarked,
-            topics = enriched
+            categories = dynamicCategories,
+            topics = filtered,
+            allTopics = allTopics
         )
     }.stateIn(
         scope = viewModelScope,

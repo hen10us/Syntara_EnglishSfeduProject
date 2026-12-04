@@ -6,7 +6,18 @@ import ru.sfedu.syntara.data.local.UserPreferencesStore
 import ru.sfedu.syntara.data.repository.SyntaraRepository
 
 class AppContainer(context: Context) {
-    val database: SyntaraDatabase by lazy { SyntaraDatabase.getInstance(context) }
-    val preferences: UserPreferencesStore by lazy { UserPreferencesStore(context) }
-    val repository: SyntaraRepository by lazy { SyntaraRepository(database, preferences) }
+    private val appContext = context.applicationContext
+    val database: SyntaraDatabase by lazy { SyntaraDatabase.getInstance(appContext) }
+    val preferences: UserPreferencesStore by lazy { UserPreferencesStore(appContext) }
+    val repository: SyntaraRepository by lazy {
+        SyntaraRepository(
+            database = database,
+            preferences = preferences,
+            assetReader = { relativePath ->
+                runCatching {
+                    appContext.assets.open(relativePath).bufferedReader(Charsets.UTF_8).use { it.readText() }
+                }.getOrNull()
+            }
+        )
+    }
 }

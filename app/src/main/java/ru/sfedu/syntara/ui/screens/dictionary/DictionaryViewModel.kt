@@ -25,7 +25,10 @@ data class DictionaryUiState(
     val decks: List<DeckWithStats> = emptyList(),
     val matchingCards: List<WordCard> = emptyList(),
     val deckTitlesById: Map<Long, String> = emptyMap(),
-    val validationError: String? = null
+    val validationError: String? = null,
+    val isImportingPack: Boolean = false,
+    val packStatusMessage: String? = null,
+    val packStatusIsError: Boolean = false
 ) {
     val isWordSearchActive: Boolean
         get() = query.isNotBlank() || selectedStatus != null
@@ -38,14 +41,15 @@ class DictionaryViewModel(
     private val queryFlow = MutableStateFlow("")
     private val statusFilterFlow = MutableStateFlow<LearningStatus?>(null)
     private val errorFlow = MutableStateFlow<String?>(null)
+    private val packStateFlow = MutableStateFlow(Triple(false, null as String?, false))
 
     val uiState: StateFlow<DictionaryUiState> = combine(
         queryFlow,
         statusFilterFlow,
         repository.observeDecksWithStats(),
         repository.observeAllCards(),
-        errorFlow
-    ) { query, status, decks, cards, error ->
+        combine(errorFlow, packStateFlow) { err, pack -> err to pack }
+    ) { query, status, decks, cards, (error, packTriple) ->
         val trimmed = query.trim()
         val filteredCards = cards.filter { card ->
             val matchesStatus = status == null || card.status == status
@@ -70,7 +74,10 @@ class DictionaryViewModel(
             decks = filteredDecks,
             matchingCards = filteredCards,
             deckTitlesById = decks.associate { it.deck.id to it.deck.title },
-            validationError = error
+            validationError = error,
+            isImportingPack = packTriple.first,
+            packStatusMessage = packTriple.second,
+            packStatusIsError = packTriple.third
         )
     }.stateIn(
         scope = viewModelScope,
@@ -88,6 +95,80 @@ class DictionaryViewModel(
 
     fun clearError() {
         errorFlow.value = null
+    }
+
+    fun clearPackStatus() {
+        packStateFlow.value = Triple(false, null, false)
+    }
+
+    fun importFromJson(jsonText: String) {
+        viewModelScope.launch {
+            packStateFlow.value = Triple(true, null, false)
+            runCatching { repository.importPackFromJson(jsonText) }
+                .onSuccess { summary ->
+                    packStateFlow.value = Triple(
+                        false,
+                        "Импортировано: ${summary.decksImported} колод, ${summary.cardsImported} слов, ${summary.grammarTopicsImported} правил",
+                        false
+                    )
+                }
+                .onFailure { err ->
+                    packStateFlow.value = Triple(
+                        false,
+                        err.message ?: "Не удалось прочитать JSON-пакет",
+                        true
+                    )
+                }
+        }
+    }
+
+    fun downloadPackFromUrl(url: String) {
+        if (url.isBlank()) {
+            packStateFlow.value = Triple(false, "Введите HTTPS-ссылку на JSON-пакет", true)
+            return
+        }
+        viewModelScope.launch {
+            packStateFlow.value = Triple(true, null, false)
+            runCatching { repository.downloadAndImportPackFromUrl(url) }
+                .onSuccess { summary ->
+                    packStateFlow.value = Triple(
+                        false,
+                        "Скачано и добавлено: ${summary.decksImported} колод, ${summary.cardsImported} слов, ${summary.grammarTopicsImported} правил",
+                        false
+                    )
+                }
+                .onFailure { err ->
+                    packStateFlow.value = Triple(
+                        false,
+                        err.message ?: "Ошибка загрузки пакета по HTTPS",
+                        true
+                    )
+                }
+        }
+    }
+
+    fun exportDeckJson(deckId: Long, onReady: (fileName: String, json: String) -> Unit) {
+        viewModelScope.launch {
+            runCatching { repository.exportDeckToJson(deckId) }
+                .onSuccess { (fileName, json) ->
+                    onReady(fileName, json)
+                }
+                .onFailure { err ->
+                    packStateFlow.value = Triple(
+                        false,
+                        err.message ?: "Не удалось экспортировать колоду",
+                        true
+                    )
+                }
+        }
+    }
+
+    fun notifyExportSuccess(fileName: String) {
+        packStateFlow.value = Triple(false, "Колода сохранена в файл $fileName", false)
+    }
+
+    fun notifyExportError(message: String) {
+        packStateFlow.value = Triple(false, message, true)
     }
 
     fun saveDeck(

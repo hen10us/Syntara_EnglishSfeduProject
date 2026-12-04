@@ -183,7 +183,7 @@ fun ProfileScreen(
 
         item(key = "about_footer") {
             Text(
-                text = "Syntara v1.0.0 • Автономное приложение ИАЯ • ЮФУ, ИКТИБ, каф. МОП ЭВМ",
+                text = "Синтара v1.0.0 • Автономное приложение ИАЯ • ЮФУ, ИКТИБ, каф. МОП ЭВМ",
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(vertical = 8.dp)
