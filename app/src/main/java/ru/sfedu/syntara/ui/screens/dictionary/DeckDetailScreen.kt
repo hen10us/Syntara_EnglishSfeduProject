@@ -24,8 +24,10 @@ import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material.icons.rounded.Edit
+import androidx.compose.material.icons.rounded.Headphones
 import androidx.compose.material.icons.rounded.Quiz
 import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material.icons.rounded.Style
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.AssistChip
@@ -59,6 +61,8 @@ import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import ru.sfedu.syntara.data.audio.SpeechManager
+import ru.sfedu.syntara.data.local.UserPreferencesStore
 import ru.sfedu.syntara.domain.model.LearningStatus
 import ru.sfedu.syntara.domain.model.TrainingMode
 import ru.sfedu.syntara.domain.model.WordCard
@@ -66,6 +70,8 @@ import ru.sfedu.syntara.ui.components.AnimatedLinearProgress
 import ru.sfedu.syntara.ui.components.DeckIconBadge
 import ru.sfedu.syntara.ui.components.EmptyStateCard
 import ru.sfedu.syntara.ui.components.LevelTagChip
+import ru.sfedu.syntara.ui.components.ShareDeckBottomSheet
+import ru.sfedu.syntara.ui.components.SpeakIconButton
 import ru.sfedu.syntara.ui.components.StatusBadge
 
 private val PartOfSpeechOptions = listOf("noun", "verb", "adj", "adv", "phrase")
@@ -75,12 +81,16 @@ private val CardLevelOptions = listOf("A1", "A2", "B1", "B2", "C1")
 @Composable
 fun DeckDetailScreen(
     viewModel: DeckDetailViewModel,
+    speechManager: SpeechManager,
+    preferences: UserPreferencesStore,
     onBack: () -> Unit,
     onStartTraining: (TrainingMode, Long) -> Unit
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val accent by preferences.speechAccent.collectAsStateWithLifecycle()
     val deck = state.deck
     var showCardSheet by remember { mutableStateOf(false) }
+    var showShareSheet by remember { mutableStateOf(false) }
     var editingCard by remember { mutableStateOf<WordCard?>(null) }
     var cardPendingDelete by remember { mutableStateOf<WordCard?>(null) }
 
@@ -92,6 +102,13 @@ fun DeckDetailScreen(
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Назад")
+                    }
+                },
+                actions = {
+                    if (deck != null) {
+                        IconButton(onClick = { showShareSheet = true }) {
+                            Icon(Icons.Rounded.Share, contentDescription = "Поделиться QR / ссылкой")
+                        }
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
@@ -214,6 +231,14 @@ fun DeckDetailScreen(
                                     modifier = Modifier.defaultMinSize(minHeight = 44.dp)
                                 )
                             }
+                            item(key = "m_listen") {
+                                AssistChip(
+                                    onClick = { onStartTraining(TrainingMode.LISTENING, deck.id) },
+                                    label = { Text("Аудирование") },
+                                    leadingIcon = { Icon(Icons.Rounded.Headphones, null, Modifier.size(18.dp)) },
+                                    modifier = Modifier.defaultMinSize(minHeight = 44.dp)
+                                )
+                            }
                             item(key = "m_test") {
                                 AssistChip(
                                     onClick = { onStartTraining(TrainingMode.CONTROL_TEST, deck.id) },
@@ -289,6 +314,7 @@ fun DeckDetailScreen(
                 items(state.visibleCards, key = { it.id }) { card ->
                     WordCardRow(
                         card = card,
+                        onSpeak = { speechManager.speak(card.english, accent, slow = false) },
                         onEdit = {
                             editingCard = card
                             viewModel.clearError()
@@ -324,6 +350,14 @@ fun DeckDetailScreen(
         )
     }
 
+    if (showShareSheet && deck != null) {
+        ShareDeckBottomSheet(
+            deck = deck,
+            cards = state.allCards,
+            onDismiss = { showShareSheet = false }
+        )
+    }
+
     cardPendingDelete?.let { target ->
         AlertDialog(
             onDismissRequest = { cardPendingDelete = null },
@@ -351,6 +385,7 @@ fun DeckDetailScreen(
 @Composable
 private fun WordCardRow(
     card: WordCard,
+    onSpeak: () -> Unit,
     onEdit: () -> Unit,
     onDelete: () -> Unit
 ) {
@@ -408,7 +443,10 @@ private fun WordCardRow(
                         color = MaterialTheme.colorScheme.onSurface
                     )
                 }
-                StatusBadge(status = card.status)
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    SpeakIconButton(onClick = onSpeak, contentDescription = "Озвучить слово")
+                    StatusBadge(status = card.status)
+                }
             }
 
             if (card.exampleEn.isNotBlank()) {

@@ -4,52 +4,99 @@ import androidx.compose.runtime.Immutable
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import ru.sfedu.syntara.data.ai.AiDeckRequest
+import ru.sfedu.syntara.data.ai.AiGeneratedDeckResult
+import ru.sfedu.syntara.data.ai.GeminiDeckGenerator
+import ru.sfedu.syntara.data.content.DeckShareCodec
+import ru.sfedu.syntara.data.content.DecodedShareLink
+import ru.sfedu.syntara.data.content.ParsedContentPack
+import ru.sfedu.syntara.data.content.RemoteCatalog
+import ru.sfedu.syntara.data.content.RemotePackItem
+import ru.sfedu.syntara.data.local.UserPreferencesStore
 import ru.sfedu.syntara.data.repository.SyntaraRepository
+import ru.sfedu.syntara.domain.model.CefrLevel
 import ru.sfedu.syntara.domain.model.Deck
 import ru.sfedu.syntara.domain.model.DeckWithStats
 import ru.sfedu.syntara.domain.model.LearningStatus
+import ru.sfedu.syntara.domain.model.SpeechAccent
 import ru.sfedu.syntara.domain.model.WordCard
 import ru.sfedu.syntara.domain.validation.CardValidator
 import ru.sfedu.syntara.domain.validation.ValidationResult
+
+@Immutable
+data class HubUiState(
+    val isLoadingCatalog: Boolean = false,
+    val catalog: RemoteCatalog? = null,
+    val isCatalogOfflineFallback: Boolean = false,
+    val catalogError: String? = null,
+    val installingPackId: String? = null,
+    val installedPackVersions: Map<String, Int> = emptyMap(),
+    val isGeneratingAi: Boolean = false,
+    val aiError: String? = null,
+    val aiPreview: AiGeneratedDeckResult? = null,
+    val hasGeminiKey: Boolean = false,
+    val pendingShareImport: ParsedContentPack? = null
+)
 
 @Immutable
 data class DictionaryUiState(
     val query: String = "",
     val selectedStatus: LearningStatus? = null,
     val decks: List<DeckWithStats> = emptyList(),
+    val allCards: List<WordCard> = emptyList(),
     val matchingCards: List<WordCard> = emptyList(),
     val deckTitlesById: Map<Long, String> = emptyMap(),
+    val speechAccent: SpeechAccent = SpeechAccent.US,
     val validationError: String? = null,
     val isImportingPack: Boolean = false,
     val packStatusMessage: String? = null,
-    val packStatusIsError: Boolean = false
+    val packStatusIsError: Boolean = false,
+    val hub: HubUiState = HubUiState()
 ) {
     val isWordSearchActive: Boolean
         get() = query.isNotBlank() || selectedStatus != null
 }
 
 class DictionaryViewModel(
-    private val repository: SyntaraRepository
+    private val repository: SyntaraRepository,
+    private val preferences: UserPreferencesStore
 ) : ViewModel() {
 
     private val queryFlow = MutableStateFlow("")
     private val statusFilterFlow = MutableStateFlow<LearningStatus?>(null)
     private val errorFlow = MutableStateFlow<String?>(null)
     private val packStateFlow = MutableStateFlow(Triple(false, null as String?, false))
+    private val hubStateFlow = MutableStateFlow(
+        HubUiState(
+            installedPackVersions = preferences.installedRemotePacks.value,
+            hasGeminiKey = preferences.effectiveGeminiApiKey().isNotBlank()
+        )
+    )
 
     val uiState: StateFlow<DictionaryUiState> = combine(
-        queryFlow,
-        statusFilterFlow,
+        combine(queryFlow, statusFilterFlow) { q, s -> q to s },
         repository.observeDecksWithStats(),
         repository.observeAllCards(),
-        combine(errorFlow, packStateFlow) { err, pack -> err to pack }
-    ) { query, status, decks, cards, (error, packTriple) ->
+        combine(errorFlow, packStateFlow) { err, pack -> err to pack },
+        combine(hubStateFlow, preferences.installedRemotePacks, preferences.speechAccent, preferences.userGeminiApiKey) { hub, installed, accent, _ ->
+            Triple(
+                hub.copy(
+                    installedPackVersions = installed,
+                    hasGeminiKey = preferences.effectiveGeminiApiKey().isNotBlank()
+                ),
+                accent,
+                installed
+            )
+        }
+    ) { (query, status), decks, cards, (error, packTriple), (hub, accent, _) ->
         val trimmed = query.trim()
         val filteredCards = cards.filter { card ->
             val matchesStatus = status == null || card.status == status
@@ -72,12 +119,15 @@ class DictionaryViewModel(
             query = query,
             selectedStatus = status,
             decks = filteredDecks,
+            allCards = cards,
             matchingCards = filteredCards,
             deckTitlesById = decks.associate { it.deck.id to it.deck.title },
+            speechAccent = accent,
             validationError = error,
             isImportingPack = packTriple.first,
             packStatusMessage = packTriple.second,
-            packStatusIsError = packTriple.third
+            packStatusIsError = packTriple.third,
+            hub = hub
         )
     }.stateIn(
         scope = viewModelScope,
@@ -101,6 +151,133 @@ class DictionaryViewModel(
         packStateFlow.value = Triple(false, null, false)
     }
 
+    fun loadRemoteCatalog(forceRefresh: Boolean = false) {
+        val current = hubStateFlow.value
+        if (current.isLoadingCatalog) return
+        if (!forceRefresh && current.catalog != null && !current.isCatalogOfflineFallback) return
+
+        viewModelScope.launch {
+            hubStateFlow.value = hubStateFlow.value.copy(
+                isLoadingCatalog = true,
+                catalogError = null
+            )
+            runCatching { repository.fetchRemoteCatalog() }
+                .onSuccess { (catalog, isFallback) ->
+                    hubStateFlow.value = hubStateFlow.value.copy(
+                        isLoadingCatalog = false,
+                        catalog = catalog,
+                        isCatalogOfflineFallback = isFallback,
+                        catalogError = if (isFallback) {
+                            "Нет связи с GitHub — показан встроенный список паков"
+                        } else null
+                    )
+                }
+                .onFailure { err ->
+                    hubStateFlow.value = hubStateFlow.value.copy(
+                        isLoadingCatalog = false,
+                        catalogError = err.message ?: "Не удалось загрузить каталог"
+                    )
+                }
+        }
+    }
+
+    fun installRemotePack(item: RemotePackItem) {
+        if (hubStateFlow.value.installingPackId != null) return
+        viewModelScope.launch {
+            hubStateFlow.value = hubStateFlow.value.copy(installingPackId = item.id)
+            packStateFlow.value = Triple(true, null, false)
+            runCatching { repository.downloadAndInstallRemotePack(item) }
+                .onSuccess { summary ->
+                    hubStateFlow.value = hubStateFlow.value.copy(installingPackId = null)
+                    val details = buildList {
+                        if (summary.cardsImported > 0) add("${summary.cardsImported} слов")
+                        if (summary.grammarTopicsImported > 0) add("${summary.grammarTopicsImported} правил")
+                    }.joinToString(", ").ifEmpty { "без новых записей (уже добавлено)" }
+                    packStateFlow.value = Triple(false, "Пак «${item.title}» установлен: $details", false)
+                }
+                .onFailure { err ->
+                    hubStateFlow.value = hubStateFlow.value.copy(installingPackId = null)
+                    packStateFlow.value = Triple(
+                        false,
+                        err.message ?: "Ошибка загрузки пака «${item.title}»",
+                        true
+                    )
+                }
+        }
+    }
+
+    fun saveUserGeminiKey(key: String) {
+        preferences.setUserGeminiApiKey(key)
+        hubStateFlow.value = hubStateFlow.value.copy(
+            hasGeminiKey = preferences.effectiveGeminiApiKey().isNotBlank(),
+            aiError = null
+        )
+    }
+
+    fun generateDeckWithAi(topic: String, level: CefrLevel, cardCount: Int) {
+        val apiKey = preferences.effectiveGeminiApiKey()
+        if (apiKey.isBlank()) {
+            hubStateFlow.value = hubStateFlow.value.copy(
+                aiError = "Укажите API-ключ Google Gemini ниже или в разделе «Профиль»"
+            )
+            return
+        }
+        viewModelScope.launch {
+            hubStateFlow.value = hubStateFlow.value.copy(
+                isGeneratingAi = true,
+                aiError = null,
+                aiPreview = null
+            )
+            runCatching {
+                withContext(Dispatchers.IO) {
+                    GeminiDeckGenerator.generateDeckPack(
+                        request = AiDeckRequest(topic = topic, level = level, cardCount = cardCount),
+                        apiKey = apiKey
+                    )
+                }
+            }.onSuccess { result ->
+                hubStateFlow.value = hubStateFlow.value.copy(
+                    isGeneratingAi = false,
+                    aiPreview = result,
+                    aiError = null
+                )
+            }.onFailure { err ->
+                hubStateFlow.value = hubStateFlow.value.copy(
+                    isGeneratingAi = false,
+                    aiError = err.message ?: "Ошибка генерации через Gemini API"
+                )
+            }
+        }
+    }
+
+    fun confirmSaveAiDeck(onSaved: () -> Unit = {}) {
+        val preview = hubStateFlow.value.aiPreview ?: return
+        viewModelScope.launch {
+            packStateFlow.value = Triple(true, null, false)
+            runCatching { repository.importParsedPack(preview.pack) }
+                .onSuccess { summary ->
+                    hubStateFlow.value = hubStateFlow.value.copy(aiPreview = null, aiError = null)
+                    packStateFlow.value = Triple(
+                        false,
+                        "ИИ-колода сохранена: ${summary.cardsImported} новых карточек",
+                        false
+                    )
+                    onSaved()
+                }
+                .onFailure { err ->
+                    packStateFlow.value = Triple(
+                        false,
+                        err.message ?: "Не удалось сохранить сгенерированную колоду",
+                        true
+                    )
+                }
+        }
+    }
+
+    fun clearAiPreview() {
+        hubStateFlow.value = hubStateFlow.value.copy(aiPreview = null, aiError = null)
+    }
+
     fun importFromJson(jsonText: String) {
         viewModelScope.launch {
             packStateFlow.value = Triple(true, null, false)
@@ -120,6 +297,63 @@ class DictionaryViewModel(
                     )
                 }
         }
+    }
+
+    fun handleShareOrHttpsLink(rawLink: String) {
+        val trimmed = rawLink.trim()
+        if (trimmed.isEmpty()) {
+            packStateFlow.value = Triple(false, "Вставьте ссылку syntara:// или https://", true)
+            return
+        }
+        if (trimmed.startsWith("syntara://", ignoreCase = true)) {
+            runCatching { DeckShareCodec.decodeDeepLink(trimmed) }
+                .onSuccess { decoded ->
+                    when (decoded) {
+                        is DecodedShareLink.InlinePack -> {
+                            hubStateFlow.value = hubStateFlow.value.copy(pendingShareImport = decoded.pack)
+                        }
+                        is DecodedShareLink.RemotePackUrl -> {
+                            downloadPackFromUrl(decoded.url)
+                        }
+                    }
+                }
+                .onFailure { err ->
+                    packStateFlow.value = Triple(
+                        false,
+                        err.message ?: "Некорректная ссылка или QR-код syntara://",
+                        true
+                    )
+                }
+        } else {
+            downloadPackFromUrl(trimmed)
+        }
+    }
+
+    fun confirmPendingShareImport() {
+        val pack = hubStateFlow.value.pendingShareImport ?: return
+        hubStateFlow.value = hubStateFlow.value.copy(pendingShareImport = null)
+        viewModelScope.launch {
+            packStateFlow.value = Triple(true, null, false)
+            runCatching { repository.importParsedPack(pack) }
+                .onSuccess { summary ->
+                    packStateFlow.value = Triple(
+                        false,
+                        "Импортировано из QR/ссылки: ${summary.decksImported} колод, ${summary.cardsImported} слов",
+                        false
+                    )
+                }
+                .onFailure { err ->
+                    packStateFlow.value = Triple(
+                        false,
+                        err.message ?: "Ошибка импорта колоды",
+                        true
+                    )
+                }
+        }
+    }
+
+    fun dismissPendingShareImport() {
+        hubStateFlow.value = hubStateFlow.value.copy(pendingShareImport = null)
     }
 
     fun downloadPackFromUrl(url: String) {
@@ -219,9 +453,13 @@ class DictionaryViewModel(
     }
 
     companion object {
-        fun factory(repository: SyntaraRepository) = object : ViewModelProvider.Factory {
+        fun factory(
+            repository: SyntaraRepository,
+            preferences: UserPreferencesStore
+        ) = object : ViewModelProvider.Factory {
             @Suppress("UNCHECKED_CAST")
-            override fun <T : ViewModel> create(modelClass: Class<T>): T = DictionaryViewModel(repository) as T
+            override fun <T : ViewModel> create(modelClass: Class<T>): T =
+                DictionaryViewModel(repository, preferences) as T
         }
     }
 }

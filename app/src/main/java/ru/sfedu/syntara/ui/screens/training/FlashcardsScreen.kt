@@ -60,10 +60,15 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import ru.sfedu.syntara.data.audio.SpeechManager
+import ru.sfedu.syntara.data.local.UserPreferencesStore
+import ru.sfedu.syntara.domain.model.SpeechAccent
 import ru.sfedu.syntara.domain.model.WordCard
 import ru.sfedu.syntara.ui.components.AnimatedLinearProgress
 import ru.sfedu.syntara.ui.components.EmptyStateCard
 import ru.sfedu.syntara.ui.components.LevelTagChip
+import ru.sfedu.syntara.ui.components.PronunciationBar
+import ru.sfedu.syntara.ui.components.SpeakIconButton
 import ru.sfedu.syntara.ui.components.StatusBadge
 import ru.sfedu.syntara.ui.theme.LexiTheme
 import kotlin.math.roundToInt
@@ -72,9 +77,12 @@ import kotlin.math.roundToInt
 @Composable
 fun FlashcardsScreen(
     viewModel: FlashcardsViewModel,
+    speechManager: SpeechManager,
+    preferences: UserPreferencesStore,
     onBack: () -> Unit
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val accent by preferences.speechAccent.collectAsStateWithLifecycle()
     val haptic = LocalHapticFeedback.current
     val extended = LexiTheme.extended
 
@@ -177,6 +185,13 @@ fun FlashcardsScreen(
                     FlipFlashcard3D(
                         card = card,
                         isFlipped = state.isFlipped,
+                        accent = accent,
+                        onSpeakWord = { slow -> speechManager.speak(card.english, accent, slow) },
+                        onSpeakExample = { speechManager.speak(card.exampleEn, accent, slow = false) },
+                        onToggleAccent = {
+                            val next = if (accent == SpeechAccent.US) SpeechAccent.UK else SpeechAccent.US
+                            preferences.setSpeechAccent(next)
+                        },
                         onFlip = {
                             haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                             viewModel.toggleFlip()
@@ -280,6 +295,10 @@ fun FlashcardsScreen(
 private fun FlipFlashcard3D(
     card: WordCard,
     isFlipped: Boolean,
+    accent: SpeechAccent,
+    onSpeakWord: (slow: Boolean) -> Unit,
+    onSpeakExample: () -> Unit,
+    onToggleAccent: () -> Unit,
     onFlip: () -> Unit,
     onSwipeDecision: (Boolean) -> Unit,
     modifier: Modifier = Modifier
@@ -387,6 +406,13 @@ private fun FlipFlashcard3D(
                                 color = MaterialTheme.colorScheme.primary
                             )
                         }
+                        Spacer(modifier = Modifier.height(6.dp))
+                        PronunciationBar(
+                            accent = accent,
+                            onSpeakNormal = { onSpeakWord(false) },
+                            onSpeakSlow = { onSpeakWord(true) },
+                            onToggleAccent = onToggleAccent
+                        )
                     }
 
                     Row(
@@ -458,13 +484,23 @@ private fun FlipFlashcard3D(
                                         .padding(16.dp),
                                     verticalArrangement = Arrangement.spacedBy(6.dp)
                                 ) {
-                                    Text(
-                                        text = card.exampleEn,
-                                        style = MaterialTheme.typography.bodyMedium,
-                                        fontStyle = FontStyle.Italic,
-                                        textAlign = TextAlign.Center,
-                                        modifier = Modifier.fillMaxWidth()
-                                    )
+                                    Row(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.Center
+                                    ) {
+                                        Text(
+                                            text = card.exampleEn,
+                                            style = MaterialTheme.typography.bodyMedium,
+                                            fontStyle = FontStyle.Italic,
+                                            textAlign = TextAlign.Center,
+                                            modifier = Modifier.weight(1f)
+                                        )
+                                        SpeakIconButton(
+                                            onClick = onSpeakExample,
+                                            contentDescription = "Озвучить пример"
+                                        )
+                                    }
                                     if (card.exampleRu.isNotBlank()) {
                                         Text(
                                             text = card.exampleRu,

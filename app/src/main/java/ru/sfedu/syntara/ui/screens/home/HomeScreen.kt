@@ -23,6 +23,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.CompareArrows
 import androidx.compose.material.icons.automirrored.rounded.FactCheck
 import androidx.compose.material.icons.rounded.Abc
+import androidx.compose.material.icons.rounded.Headphones
 import androidx.compose.material.icons.rounded.LocalFireDepartment
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Quiz
@@ -203,6 +204,19 @@ fun HomeScreen(
                         accent = LexiTheme.extended.success,
                         modifier = Modifier.weight(1f),
                         onClick = { onStartTraining(TrainingMode.MATCH_PAIRS, -1L) }
+                    )
+                }
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    TrainingModeCard(
+                        title = "Аудирование",
+                        subtitle = "Слух и диктант (US/UK)",
+                        icon = Icons.Rounded.Headphones,
+                        accent = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.fillMaxWidth(),
+                        onClick = { onStartTraining(TrainingMode.LISTENING, -1L) }
                     )
                 }
             }

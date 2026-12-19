@@ -23,18 +23,25 @@ import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.EmojiEvents
 import androidx.compose.material.icons.rounded.LocalFireDepartment
 import androidx.compose.material.icons.rounded.School
+import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import ru.sfedu.syntara.domain.model.SpeechAccent
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -150,10 +157,15 @@ fun ProfileScreen(
         item(key = "settings") {
             SettingsCard(
                 userLevel = state.userLevel,
+                speechAccent = state.speechAccent,
+                hasGeminiApiKey = state.hasGeminiApiKey,
+                hasCustomGeminiApiKey = state.hasCustomGeminiApiKey,
                 themePreference = state.themePreference,
                 dailyGoal = state.overview.dailyGoalWords,
                 dynamicColor = state.dynamicColor,
                 onUserLevelSelect = viewModel::setUserLevel,
+                onSpeechAccentSelect = viewModel::setSpeechAccent,
+                onSaveGeminiKey = viewModel::setUserGeminiApiKey,
                 onRetakePlacementTest = onRetakePlacementTest,
                 onThemeSelect = viewModel::setTheme,
                 onDailyGoalSelect = viewModel::setDailyGoal,
@@ -183,7 +195,7 @@ fun ProfileScreen(
 
         item(key = "about_footer") {
             Text(
-                text = "Синтара v1.0.0 • Автономное приложение ИАЯ • ЮФУ, ИКТИБ, каф. МОП ЭВМ",
+                text = "Синтара v1.2.0 • Offline-first + Cloud Hub • ЮФУ, ИКТИБ, каф. МОП ЭВМ",
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(vertical = 8.dp)
@@ -448,15 +460,24 @@ private fun LegendRow(label: String, count: Int, color: Color) {
 @Composable
 private fun SettingsCard(
     userLevel: CefrLevel,
+    speechAccent: SpeechAccent,
+    hasGeminiApiKey: Boolean,
+    hasCustomGeminiApiKey: Boolean,
     themePreference: ThemePreference,
     dailyGoal: Int,
     dynamicColor: Boolean,
     onUserLevelSelect: (CefrLevel) -> Unit,
+    onSpeechAccentSelect: (SpeechAccent) -> Unit,
+    onSaveGeminiKey: (String) -> Unit,
     onRetakePlacementTest: () -> Unit,
     onThemeSelect: (ThemePreference) -> Unit,
     onDailyGoalSelect: (Int) -> Unit,
     onDynamicColorToggle: (Boolean) -> Unit
 ) {
+    val extended = LexiTheme.extended
+    var keyDraft by remember { mutableStateOf("") }
+    var keyStatusBanner by remember { mutableStateOf<String?>(null) }
+
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = MaterialTheme.shapes.large,
@@ -523,6 +544,84 @@ private fun SettingsCard(
                             label = { Text("$goal") }
                         )
                     }
+                }
+            }
+
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(
+                    text = "Акцент озвучки (TTS)",
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    SpeechAccent.entries.forEach { acc ->
+                        FilterChip(
+                            selected = speechAccent == acc,
+                            onClick = { onSpeechAccentSelect(acc) },
+                            label = { Text(acc.labelRu) }
+                        )
+                    }
+                }
+            }
+
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(
+                    text = "ИИ-генератор (Google Gemini API)",
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                val statusLabel = when {
+                    hasCustomGeminiApiKey -> "Статус: подключён (локально в приложении)"
+                    hasGeminiApiKey -> "Статус: подключён (из конфигурации сборки)"
+                    else -> "Статус: не задан"
+                }
+                Text(
+                    text = statusLabel,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = if (hasGeminiApiKey) extended.success else MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                OutlinedTextField(
+                    value = keyDraft,
+                    onValueChange = {
+                        keyDraft = it
+                        keyStatusBanner = null
+                    },
+                    label = { Text("Новый API-ключ Gemini") },
+                    placeholder = { Text("AIza... или AQ....") },
+                    singleLine = true,
+                    visualTransformation = PasswordVisualTransformation(),
+                    modifier = Modifier.fillMaxWidth()
+                )
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Button(
+                        onClick = {
+                            onSaveGeminiKey(keyDraft)
+                            keyDraft = ""
+                            keyStatusBanner = "Ключ сохранён локально на устройстве"
+                        },
+                        enabled = keyDraft.isNotBlank(),
+                        shape = RoundedCornerShape(12.dp)
+                    ) {
+                        Text("Сохранить ключ")
+                    }
+                    if (hasCustomGeminiApiKey) {
+                        TextButton(
+                            onClick = {
+                                onSaveGeminiKey("")
+                                keyDraft = ""
+                                keyStatusBanner = "Локальный ключ очищен"
+                            }
+                        ) {
+                            Text("Сбросить")
+                        }
+                    }
+                }
+                keyStatusBanner?.let { msg ->
+                    Text(
+                        text = msg,
+                        style = MaterialTheme.typography.labelSmall,
+                        color = extended.success
+                    )
                 }
             }
 

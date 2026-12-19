@@ -5,4 +5,5 @@
     <string name="nav_dictionary">Словарь</string>
     <string name="nav_grammar">Справочник</string>
     <string name="nav_profile">Профиль</string>
+    <string name="widget_description">Слово дня из вашего словаря с быстрым переключением и отметкой «Знаю»</string>
 </resources>

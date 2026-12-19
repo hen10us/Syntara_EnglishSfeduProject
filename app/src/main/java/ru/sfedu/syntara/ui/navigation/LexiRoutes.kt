@@ -42,6 +42,10 @@ sealed class LexiRoute(val route: String) {
         fun createRoute(deckId: Long): String = "train/match/$deckId"
     }
 
+    data object Listening : LexiRoute("train/listening/{deckId}") {
+        fun createRoute(deckId: Long): String = "train/listening/$deckId"
+    }
+
     data object ControlTest : LexiRoute("test/{deckId}") {
         // deckId == -1L means "All words due for review"
         fun createRoute(deckId: Long = -1L): String = "test/$deckId"
@@ -57,6 +61,7 @@ sealed class LexiRoute(val route: String) {
             TrainingMode.MULTIPLE_CHOICE -> MultipleChoice.createRoute(deckId)
             TrainingMode.WORD_BUILDER -> WordBuilder.createRoute(deckId)
             TrainingMode.MATCH_PAIRS -> MatchPairs.createRoute(deckId)
+            TrainingMode.LISTENING -> Listening.createRoute(deckId)
             TrainingMode.CONTROL_TEST -> ControlTest.createRoute(deckId)
         }
     }

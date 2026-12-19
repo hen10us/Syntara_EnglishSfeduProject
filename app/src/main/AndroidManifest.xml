@@ -16,6 +16,7 @@
         <activity
             android:name=".MainActivity"
             android:exported="true"
+            android:launchMode="singleTop"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -29,6 +30,20 @@
                 <data android:scheme="syntara" />
             </intent-filter>
         </activity>
+
+        <receiver
+            android:name=".widget.WordOfDayWidgetProvider"
+            android:exported="true"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="ru.sfedu.syntara.widget.ACTION_NEXT_WORD" />
+                <action android:name="ru.sfedu.syntara.widget.ACTION_MARK_KNOWN" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/word_of_day_widget_info" />
+        </receiver>
     </application>
 
 </manifest>
