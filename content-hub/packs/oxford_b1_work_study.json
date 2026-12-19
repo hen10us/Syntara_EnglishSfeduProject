@@ -1,0 +1,375 @@
+{
+  "packVersion": 2,
+  "decks": [
+    {
+      "title": "Oxford 3000: Учёба и работа B1",
+      "description": "40 ключевых слов среднего уровня B1 для проектной работы, университетов и деловых переписок.",
+      "levelTag": "B1",
+      "iconKey": "business",
+      "accentHex": "0xFFB57B00",
+      "cards": [
+        {
+          "english": "accurate",
+          "transcription": "/ˈæk.jə.rət/",
+          "russian": "точный",
+          "exampleEn": "Keep your notes accurate and concise.",
+          "exampleRu": "Делай заметки точными и краткими.",
+          "partOfSpeech": "adj",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "achieve",
+          "transcription": "/əˈtʃiːv/",
+          "russian": "достигать",
+          "exampleEn": "You can achieve B2 with daily habits.",
+          "exampleRu": "Можно достичь B2 с помощью ежедневных привычек.",
+          "partOfSpeech": "verb",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "advantage",
+          "transcription": "/ədˈvɑːn.tɪdʒ/",
+          "russian": "преимущество",
+          "exampleEn": "Offline caching gives a real advantage.",
+          "exampleRu": "Офлайн-кэширование даёт реальное преимущество.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "affect",
+          "transcription": "/əˈfekt/",
+          "russian": "влиять",
+          "exampleEn": "Stress can affect short-term memory.",
+          "exampleRu": "Стресс может влиять на кратковременную память.",
+          "partOfSpeech": "verb",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "approach",
+          "transcription": "/əˈprəʊtʃ/",
+          "russian": "подход; приближаться",
+          "exampleEn": "We picked a modular approach for v1.2.",
+          "exampleRu": "Мы выбрали модульный подход для v1.2.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "approve",
+          "transcription": "/əˈpruːv/",
+          "russian": "одобрять",
+          "exampleEn": "The advisor will approve our thesis plan.",
+          "exampleRu": "Руководитель одобрит наш план диплома.",
+          "partOfSpeech": "verb",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "assignment",
+          "transcription": "/əˈsaɪn.mənt/",
+          "russian": "задание",
+          "exampleEn": "Submit the lab assignment by Friday.",
+          "exampleRu": "Сдайте лабораторное задание до пятницы.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "assist",
+          "transcription": "/əˈsɪst/",
+          "russian": "помогать",
+          "exampleEn": "Voice mode assists auditory learners.",
+          "exampleRu": "Голосовой режим помогает тем, кто учится на слух.",
+          "partOfSpeech": "verb",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "attempt",
+          "transcription": "/əˈtempt/",
+          "russian": "попытка",
+          "exampleEn": "Your second attempt was much faster.",
+          "exampleRu": "Твоя вторая попытка была намного быстрее.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "balance",
+          "transcription": "/ˈbæl.əns/",
+          "russian": "баланс",
+          "exampleEn": "Find a balance between speed and clarity.",
+          "exampleRu": "Найди баланс между скоростью и ясностью.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "brief",
+          "transcription": "/briːf/",
+          "russian": "краткий",
+          "exampleEn": "Write a brief summary after each chapter.",
+          "exampleRu": "Пиши краткое резюме после каждой главы.",
+          "partOfSpeech": "adj",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "challenge",
+          "transcription": "/ˈtʃæl.ɪndʒ/",
+          "russian": "вызов, сложная задача",
+          "exampleEn": "Dictation is a fun listening challenge.",
+          "exampleRu": "Диктант — интересный вызов на аудирование.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "combine",
+          "transcription": "/kəmˈbaɪn/",
+          "russian": "комбинировать",
+          "exampleEn": "Combine audio with visual flashcards.",
+          "exampleRu": "Комбинируй аудио с визуальными карточками.",
+          "partOfSpeech": "verb",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "comment",
+          "transcription": "/ˈkɒm.ent/",
+          "russian": "комментарий",
+          "exampleEn": "Add a clear comment on complex logic.",
+          "exampleRu": "Добавляй понятный комментарий к сложной логике.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "commit",
+          "transcription": "/kəˈmɪt/",
+          "russian": "фиксировать; обязываться",
+          "exampleEn": "Commit each feature on its own branch.",
+          "exampleRu": "Фиксируй каждую фичу в отдельной ветке.",
+          "partOfSpeech": "verb",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "concentrate",
+          "transcription": "/ˈkɒn.sən.treɪt/",
+          "russian": "сосредоточиться",
+          "exampleEn": "Mute notifications to concentrate better.",
+          "exampleRu": "Отключи уведомления, чтобы лучше сосредоточиться.",
+          "partOfSpeech": "verb",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "concern",
+          "transcription": "/kənˈsɜːn/",
+          "russian": "беспокойство; касаться",
+          "exampleEn": "Security is our primary concern.",
+          "exampleRu": "Безопасность — наш главный приоритет.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "confident",
+          "transcription": "/ˈkɒn.fɪ.dənt/",
+          "russian": "уверенный",
+          "exampleEn": "Regular speaking makes you confident.",
+          "exampleRu": "Регулярная практика речи придаёт уверенность.",
+          "partOfSpeech": "adj",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "consist",
+          "transcription": "/kənˈsɪst/",
+          "russian": "состоять (из)",
+          "exampleEn": "The catalog consists of ten packs.",
+          "exampleRu": "Каталог состоит из десяти пакетов.",
+          "partOfSpeech": "verb",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "content",
+          "transcription": "/ˈkɒn.tent/",
+          "russian": "содержание, контент",
+          "exampleEn": "Remote content keeps the APK light.",
+          "exampleRu": "Удалённый контент оставляет APK лёгким.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "debate",
+          "transcription": "/dɪˈbeɪt/",
+          "russian": "дискуссия, дебаты",
+          "exampleEn": "We held a lively debate in class.",
+          "exampleRu": "Мы провели оживлённую дискуссию на паре.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "define",
+          "transcription": "/dɪˈfaɪn/",
+          "russian": "определять",
+          "exampleEn": "Define every term before explaining it.",
+          "exampleRu": "Дай определение каждому термину перед объяснением.",
+          "partOfSpeech": "verb",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "deliver",
+          "transcription": "/dɪˈlɪv.ər/",
+          "russian": "доставлять; выполнять",
+          "exampleEn": "Our team will deliver the demo on time.",
+          "exampleRu": "Наша команда подготовит демо вовремя.",
+          "partOfSpeech": "verb",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "demand",
+          "transcription": "/dɪˈmɑːnd/",
+          "russian": "требовать; спрос",
+          "exampleEn": "Good engineers remain in high demand.",
+          "exampleRu": "Хорошие инженеры остаются очень востребованными.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "detail",
+          "transcription": "/ˈdiː.teɪl/",
+          "russian": "деталь, подробность",
+          "exampleEn": "Review each detail before submission.",
+          "exampleRu": "Проверь каждую деталь перед отправкой.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "encourage",
+          "transcription": "/ɪnˈkʌr.ɪdʒ/",
+          "russian": "поощрять",
+          "exampleEn": "Streaks encourage daily consistency.",
+          "exampleRu": "Серии дней поощряют ежедневную регулярность.",
+          "partOfSpeech": "verb",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "ensure",
+          "transcription": "/ɪnˈʃɔːr/",
+          "russian": "гарантировать",
+          "exampleEn": "Unit tests ensure reliable parsing.",
+          "exampleRu": "Модульные тесты гарантируют надёжный парсинг.",
+          "partOfSpeech": "verb",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "essential",
+          "transcription": "/ɪˈsen.ʃəl/",
+          "russian": "существенный, важный",
+          "exampleEn": "Clear goals are essential for progress.",
+          "exampleRu": "Чёткие цели необходимы для прогресса.",
+          "partOfSpeech": "adj",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "expect",
+          "transcription": "/ɪkˈspekt/",
+          "russian": "ожидать",
+          "exampleEn": "We expect strong results at defense.",
+          "exampleRu": "Мы ожидаем сильных результатов на защите.",
+          "partOfSpeech": "verb",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "factor",
+          "transcription": "/ˈfæk.tər/",
+          "russian": "фактор",
+          "exampleEn": "Repetition timing is a key factor.",
+          "exampleRu": "Время повторения — ключевой фактор.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "focus",
+          "transcription": "/ˈfəʊ.kəs/",
+          "russian": "фокусироваться",
+          "exampleEn": "Focus on weak cards before the test.",
+          "exampleRu": "Сфокусируйся на сложных карточках перед тестом.",
+          "partOfSpeech": "verb",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "function",
+          "transcription": "/ˈfʌŋk.ʃən/",
+          "russian": "функция",
+          "exampleEn": "Each screen serves a single function.",
+          "exampleRu": "Каждый экран выполняет одну функцию.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "impact",
+          "transcription": "/ˈɪm.pækt/",
+          "russian": "влияние",
+          "exampleEn": "Visual feedback has a huge impact.",
+          "exampleRu": "Визуальная обратная связь имеет огромное влияние.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "increase",
+          "transcription": "/ɪnˈkriːs/",
+          "russian": "увеличивать",
+          "exampleEn": "Daily reviews increase recall speed.",
+          "exampleRu": "Ежедневные повторения ускоряют вспоминание.",
+          "partOfSpeech": "verb",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "influence",
+          "transcription": "/ˈɪn.flu.əns/",
+          "russian": "влиять; влияние",
+          "exampleEn": "Mentors influence how students think.",
+          "exampleRu": "Наставники влияют на мышление студентов.",
+          "partOfSpeech": "verb",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "issue",
+          "transcription": "/ˈɪʃ.uː/",
+          "russian": "проблема, вопрос",
+          "exampleEn": "We tracked every issue in GitHub.",
+          "exampleRu": "Мы отслеживали каждую задачу в GitHub.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "measure",
+          "transcription": "/ˈmeʒ.ər/",
+          "russian": "измерять",
+          "exampleEn": "Measure accuracy after every quiz.",
+          "exampleRu": "Измеряй точность после каждого теста.",
+          "partOfSpeech": "verb",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "notice",
+          "transcription": "/ˈnəʊ.tɪs/",
+          "russian": "замечать",
+          "exampleEn": "Notice how British vowels sound softer.",
+          "exampleRu": "Заметь, как британские гласные звучат мягче.",
+          "partOfSpeech": "verb",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "require",
+          "transcription": "/rɪˈkwaɪər/",
+          "russian": "требовать",
+          "exampleEn": "Cloud packs require an HTTPS connection.",
+          "exampleRu": "Облачные пакеты требуют HTTPS-соединения.",
+          "partOfSpeech": "verb",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "review",
+          "transcription": "/rɪˈvjuː/",
+          "russian": "повторять; обзор",
+          "exampleEn": "Review due cards to keep mastery high.",
+          "exampleRu": "Повторяй карточки по расписанию для высокого уровня.",
+          "partOfSpeech": "verb",
+          "cefrLevel": "B1"
+        }
+      ]
+    }
+  ],
+  "grammarTopics": []
+}

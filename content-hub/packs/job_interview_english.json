@@ -1,0 +1,330 @@
+{
+  "packVersion": 2,
+  "decks": [
+    {
+      "title": "Собеседование на английском",
+      "description": "35 слов и терминов для резюме, технических интервью и презентации своих проектов.",
+      "levelTag": "B1",
+      "iconKey": "business",
+      "accentHex": "0xFF1D4ED8",
+      "cards": [
+        {
+          "english": "accomplishment",
+          "transcription": "/əˈkʌm.plɪʃ.mənt/",
+          "russian": "достижение",
+          "exampleEn": "Highlight one key accomplishment per role.",
+          "exampleRu": "Выделите по одному ключевому достижению.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "adaptable",
+          "transcription": "/əˈdæp.tə.bəl/",
+          "russian": "адаптивный",
+          "exampleEn": "Startups look for adaptable developers.",
+          "exampleRu": "Стартапы ищут гибких и адаптивных разработчиков.",
+          "partOfSpeech": "adj",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "background",
+          "transcription": "/ˈbæk.ɡraʊnd/",
+          "russian": "опыт, образование",
+          "exampleEn": "Tell us briefly about your background.",
+          "exampleRu": "Расскажите кратко о своём опыте.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "candidate",
+          "transcription": "/ˈkæn.dɪ.dət/",
+          "russian": "кандидат",
+          "exampleEn": "Each candidate solves a short design task.",
+          "exampleRu": "Каждый кандидат решает короткую задачу.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "collaboration",
+          "transcription": "/kəˌlæb.əˈreɪ.ʃən/",
+          "russian": "сотрудничество",
+          "exampleEn": "Cross-team collaboration sped up delivery.",
+          "exampleRu": "Сотрудничество команд ускорило выпуск.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "compensation",
+          "transcription": "/ˌkɒm.penˈseɪ.ʃən/",
+          "russian": "вознаграждение",
+          "exampleEn": "They discuss compensation in the final round.",
+          "exampleRu": "Оплату обсуждают на финальном этапе.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "contribute",
+          "transcription": "/kənˈtrɪb.juːt/",
+          "russian": "вносить вклад",
+          "exampleEn": "I contributed both UI and test coverage.",
+          "exampleRu": "Я внёс вклад и в UI, и в тесты.",
+          "partOfSpeech": "verb",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "cover letter",
+          "transcription": "/ˈkʌv.ər ˈlet.ər/",
+          "russian": "сопроводительное письмо",
+          "exampleEn": "Tailor your cover letter to the role.",
+          "exampleRu": "Адаптируйте сопроводительное письмо к вакансии.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "curiosity",
+          "transcription": "/ˌkjʊə.riˈɒs.ə.ti/",
+          "russian": "любознательность",
+          "exampleEn": "Genuine curiosity drives fast learning.",
+          "exampleRu": "Искренняя любознательность ускоряет обучение.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "delegate",
+          "transcription": "/ˈdel.ɪ.ɡeɪt/",
+          "russian": "делегировать",
+          "exampleEn": "Good leads delegate tasks clearly.",
+          "exampleRu": "Хорошие тимлиды чётко делегируют задачи.",
+          "partOfSpeech": "verb",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "flexible",
+          "transcription": "/ˈflek.sə.bəl/",
+          "russian": "гибкий",
+          "exampleEn": "The team offers a flexible schedule.",
+          "exampleRu": "Команда предлагает гибкий график.",
+          "partOfSpeech": "adj",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "growth",
+          "transcription": "/ɡrəʊθ/",
+          "russian": "профессиональный рост",
+          "exampleEn": "Clear feedback fuels career growth.",
+          "exampleRu": "Чёткая обратная связь питает карьерный рост.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "initiative",
+          "transcription": "/ɪˈnɪʃ.ə.tɪv/",
+          "russian": "инициатива",
+          "exampleEn": "Taking initiative impressed the reviewer.",
+          "exampleRu": "Проявленная инициатива впечатлила ревьюера.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "internship",
+          "transcription": "/ˈɪn.tɜːn.ʃɪp/",
+          "russian": "стажировка",
+          "exampleEn": "A summer internship builds real confidence.",
+          "exampleRu": "Летняя стажировка даёт настоящую уверенность.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "leadership",
+          "transcription": "/ˈliː.də.ʃɪp/",
+          "russian": "лидерство",
+          "exampleEn": "Share an example of peer leadership.",
+          "exampleRu": "Приведите пример лидерства в команде.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "mentorship",
+          "transcription": "/ˈmen.tɔː.ʃɪp/",
+          "russian": "наставничество",
+          "exampleEn": "Early mentorship saves months of guesswork.",
+          "exampleRu": "Раннее наставничество экономит месяцы поиска.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "motivated",
+          "transcription": "/ˈməʊ.tɪ.veɪ.tɪd/",
+          "russian": "мотивированный",
+          "exampleEn": "Self-motivated students ship stronger projects.",
+          "exampleRu": "Мотивированные студенты делают сильные проекты.",
+          "partOfSpeech": "adj",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "negotiation",
+          "transcription": "/nəˌɡəʊ.ʃiˈeɪ.ʃən/",
+          "russian": "переговоры",
+          "exampleEn": "Clear metrics support salary negotiation.",
+          "exampleRu": "Чёткие метрики помогают на переговорах.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "onboarding",
+          "transcription": "/ˈɒn.bɔː.dɪŋ/",
+          "russian": "адаптация новичка",
+          "exampleEn": "Good docs make onboarding effortless.",
+          "exampleRu": "Хорошая документация упрощает онбординг.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "ownership",
+          "transcription": "/ˈəʊ.nə.ʃɪp/",
+          "russian": "ответственность за результат",
+          "exampleEn": "End-to-end ownership builds deep trust.",
+          "exampleRu": "Полная ответственность за результат строит доверие.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "portfolio",
+          "transcription": "/pɔːtˈfəʊ.li.əʊ/",
+          "russian": "портфолио",
+          "exampleEn": "Add your GitHub app to your portfolio.",
+          "exampleRu": "Добавь GitHub-проект в своё портфолио.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "problem-solving",
+          "transcription": "/ˈprɒb.ləm ˈsɒl.vɪŋ/",
+          "russian": "решение задач",
+          "exampleEn": "Demonstrate structured problem-solving steps.",
+          "exampleRu": "Покажи структурированные шаги решения.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "proficient",
+          "transcription": "/prəˈfɪʃ.ənt/",
+          "russian": "свободно владеющий",
+          "exampleEn": "I am proficient in Kotlin and Compose.",
+          "exampleRu": "Я уверенно владею Kotlin и Compose.",
+          "partOfSpeech": "adj",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "qualification",
+          "transcription": "/ˌkwɒl.ɪ.fɪˈkeɪ.ʃən/",
+          "russian": "квалификация",
+          "exampleEn": "List each relevant technical qualification.",
+          "exampleRu": "Укажи каждую релевантную квалификацию.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "recruiter",
+          "transcription": "/rɪˈkruː.tər/",
+          "russian": "рекрутер",
+          "exampleEn": "The recruiter scheduled a screening call.",
+          "exampleRu": "Рекрутер назначил вводный созвон.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "reference",
+          "transcription": "/ˈref.ər.əns/",
+          "russian": "рекомендация",
+          "exampleEn": "Ask your professor for a short reference.",
+          "exampleRu": "Попроси преподавателя о короткой рекомендации.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "remote",
+          "transcription": "/rɪˈməʊt/",
+          "russian": "удалённый",
+          "exampleEn": "Many engineering roles are fully remote.",
+          "exampleRu": "Многие инженерные роли полностью удалённые.",
+          "partOfSpeech": "adj",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "responsibility",
+          "transcription": "/rɪˌspɒn.səˈbɪl.ə.ti/",
+          "russian": "обязанность",
+          "exampleEn": "Testing was my main team responsibility.",
+          "exampleRu": "Тестирование было моей главной обязанностью.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "resume",
+          "transcription": "/ˈrez.juː.meɪ/",
+          "russian": "резюме",
+          "exampleEn": "Keep your resume to a single clean page.",
+          "exampleRu": "Умести резюме на одну аккуратную страницу.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "shortlist",
+          "transcription": "/ˈʃɔːt.lɪst/",
+          "russian": "шорт-лист",
+          "exampleEn": "Strong demos put you on the shortlist.",
+          "exampleRu": "Сильное демо выводит тебя в шорт-лист.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "strength",
+          "transcription": "/streŋθ/",
+          "russian": "сильная сторона",
+          "exampleEn": "Attention to detail is my key strength.",
+          "exampleRu": "Внимание к деталям — моя сильная сторона.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "teamwork",
+          "transcription": "/ˈtiːm.wɜːk/",
+          "russian": "командная работа",
+          "exampleEn": "Code reviews encourage healthy teamwork.",
+          "exampleRu": "Код-ревью развивает здоровую командную работу.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "trade-off",
+          "transcription": "/ˈtreɪd.ɒf/",
+          "russian": "компромисс",
+          "exampleEn": "Explain the trade-off behind your choice.",
+          "exampleRu": "Объясни компромисс, стоящий за выбором.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "vacancy",
+          "transcription": "/ˈveɪ.kən.si/",
+          "russian": "вакансия",
+          "exampleEn": "We opened a junior Android vacancy.",
+          "exampleRu": "Мы открыли вакансию junior Android.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "weakness",
+          "transcription": "/ˈwiːk.nəs/",
+          "russian": "слабая сторона",
+          "exampleEn": "Mention a weakness you actively improve.",
+          "exampleRu": "Назови слабую сторону, которую ты развиваешь.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "B1"
+        }
+      ]
+    }
+  ],
+  "grammarTopics": []
+}
