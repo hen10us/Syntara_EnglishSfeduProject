@@ -86,6 +86,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import ru.sfedu.syntara.data.audio.SpeechManager
 import ru.sfedu.syntara.data.content.QrCodeHelper
 import ru.sfedu.syntara.data.content.RemotePackItem
+import ru.sfedu.syntara.domain.model.AiProvider
 import ru.sfedu.syntara.domain.model.CefrLevel
 import ru.sfedu.syntara.domain.model.Deck
 import ru.sfedu.syntara.domain.model.DeckWithStats
@@ -420,7 +421,8 @@ fun DictionaryScreen(
             onLoadCatalog = viewModel::loadRemoteCatalog,
             onInstallPack = viewModel::installRemotePack,
             onGenerateAi = viewModel::generateDeckWithAi,
-            onSaveAiKey = viewModel::saveUserGeminiKey,
+            onSelectAiProvider = viewModel::selectAiProvider,
+            onSaveAiKey = viewModel::saveUserAiKey,
             onConfirmSaveAiDeck = {
                 viewModel.confirmSaveAiDeck { showHubSheet = false }
             },
@@ -528,6 +530,7 @@ private fun LibraryHubBottomSheet(
     onLoadCatalog: (Boolean) -> Unit,
     onInstallPack: (RemotePackItem) -> Unit,
     onGenerateAi: (topic: String, level: CefrLevel, count: Int) -> Unit,
+    onSelectAiProvider: (AiProvider) -> Unit,
     onSaveAiKey: (String) -> Unit,
     onConfirmSaveAiDeck: () -> Unit,
     onClearAiPreview: () -> Unit,
@@ -590,6 +593,7 @@ private fun LibraryHubBottomSheet(
                     1 -> AiGeneratorTab(
                         hub = state.hub,
                         onGenerate = onGenerateAi,
+                        onSelectProvider = onSelectAiProvider,
                         onSaveKey = onSaveAiKey,
                         onConfirmSave = onConfirmSaveAiDeck,
                         onClearPreview = onClearAiPreview
@@ -768,6 +772,7 @@ private fun RemoteCatalogTab(
 private fun AiGeneratorTab(
     hub: HubUiState,
     onGenerate: (topic: String, level: CefrLevel, count: Int) -> Unit,
+    onSelectProvider: (AiProvider) -> Unit,
     onSaveKey: (String) -> Unit,
     onConfirmSave: () -> Unit,
     onClearPreview: () -> Unit
@@ -777,62 +782,94 @@ private fun AiGeneratorTab(
     var level by remember { mutableStateOf(CefrLevel.B1) }
     var cardCount by remember { mutableIntStateOf(10) }
     var keyDraft by remember { mutableStateOf("") }
-    var showKeyEditor by remember { mutableStateOf(!hub.hasGeminiKey) }
+    var showKeyEditor by remember(hub.aiProvider) {
+        mutableStateOf(hub.aiProvider.requiresKey && !hub.hasAiApiKey)
+    }
 
     Text(
-        text = "Создать колоду с Google Gemini",
+        text = "ИИ-генератор колод",
         style = MaterialTheme.typography.titleMedium
     )
     Text(
-        text = "Введите любую тему — ИИ подберёт слова с IPA-транскрипцией, точным переводом и примерами.",
+        text = "Введите любую тему — подберём слова с IPA-транскрипцией, переводом и примерами. По умолчанию работает бесплатно без ключа.",
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant
     )
 
-    Surface(
-        shape = RoundedCornerShape(12.dp),
-        color = if (hub.hasGeminiKey) extended.successContainer else extended.warningContainer,
-        modifier = Modifier.fillMaxWidth()
-    ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 12.dp, vertical = 8.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Text(
-                text = if (hub.hasGeminiKey) "Ключ Gemini API подключён" else "Ключ Gemini API не задан",
-                style = MaterialTheme.typography.labelMedium,
-                color = if (hub.hasGeminiKey) extended.onSuccessContainer else extended.onWarningContainer
+    LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        items(AiProvider.entries, key = { it.code }) { provider ->
+            FilterChip(
+                selected = hub.aiProvider == provider,
+                onClick = { onSelectProvider(provider) },
+                label = { Text(provider.titleRu, style = MaterialTheme.typography.labelSmall) }
             )
-            TextButton(onClick = { showKeyEditor = !showKeyEditor }) {
-                Text(if (showKeyEditor) "Скрыть" else "Настроить")
-            }
         }
     }
 
-    AnimatedVisibility(visible = showKeyEditor) {
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            OutlinedTextField(
-                value = keyDraft,
-                onValueChange = { keyDraft = it },
-                label = { Text("API-ключ Google Gemini") },
-                placeholder = { Text("AIza... или AQ....") },
-                singleLine = true,
-                visualTransformation = PasswordVisualTransformation(),
-                modifier = Modifier.fillMaxWidth()
+    if (!hub.aiProvider.requiresKey) {
+        Surface(
+            shape = RoundedCornerShape(12.dp),
+            color = extended.successContainer,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text(
+                text = "Бесплатный режим активен — API-ключ не требуется (${hub.aiProvider.subtitleRu})",
+                style = MaterialTheme.typography.labelMedium,
+                color = extended.onSuccessContainer,
+                modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp)
             )
-            Button(
-                onClick = {
-                    onSaveKey(keyDraft)
-                    keyDraft = ""
-                    showKeyEditor = false
-                },
-                enabled = keyDraft.isNotBlank(),
-                shape = RoundedCornerShape(12.dp)
+        }
+    } else {
+        Surface(
+            shape = RoundedCornerShape(12.dp),
+            color = if (hub.hasAiApiKey) extended.successContainer else extended.warningContainer,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 12.dp, vertical = 8.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                Text("Сохранить ключ локально")
+                Text(
+                    text = if (hub.hasAiApiKey) {
+                        "Ключ для ${hub.aiProvider.titleRu} подключён"
+                    } else {
+                        "Нужен ключ для ${hub.aiProvider.titleRu}"
+                    },
+                    style = MaterialTheme.typography.labelMedium,
+                    color = if (hub.hasAiApiKey) extended.onSuccessContainer else extended.onWarningContainer,
+                    modifier = Modifier.weight(1f)
+                )
+                TextButton(onClick = { showKeyEditor = !showKeyEditor }) {
+                    Text(if (showKeyEditor) "Скрыть" else "Настроить")
+                }
+            }
+        }
+
+        AnimatedVisibility(visible = showKeyEditor) {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedTextField(
+                    value = keyDraft,
+                    onValueChange = { keyDraft = it },
+                    label = { Text("API-ключ (${hub.aiProvider.titleRu})") },
+                    placeholder = { Text(hub.aiProvider.keyHint) },
+                    singleLine = true,
+                    visualTransformation = PasswordVisualTransformation(),
+                    modifier = Modifier.fillMaxWidth()
+                )
+                Button(
+                    onClick = {
+                        onSaveKey(keyDraft)
+                        keyDraft = ""
+                        showKeyEditor = false
+                    },
+                    enabled = keyDraft.isNotBlank(),
+                    shape = RoundedCornerShape(12.dp)
+                ) {
+                    Text("Сохранить ключ локально")
+                }
             }
         }
     }

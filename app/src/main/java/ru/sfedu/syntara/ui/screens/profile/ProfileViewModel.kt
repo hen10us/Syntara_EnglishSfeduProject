@@ -10,6 +10,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import ru.sfedu.syntara.data.local.UserPreferencesStore
 import ru.sfedu.syntara.data.repository.SyntaraRepository
+import ru.sfedu.syntara.domain.model.AiProvider
 import ru.sfedu.syntara.domain.model.CefrLevel
 import ru.sfedu.syntara.domain.model.ProgressOverview
 import ru.sfedu.syntara.domain.model.SpeechAccent
@@ -33,8 +34,8 @@ data class ProfileUiState(
     val overview: ProgressOverview = ProgressOverview(),
     val userLevel: CefrLevel = CefrLevel.A2,
     val speechAccent: SpeechAccent = SpeechAccent.US,
-    val hasGeminiApiKey: Boolean = false,
-    val hasCustomGeminiApiKey: Boolean = false,
+    val aiProvider: AiProvider = AiProvider.FREE_AUTO,
+    val hasAiApiKey: Boolean = false,
     val last7Days: List<DayBarPoint> = emptyList(),
     val recentSessions: List<TrainingSession> = emptyList(),
     val themePreference: ThemePreference = ThemePreference.SYSTEM,
@@ -57,11 +58,12 @@ class ProfileViewModel(
         ) { theme, dynamic, level -> Triple(theme, dynamic, level) },
         combine(
             preferences.speechAccent,
-            preferences.userGeminiApiKey
-        ) { accent, customKey -> accent to customKey }
-    ) { overview, activities, sessions, prefsTriple, extraPair ->
+            preferences.aiProvider,
+            preferences.aiApiKey
+        ) { accent, provider, apiKey -> Triple(accent, provider, apiKey) }
+    ) { overview, activities, sessions, prefsTriple, extraTriple ->
         val (theme, dynamicColor, userLevel) = prefsTriple
-        val (speechAccent, customKey) = extraPair
+        val (speechAccent, aiProvider, apiKey) = extraTriple
         val byDate = activities.associateBy { it.dateKey }
         val today = LocalDate.now()
         val ruLocale = Locale("ru")
@@ -82,8 +84,8 @@ class ProfileViewModel(
             overview = overview,
             userLevel = userLevel,
             speechAccent = speechAccent,
-            hasGeminiApiKey = preferences.effectiveGeminiApiKey().isNotBlank(),
-            hasCustomGeminiApiKey = customKey.isNotBlank(),
+            aiProvider = aiProvider,
+            hasAiApiKey = apiKey.isNotBlank(),
             last7Days = bars,
             recentSessions = sessions,
             themePreference = theme,
@@ -115,8 +117,12 @@ class ProfileViewModel(
         preferences.setSpeechAccent(accent)
     }
 
-    fun setUserGeminiApiKey(key: String) {
-        preferences.setUserGeminiApiKey(key)
+    fun setAiProvider(provider: AiProvider) {
+        preferences.setAiProvider(provider)
+    }
+
+    fun setAiApiKey(key: String) {
+        preferences.setAiApiKey(key)
     }
 
     companion object {

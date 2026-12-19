@@ -12,9 +12,9 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import ru.sfedu.syntara.data.ai.AiDeckGenerator
 import ru.sfedu.syntara.data.ai.AiDeckRequest
 import ru.sfedu.syntara.data.ai.AiGeneratedDeckResult
-import ru.sfedu.syntara.data.ai.GeminiDeckGenerator
 import ru.sfedu.syntara.data.content.DeckShareCodec
 import ru.sfedu.syntara.data.content.DecodedShareLink
 import ru.sfedu.syntara.data.content.ParsedContentPack
@@ -22,6 +22,7 @@ import ru.sfedu.syntara.data.content.RemoteCatalog
 import ru.sfedu.syntara.data.content.RemotePackItem
 import ru.sfedu.syntara.data.local.UserPreferencesStore
 import ru.sfedu.syntara.data.repository.SyntaraRepository
+import ru.sfedu.syntara.domain.model.AiProvider
 import ru.sfedu.syntara.domain.model.CefrLevel
 import ru.sfedu.syntara.domain.model.Deck
 import ru.sfedu.syntara.domain.model.DeckWithStats
@@ -42,7 +43,8 @@ data class HubUiState(
     val isGeneratingAi: Boolean = false,
     val aiError: String? = null,
     val aiPreview: AiGeneratedDeckResult? = null,
-    val hasGeminiKey: Boolean = false,
+    val aiProvider: AiProvider = AiProvider.FREE_AUTO,
+    val hasAiApiKey: Boolean = false,
     val pendingShareImport: ParsedContentPack? = null
 )
 
@@ -77,7 +79,8 @@ class DictionaryViewModel(
     private val hubStateFlow = MutableStateFlow(
         HubUiState(
             installedPackVersions = preferences.installedRemotePacks.value,
-            hasGeminiKey = preferences.effectiveGeminiApiKey().isNotBlank()
+            aiProvider = preferences.aiProvider.value,
+            hasAiApiKey = preferences.aiApiKey.value.isNotBlank()
         )
     )
 
@@ -86,11 +89,12 @@ class DictionaryViewModel(
         repository.observeDecksWithStats(),
         repository.observeAllCards(),
         combine(errorFlow, packStateFlow) { err, pack -> err to pack },
-        combine(hubStateFlow, preferences.installedRemotePacks, preferences.speechAccent, preferences.userGeminiApiKey) { hub, installed, accent, _ ->
+        combine(hubStateFlow, preferences.installedRemotePacks, preferences.speechAccent, preferences.aiProvider, preferences.aiApiKey) { hub, installed, accent, provider, key ->
             Triple(
                 hub.copy(
                     installedPackVersions = installed,
-                    hasGeminiKey = preferences.effectiveGeminiApiKey().isNotBlank()
+                    aiProvider = provider,
+                    hasAiApiKey = key.isNotBlank()
                 ),
                 accent,
                 installed
@@ -206,19 +210,28 @@ class DictionaryViewModel(
         }
     }
 
-    fun saveUserGeminiKey(key: String) {
-        preferences.setUserGeminiApiKey(key)
+    fun selectAiProvider(provider: AiProvider) {
+        preferences.setAiProvider(provider)
         hubStateFlow.value = hubStateFlow.value.copy(
-            hasGeminiKey = preferences.effectiveGeminiApiKey().isNotBlank(),
+            aiProvider = provider,
+            aiError = null
+        )
+    }
+
+    fun saveUserAiKey(key: String) {
+        preferences.setAiApiKey(key)
+        hubStateFlow.value = hubStateFlow.value.copy(
+            hasAiApiKey = key.trim().isNotEmpty(),
             aiError = null
         )
     }
 
     fun generateDeckWithAi(topic: String, level: CefrLevel, cardCount: Int) {
-        val apiKey = preferences.effectiveGeminiApiKey()
-        if (apiKey.isBlank()) {
+        val provider = preferences.aiProvider.value
+        val apiKey = preferences.aiApiKey.value.trim()
+        if (provider.requiresKey && apiKey.isEmpty()) {
             hubStateFlow.value = hubStateFlow.value.copy(
-                aiError = "Укажите API-ключ Google Gemini ниже или в разделе «Профиль»"
+                aiError = "Укажите API-ключ для «${provider.titleRu}» или переключитесь на бесплатный режим без ключа"
             )
             return
         }
@@ -230,8 +243,13 @@ class DictionaryViewModel(
             )
             runCatching {
                 withContext(Dispatchers.IO) {
-                    GeminiDeckGenerator.generateDeckPack(
-                        request = AiDeckRequest(topic = topic, level = level, cardCount = cardCount),
+                    AiDeckGenerator.generateDeckPack(
+                        request = AiDeckRequest(
+                            topic = topic,
+                            level = level,
+                            cardCount = cardCount,
+                            provider = provider
+                        ),
                         apiKey = apiKey
                     )
                 }
@@ -244,7 +262,7 @@ class DictionaryViewModel(
             }.onFailure { err ->
                 hubStateFlow.value = hubStateFlow.value.copy(
                     isGeneratingAi = false,
-                    aiError = err.message ?: "Ошибка генерации через Gemini API"
+                    aiError = err.message ?: "Ошибка генерации колоды"
                 )
             }
         }

@@ -4,7 +4,7 @@ import android.content.Context
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import ru.sfedu.syntara.BuildConfig
+import ru.sfedu.syntara.domain.model.AiProvider
 import ru.sfedu.syntara.domain.model.CefrLevel
 import ru.sfedu.syntara.domain.model.SpeechAccent
 import ru.sfedu.syntara.domain.model.ThemePreference
@@ -33,8 +33,11 @@ class UserPreferencesStore(context: Context) {
     private val _installedRemotePacks = MutableStateFlow(readInstalledRemotePacks())
     val installedRemotePacks: StateFlow<Map<String, Int>> = _installedRemotePacks.asStateFlow()
 
-    private val _userGeminiApiKey = MutableStateFlow(prefs.getString(KEY_USER_GEMINI_API_KEY, "").orEmpty())
-    val userGeminiApiKey: StateFlow<String> = _userGeminiApiKey.asStateFlow()
+    private val _aiProvider = MutableStateFlow(AiProvider.fromCode(prefs.getString(KEY_AI_PROVIDER, AiProvider.FREE_AUTO.code)))
+    val aiProvider: StateFlow<AiProvider> = _aiProvider.asStateFlow()
+
+    private val _aiApiKey = MutableStateFlow(prefs.getString(KEY_AI_API_KEY, "").orEmpty())
+    val aiApiKey: StateFlow<String> = _aiApiKey.asStateFlow()
 
     fun setThemePreference(preference: ThemePreference) {
         prefs.edit().putString(KEY_THEME, preference.name).apply()
@@ -87,18 +90,16 @@ class UserPreferencesStore(context: Context) {
         _installedRemotePacks.value = updated
     }
 
-    fun setUserGeminiApiKey(apiKey: String) {
+    fun setAiProvider(provider: AiProvider) {
+        prefs.edit().putString(KEY_AI_PROVIDER, provider.code).apply()
+        _aiProvider.value = provider
+    }
+
+    fun setAiApiKey(apiKey: String) {
         val cleaned = apiKey.trim()
-        prefs.edit().putString(KEY_USER_GEMINI_API_KEY, cleaned).apply()
-        _userGeminiApiKey.value = cleaned
+        prefs.edit().putString(KEY_AI_API_KEY, cleaned).apply()
+        _aiApiKey.value = cleaned
     }
-
-    fun effectiveGeminiApiKey(): String {
-        val override = _userGeminiApiKey.value.trim()
-        return if (override.isNotEmpty()) override else BuildConfig.GEMINI_API_KEY.trim()
-    }
-
-    fun hasBuildConfigGeminiKey(): Boolean = BuildConfig.GEMINI_API_KEY.isNotBlank()
 
     fun getWidgetCardId(): Long = prefs.getLong(KEY_WIDGET_CARD_ID, -1L)
 
@@ -137,7 +138,8 @@ class UserPreferencesStore(context: Context) {
         private const val KEY_CONTENT_PACK_VERSION = "content_pack_version"
         private const val KEY_SPEECH_ACCENT = "speech_accent"
         private const val KEY_INSTALLED_REMOTE_PACKS = "installed_remote_packs"
-        private const val KEY_USER_GEMINI_API_KEY = "user_gemini_api_key"
+        private const val KEY_AI_PROVIDER = "ai_provider"
+        private const val KEY_AI_API_KEY = "ai_api_key"
         private const val KEY_WIDGET_CARD_ID = "widget_current_card_id"
         private const val DEFAULT_DAILY_GOAL = 15
     }

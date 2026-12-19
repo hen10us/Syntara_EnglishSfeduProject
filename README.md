@@ -20,10 +20,10 @@
   3. **Адаптивный «Сбор слова»**: 3 режима сложности под уровень CEFR пользователя.
   4. Сопоставление пар «слово ↔ перевод».
   5. **«Аудирование» (новое в v1.2.0)**: тренировка восприятия на слух в 2 подрежимах — **«Выбор перевода»** и **«Диктант»** (ввод английского слова) с переключением US/UK и скоростью `0.7×`.
-- **ИИ-генератор колод (Google Gemini API, Zero-Leak)**:
+- **ИИ-генератор колод (бесплатно без ключа + DeepSeek / Qwen / OpenRouter / Groq)**:
   - Создание новой колоды по любой теме, уровню CEFR (A1–C1) и количеству слов (6 / 10 / 15) с IPA-транскрипциями, переводами и примерами.
-  - Безопасное хранение ключа: `GEMINI_API_KEY` читается только из локального `local.properties` (в `.gitignore`, шаблон в [`local.properties.example`](local.properties.example)) и никогда не коммитится в Git; также ключ можно задать/сменить прямо в приложении (вкладка «ИИ-колода» и «Профиль»).
-  - Автоматическая поддержка ключей формата Vertex AI Express (`AQ.`) и AI Studio (`AIza...`) с маскированием секретов в сообщениях об ошибках.
+  - **Режим по умолчанию — полностью бесплатно без API-ключа:** использует Pollinations AI (OpenAI-совместимый эндпоинт) с автоматическим фолбэком на открытые словарные API (**Datamuse + Free Dictionary API + MyMemory**).
+  - **Опционально (своим ключом локально на устройстве):** поддержка OpenAI-совместимых провайдеров **OpenRouter (`:free` DeepSeek R1 / Qwen3)**, **Groq (Qwen3 / Llama)**, **DeepSeek API** и **Qwen (DashScope)**. Ключи не хранятся в репозитории и маскируются в ошибках.
 - **Обмен колодами по QR-коду и ссылкам `syntara://`**:
   - Компактное кодирование колоды (JSON → GZIP → URL-safe Base64) в ссылку `syntara://import?pack=...` с защитой от zip-bomb (лимит распаковки 256 КБ) и авто-подбором размера под сканируемый QR-код.
   - Генерация QR-кода (ZXing), копирование ссылки, отправка другу через системный `ACTION_SEND`, открытие из камеры/ссылки с диалогом превью перед импортом и **импорт QR-кода из галереи/скриншота** без запроса разрешения `CAMERA`.
@@ -38,13 +38,13 @@
 Syntara/
 ├── content-hub/             # Облачный каталог паков (manifest.json + 10 паков, 355+ слов, 16 правил)
 ├── execution/               # Скрипты генерации и валидации контента / отчётов
-├── local.properties.example # Шаблон локальной конфигурации (sdk.dir, GEMINI_API_KEY)
+├── local.properties.example # Шаблон локальной конфигурации (sdk.dir)
 └── app/src/main/
     ├── assets/content/      # Встроенное офлайн-ядро + резервный catalog_manifest.json
     ├── res/                 # Ресурсы приложения и виджета (layout, drawable, xml)
     └── java/ru/sfedu/syntara/
         ├── data/
-        │   ├── ai/          # GeminiDeckGenerator (HTTPS, Zero-Leak, AI Studio + Vertex AI Express)
+        │   ├── ai/          # AiDeckGenerator (без ключа + OpenRouter / Groq / DeepSeek / Qwen)
         │   ├── audio/       # SpeechManager (Android TextToSpeech US/UK + 0.7×)
         │   ├── content/     # MiniJson, ContentPackManager, RemoteCatalogManager, DeckShareCodec, QrCodeHelper
         │   ├── local/       # Room Database v2 (MIGRATION_1_2), Entities, DAOs, UserPreferencesStore
@@ -64,11 +64,10 @@ Syntara/
 - **Асинхронность**: Kotlin Coroutines & StateFlow
 - **Платформа**: Android 8.0+ (API 26), Target SDK 35, offline-first + Cloud Hub
 
-## Настройка локального ключа Gemini API (опционально)
+## Настройка локальной сборки
 
-1. Скопируйте `local.properties.example` в `local.properties` (файл находится в `.gitignore`).
-2. Укажите `sdk.dir` и (при желании) `GEMINI_API_KEY=<ваш_ключ>`.
-3. Альтернативно ключ можно ввести прямо внутри приложения в разделе **«Профиль»** или на вкладке **«ИИ-колода»**.
+1. Скопируйте `local.properties.example` в `local.properties` (файл находится в `.gitignore`) и укажите `sdk.dir`.
+2. API-ключи в проект добавлять не нужно: генератор колод работает бесплатно без ключа. При желании ключ **OpenRouter / Groq / DeepSeek / Qwen** можно указать прямо внутри приложения (раздел **«Профиль»** или вкладка **«ИИ-колода»**).
 
 ## Сборка и тестирование
 

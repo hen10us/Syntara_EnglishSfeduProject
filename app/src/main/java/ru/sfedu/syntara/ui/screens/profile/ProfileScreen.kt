@@ -56,6 +56,9 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
+import ru.sfedu.syntara.domain.model.AiProvider
 import ru.sfedu.syntara.domain.model.CefrLevel
 import ru.sfedu.syntara.domain.model.ProgressOverview
 import ru.sfedu.syntara.domain.model.ThemePreference
@@ -158,14 +161,15 @@ fun ProfileScreen(
             SettingsCard(
                 userLevel = state.userLevel,
                 speechAccent = state.speechAccent,
-                hasGeminiApiKey = state.hasGeminiApiKey,
-                hasCustomGeminiApiKey = state.hasCustomGeminiApiKey,
+                aiProvider = state.aiProvider,
+                hasAiApiKey = state.hasAiApiKey,
                 themePreference = state.themePreference,
                 dailyGoal = state.overview.dailyGoalWords,
                 dynamicColor = state.dynamicColor,
                 onUserLevelSelect = viewModel::setUserLevel,
                 onSpeechAccentSelect = viewModel::setSpeechAccent,
-                onSaveGeminiKey = viewModel::setUserGeminiApiKey,
+                onAiProviderSelect = viewModel::setAiProvider,
+                onSaveAiKey = viewModel::setAiApiKey,
                 onRetakePlacementTest = onRetakePlacementTest,
                 onThemeSelect = viewModel::setTheme,
                 onDailyGoalSelect = viewModel::setDailyGoal,
@@ -461,14 +465,15 @@ private fun LegendRow(label: String, count: Int, color: Color) {
 private fun SettingsCard(
     userLevel: CefrLevel,
     speechAccent: SpeechAccent,
-    hasGeminiApiKey: Boolean,
-    hasCustomGeminiApiKey: Boolean,
+    aiProvider: AiProvider,
+    hasAiApiKey: Boolean,
     themePreference: ThemePreference,
     dailyGoal: Int,
     dynamicColor: Boolean,
     onUserLevelSelect: (CefrLevel) -> Unit,
     onSpeechAccentSelect: (SpeechAccent) -> Unit,
-    onSaveGeminiKey: (String) -> Unit,
+    onAiProviderSelect: (AiProvider) -> Unit,
+    onSaveAiKey: (String) -> Unit,
     onRetakePlacementTest: () -> Unit,
     onThemeSelect: (ThemePreference) -> Unit,
     onDailyGoalSelect: (Int) -> Unit,
@@ -566,53 +571,68 @@ private fun SettingsCard(
 
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(
-                    text = "ИИ-генератор (Google Gemini API)",
+                    text = "ИИ-генератор колод",
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
-                val statusLabel = when {
-                    hasCustomGeminiApiKey -> "Статус: подключён (локально в приложении)"
-                    hasGeminiApiKey -> "Статус: подключён (из конфигурации сборки)"
-                    else -> "Статус: не задан"
+                LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    items(AiProvider.entries, key = { it.code }) { provider ->
+                        FilterChip(
+                            selected = aiProvider == provider,
+                            onClick = {
+                                onAiProviderSelect(provider)
+                                keyStatusBanner = null
+                            },
+                            label = { Text(provider.titleRu, style = MaterialTheme.typography.labelSmall) }
+                        )
+                    }
                 }
                 Text(
-                    text = statusLabel,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = if (hasGeminiApiKey) extended.success else MaterialTheme.colorScheme.onSurfaceVariant
-                )
-                OutlinedTextField(
-                    value = keyDraft,
-                    onValueChange = {
-                        keyDraft = it
-                        keyStatusBanner = null
+                    text = if (!aiProvider.requiresKey) {
+                        "Статус: бесплатно без API-ключа (${aiProvider.subtitleRu})"
+                    } else if (hasAiApiKey) {
+                        "Статус: ключ для ${aiProvider.titleRu} сохранён локально"
+                    } else {
+                        "Статус: требуется API-ключ для ${aiProvider.titleRu}"
                     },
-                    label = { Text("Новый API-ключ Gemini") },
-                    placeholder = { Text("AIza... или AQ....") },
-                    singleLine = true,
-                    visualTransformation = PasswordVisualTransformation(),
-                    modifier = Modifier.fillMaxWidth()
+                    style = MaterialTheme.typography.bodySmall,
+                    color = if (!aiProvider.requiresKey || hasAiApiKey) extended.success else MaterialTheme.colorScheme.onSurfaceVariant
                 )
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Button(
-                        onClick = {
-                            onSaveGeminiKey(keyDraft)
-                            keyDraft = ""
-                            keyStatusBanner = "Ключ сохранён локально на устройстве"
+                if (aiProvider.requiresKey) {
+                    OutlinedTextField(
+                        value = keyDraft,
+                        onValueChange = {
+                            keyDraft = it
+                            keyStatusBanner = null
                         },
-                        enabled = keyDraft.isNotBlank(),
-                        shape = RoundedCornerShape(12.dp)
-                    ) {
-                        Text("Сохранить ключ")
-                    }
-                    if (hasCustomGeminiApiKey) {
-                        TextButton(
+                        label = { Text("API-ключ (${aiProvider.titleRu})") },
+                        placeholder = { Text(aiProvider.keyHint) },
+                        singleLine = true,
+                        visualTransformation = PasswordVisualTransformation(),
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Button(
                             onClick = {
-                                onSaveGeminiKey("")
+                                onSaveAiKey(keyDraft)
                                 keyDraft = ""
-                                keyStatusBanner = "Локальный ключ очищен"
-                            }
+                                keyStatusBanner = "Ключ сохранён локально на устройстве"
+                            },
+                            enabled = keyDraft.isNotBlank(),
+                            shape = RoundedCornerShape(12.dp)
                         ) {
-                            Text("Сбросить")
+                            Text("Сохранить ключ")
+                        }
+                        if (hasAiApiKey) {
+                            TextButton(
+                                onClick = {
+                                    onSaveAiKey("")
+                                    keyDraft = ""
+                                    keyStatusBanner = "Локальный ключ очищен"
+                                }
+                            ) {
+                                Text("Сбросить")
+                            }
                         }
                     }
                 }
