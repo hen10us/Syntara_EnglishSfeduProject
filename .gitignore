@@ -1,10 +1,9 @@
-# Android / Gradle
+# Android / Gradle / Build
 *.iml
 .gradle/
 local.properties
 .idea/
 .kotlin/
-.DS_Store
 build/
 app/build/
 captures/
@@ -21,8 +20,45 @@ gradle/gradle-daemon-jvm.properties
 bin/
 gen/
 out/
+*.hprof
+*.jfr
+*.log
 
 # Environment & secrets
 .env
+.env.*
+!.env.example
+credentials.json
+token.json
 *.keystore
 *.jks
+
+# AI agent & local workspace tooling
+.agent/
+.agents/
+.tmp/
+GEMINI.md
+Gemini.md
+skills-lock.json
+
+# Local Python / helper scripts & generated artifacts
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+execution/
+new/
+diagram_examples/
+docs/diagrams/
+
+# Coursework / office documents
+*.doc
+*.docx
+*.pdf
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
