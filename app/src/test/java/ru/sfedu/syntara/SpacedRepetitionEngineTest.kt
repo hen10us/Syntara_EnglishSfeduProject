@@ -79,4 +79,57 @@ class SpacedRepetitionEngineTest {
         )
         assertEquals(listOf(3L, 2L, 1L), ordered.map { it.id })
     }
+
+    @Test
+    fun `third and subsequent GOOD reviews grow interval exponentially`() {
+        val now = 1_700_000_000_000L
+        val r1 = SpacedRepetitionEngine.applyReview(sampleCard(), ReviewOutcome.GOOD, now)
+        val r2 = SpacedRepetitionEngine.applyReview(r1, ReviewOutcome.GOOD, now)
+        val r3 = SpacedRepetitionEngine.applyReview(r2, ReviewOutcome.GOOD, now)
+        assertEquals(3, r3.repetitions)
+        assertEquals(LearningStatus.LEARNED, r3.status)
+        assertTrue("Expected interval > ${r2.intervalDays}, got ${r3.intervalDays}", r3.intervalDays > r2.intervalDays)
+    }
+
+    @Test
+    fun `easeFactor is clamped within configured min and max bounds`() {
+        val now = 1_700_000_000_000L
+        var hardCard = sampleCard()
+        repeat(20) {
+            hardCard = SpacedRepetitionEngine.applyReview(hardCard, ReviewOutcome.AGAIN, now)
+        }
+        assertEquals(1.3f, hardCard.easeFactor, 0.001f)
+
+        var easyCard = sampleCard()
+        repeat(20) {
+            easyCard = SpacedRepetitionEngine.applyReview(easyCard, ReviewOutcome.MASTERED, now)
+        }
+        assertEquals(3.0f, easyCard.easeFactor, 0.001f)
+    }
+
+    @Test
+    fun `prioritizeForSession handles empty list maxCount limit and all five priority buckets`() {
+        assertTrue(SpacedRepetitionEngine.prioritizeForSession(emptyList()).isEmpty())
+
+        val now = 1_700_000_000_000L
+        val futureLearned = sampleCard(id = 5, status = LearningStatus.LEARNED, reps = 3, nextReviewAt = now + 100_000L)
+        val dueLearned = sampleCard(id = 4, status = LearningStatus.LEARNED, reps = 2, nextReviewAt = now - 5_000L)
+        val futureLearning = sampleCard(id = 3, status = LearningStatus.LEARNING, reps = 1, nextReviewAt = now + 50_000L)
+        val newCard = sampleCard(id = 2, status = LearningStatus.NEW, reps = 0, nextReviewAt = 0L)
+        val dueLearning = sampleCard(id = 1, status = LearningStatus.LEARNING, reps = 1, nextReviewAt = now - 10_000L)
+
+        val orderedAll = SpacedRepetitionEngine.prioritizeForSession(
+            cards = listOf(futureLearned, dueLearned, futureLearning, newCard, dueLearning),
+            maxCount = 5,
+            nowMillis = now
+        )
+        assertEquals(listOf(1L, 2L, 3L, 4L, 5L), orderedAll.map { it.id })
+
+        val topTwo = SpacedRepetitionEngine.prioritizeForSession(
+            cards = listOf(futureLearned, dueLearned, futureLearning, newCard, dueLearning),
+            maxCount = 2,
+            nowMillis = now
+        )
+        assertEquals(listOf(1L, 2L), topTwo.map { it.id })
+    }
 }

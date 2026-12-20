@@ -69,4 +69,47 @@ class ControlTestEngineTest {
         assertEquals(3, ControlTestEngine.gradeForPercent(55).first)
         assertEquals(2, ControlTestEngine.gradeForPercent(30).first)
     }
+
+    @Test
+    fun `isAnswerCorrect normalizes typed answers and ignores case for choice items`() {
+        val card = sampleDeck().first()
+        val choiceQuestion = ru.sfedu.syntara.domain.engine.ControlTestQuestion(
+            id = 0,
+            card = card,
+            type = TestQuestionType.CHOICE_EN_TO_RU,
+            prompt = card.english,
+            subtitle = card.transcription,
+            expectedAnswer = "Развёртывать",
+            options = listOf("Развёртывать", "привычка", "расписание", "результат")
+        )
+        assertTrue(ControlTestEngine.isAnswerCorrect(choiceQuestion, "  развёртывать "))
+        assertFalse(ControlTestEngine.isAnswerCorrect(choiceQuestion, "привычка"))
+
+        val typedQuestion = ru.sfedu.syntara.domain.engine.ControlTestQuestion(
+            id = 1,
+            card = card,
+            type = TestQuestionType.TYPED_RU_TO_EN,
+            prompt = card.russian,
+            subtitle = "Введите слово",
+            expectedAnswer = "figure out"
+        )
+        assertTrue(ControlTestEngine.isAnswerCorrect(typedQuestion, "  Figure   Out! "))
+        assertFalse(ControlTestEngine.isAnswerCorrect(typedQuestion, "figure in"))
+    }
+
+    @Test
+    fun `evaluateTest handles empty question list and missing answers safely`() {
+        val emptySummary = ControlTestEngine.evaluateTest(emptyList(), emptyMap())
+        assertEquals(0, emptySummary.totalQuestions)
+        assertEquals(0, emptySummary.correctAnswers)
+        assertEquals(0, emptySummary.scorePercent)
+        assertEquals(2, emptySummary.gradeNumeric)
+
+        val questions = ControlTestEngine.generateQuestions(sampleDeck(), sampleDeck(), maxQuestions = 2)
+        val summary = ControlTestEngine.evaluateTest(questions, emptyMap())
+        assertEquals(2, summary.totalQuestions)
+        assertEquals(0, summary.correctAnswers)
+        assertTrue(summary.reviews.all { it.userAnswer == "Нет ответа" && !it.isCorrect })
+        assertTrue(summary.updatedCards.all { it.status == LearningStatus.LEARNING })
+    }
 }
