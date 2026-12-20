@@ -1,0 +1,330 @@
+{
+  "packVersion": 2,
+  "decks": [
+    {
+      "title": "Путешествия за границу A2+",
+      "description": "35 полезных слов для отелей, ресторанов, аренды авто, экскурсий и покупок за рубежом.",
+      "levelTag": "A2",
+      "iconKey": "travel",
+      "accentHex": "0xFFD95D39",
+      "cards": [
+        {
+          "english": "accommodation",
+          "transcription": "/əˌkɒm.əˈdeɪ.ʃən/",
+          "russian": "жильё, размещение",
+          "exampleEn": "Book accommodation close to the station.",
+          "exampleRu": "Забронируй жильё рядом со станцией.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "aisle",
+          "transcription": "/aɪl/",
+          "russian": "проход (в самолёте)",
+          "exampleEn": "Do you prefer a window or aisle seat?",
+          "exampleRu": "Вы предпочитаете место у окна или у прохода?",
+          "partOfSpeech": "noun",
+          "cefrLevel": "A2"
+        },
+        {
+          "english": "backpack",
+          "transcription": "/ˈbæk.pæk/",
+          "russian": "рюкзак",
+          "exampleEn": "My backpack fits the cabin size limit.",
+          "exampleRu": "Мой рюкзак подходит под лимит ручной клади.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "A1"
+        },
+        {
+          "english": "boarding pass",
+          "transcription": "/ˈbɔː.dɪŋ pɑːs/",
+          "russian": "посадочный талон",
+          "exampleEn": "Save your boarding pass offline too.",
+          "exampleRu": "Сохрани посадочный талон и офлайн.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "A2"
+        },
+        {
+          "english": "brochure",
+          "transcription": "/ˈbrəʊ.ʃər/",
+          "russian": "брошюра, буклет",
+          "exampleEn": "Take a free city brochure at the desk.",
+          "exampleRu": "Возьмите бесплатную брошюру города на стойке.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "A2"
+        },
+        {
+          "english": "cancel",
+          "transcription": "/ˈkæn.səl/",
+          "russian": "отменять",
+          "exampleEn": "You can cancel free of charge until June.",
+          "exampleRu": "Отменить бесплатно можно до июня.",
+          "partOfSpeech": "verb",
+          "cefrLevel": "A2"
+        },
+        {
+          "english": "check-in",
+          "transcription": "/ˈtʃek.ɪn/",
+          "russian": "регистрация, заселение",
+          "exampleEn": "Hotel check-in begins at two PM.",
+          "exampleRu": "Заселение в отель начинается в 14:00.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "A2"
+        },
+        {
+          "english": "check-out",
+          "transcription": "/ˈtʃek.aʊt/",
+          "russian": "выезд из отеля",
+          "exampleEn": "Late check-out costs twenty euros extra.",
+          "exampleRu": "Поздний выезд стоит на двадцать евро дороже.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "A2"
+        },
+        {
+          "english": "compass",
+          "transcription": "/ˈkʌm.pəs/",
+          "russian": "компас",
+          "exampleEn": "Use a map and compass on forest trails.",
+          "exampleRu": "Используйте карту и компас на лесных тропах.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "A2"
+        },
+        {
+          "english": "connection",
+          "transcription": "/kəˈnek.ʃən/",
+          "russian": "пересадка",
+          "exampleEn": "Our flight connection takes ninety minutes.",
+          "exampleRu": "Наша пересадка занимает девяносто минут.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "A2"
+        },
+        {
+          "english": "crosswalk",
+          "transcription": "/ˈkrɒs.wɔːk/",
+          "russian": "пешеходный переход",
+          "exampleEn": "Wait for the green light at the crosswalk.",
+          "exampleRu": "Ждите зелёный свет на пешеходном переходе.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "A2"
+        },
+        {
+          "english": "departure gate",
+          "transcription": "/dɪˈpɑː.tʃər ɡeɪt/",
+          "russian": "выход на посадку",
+          "exampleEn": "Our departure gate changed to B12.",
+          "exampleRu": "Наш выход на посадку изменился на B12.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "A2"
+        },
+        {
+          "english": "elevator",
+          "transcription": "/ˈel.ɪ.veɪ.tər/",
+          "russian": "лифт",
+          "exampleEn": "Take the elevator to the lobby floor.",
+          "exampleRu": "Спуститесь на лифте в лобби.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "A2"
+        },
+        {
+          "english": "embassy",
+          "transcription": "/ˈem.bə.si/",
+          "russian": "посольство",
+          "exampleEn": "Contact the embassy if you lose a passport.",
+          "exampleRu": "Обратитесь в посольство при потере паспорта.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "entrance",
+          "transcription": "/ˈen.trəns/",
+          "russian": "вход",
+          "exampleEn": "Meet me near the main museum entrance.",
+          "exampleRu": "Встретимся у главного входа в музей.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "A2"
+        },
+        {
+          "english": "exchange rate",
+          "transcription": "/ɪksˈtʃeɪndʒ reɪt/",
+          "russian": "курс обмена",
+          "exampleEn": "Check the exchange rate before converting.",
+          "exampleRu": "Проверьте курс обмена перед конвертацией.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "excursion",
+          "transcription": "/ɪkˈskɜː.ʃən/",
+          "russian": "экскурсия",
+          "exampleEn": "We booked a boat excursion along the bay.",
+          "exampleRu": "Мы заказали морскую экскурсию по заливу.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "ferry",
+          "transcription": "/ˈfer.i/",
+          "russian": "паром",
+          "exampleEn": "The morning ferry leaves every hour.",
+          "exampleRu": "Утренний паром отправляется каждый час.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "A2"
+        },
+        {
+          "english": "guidebook",
+          "transcription": "/ˈɡaɪd.bʊk/",
+          "russian": "путеводитель",
+          "exampleEn": "This guidebook highlights local cafes.",
+          "exampleRu": "Этот путеводитель отмечает местные кафе.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "A2"
+        },
+        {
+          "english": "hostel",
+          "transcription": "/ˈhɒs.təl/",
+          "russian": "хостел",
+          "exampleEn": "The hostel offers fast Wi-Fi and lockers.",
+          "exampleRu": "В хостеле есть быстрый Wi-Fi и шкафчики.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "A2"
+        },
+        {
+          "english": "insurance",
+          "transcription": "/ɪnˈʃʊə.rəns/",
+          "russian": "страховка",
+          "exampleEn": "Travel insurance covers medical emergencies.",
+          "exampleRu": "Туристическая страховка покрывает неотложную помощь.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "luggage rack",
+          "transcription": "/ˈlʌɡ.ɪdʒ ræk/",
+          "russian": "багажная полка",
+          "exampleEn": "Place your suitcase on the luggage rack.",
+          "exampleRu": "Поставьте чемодан на багажную полку.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "A2"
+        },
+        {
+          "english": "menu",
+          "transcription": "/ˈmen.juː/",
+          "russian": "меню",
+          "exampleEn": "Could we see the English menu, please?",
+          "exampleRu": "Можно посмотреть меню на английском?",
+          "partOfSpeech": "noun",
+          "cefrLevel": "A1"
+        },
+        {
+          "english": "passport",
+          "transcription": "/ˈpɑːs.pɔːt/",
+          "russian": "паспорт",
+          "exampleEn": "Keep your passport in a zipped pocket.",
+          "exampleRu": "Держите паспорт в кармане на молнии.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "A1"
+        },
+        {
+          "english": "pharmacy",
+          "transcription": "/ˈfɑː.mə.si/",
+          "russian": "аптека",
+          "exampleEn": "There is a pharmacy across the street.",
+          "exampleRu": "Через дорогу есть аптека.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "A2"
+        },
+        {
+          "english": "platform",
+          "transcription": "/ˈplæt.fɔːm/",
+          "russian": "платформа, перрон",
+          "exampleEn": "The express train arrives at platform four.",
+          "exampleRu": "Экспресс прибывает на четвёртую платформу.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "A2"
+        },
+        {
+          "english": "receipt",
+          "transcription": "/rɪˈsiːt/",
+          "russian": "чек",
+          "exampleEn": "Always keep your receipt for tax refunds.",
+          "exampleRu": "Всегда сохраняйте чек для возврата налога.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "A2"
+        },
+        {
+          "english": "refund",
+          "transcription": "/ˈriː.fʌnd/",
+          "russian": "возврат средств",
+          "exampleEn": "Can I request a refund for this ticket?",
+          "exampleRu": "Могу ли я запросить возврат за этот билет?",
+          "partOfSpeech": "noun",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "rental car",
+          "transcription": "/ˈren.təl kɑːr/",
+          "russian": "арендованная машина",
+          "exampleEn": "Pick up the rental car outside Terminal 2.",
+          "exampleRu": "Заберите арендованное авто у Терминала 2.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "A2"
+        },
+        {
+          "english": "round-trip",
+          "transcription": "/ˌraʊndˈtrɪp/",
+          "russian": "туда и обратно",
+          "exampleEn": "A round-trip ticket is usually cheaper.",
+          "exampleRu": "Билет туда и обратно обычно дешевле.",
+          "partOfSpeech": "adj",
+          "cefrLevel": "A2"
+        },
+        {
+          "english": "sightseeing",
+          "transcription": "/ˈsaɪtˌsiː.ɪŋ/",
+          "russian": "осмотр достопримечательностей",
+          "exampleEn": "Saturday is dedicated to sightseeing.",
+          "exampleRu": "Суббота посвящена осмотру достопримечательностей.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "A2"
+        },
+        {
+          "english": "souvenir",
+          "transcription": "/ˌsuː.vəˈnɪər/",
+          "russian": "сувенир",
+          "exampleEn": "She bought a small handmade souvenir.",
+          "exampleRu": "Она купила небольшой сувенир ручной работы.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "A2"
+        },
+        {
+          "english": "subway",
+          "transcription": "/ˈsʌb.weɪ/",
+          "russian": "метро",
+          "exampleEn": "The subway map is easy to follow.",
+          "exampleRu": "Картой метро легко пользоваться.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "A2"
+        },
+        {
+          "english": "timetable",
+          "transcription": "/ˈtaɪmˌteɪ.bəl/",
+          "russian": "расписание",
+          "exampleEn": "Take a photo of the bus timetable.",
+          "exampleRu": "Сфотографируйте расписание автобусов.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "A2"
+        },
+        {
+          "english": "tip",
+          "transcription": "/tɪp/",
+          "russian": "чаевые; совет",
+          "exampleEn": "Leave a small tip for great service.",
+          "exampleRu": "Оставьте небольшие чаевые за хороший сервис.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "A2"
+        }
+      ]
+    }
+  ],
+  "grammarTopics": []
+}

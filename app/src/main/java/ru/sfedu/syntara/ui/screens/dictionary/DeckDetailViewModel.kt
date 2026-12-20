@@ -20,6 +20,7 @@ import ru.sfedu.syntara.domain.validation.ValidationResult
 @Immutable
 data class DeckDetailUiState(
     val deck: Deck? = null,
+    val allCards: List<WordCard> = emptyList(),
     val allCardsCount: Int = 0,
     val learnedCount: Int = 0,
     val learningCount: Int = 0,
@@ -56,6 +57,7 @@ class DeckDetailViewModel(
         }
         DeckDetailUiState(
             deck = deck,
+            allCards = cards,
             allCardsCount = cards.size,
             learnedCount = cards.count { it.status == LearningStatus.LEARNED },
             learningCount = cards.count { it.status == LearningStatus.LEARNING },

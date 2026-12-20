@@ -10,6 +10,10 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import ru.sfedu.syntara.data.content.ContentPackManager
 import ru.sfedu.syntara.data.content.ImportSummary
+import ru.sfedu.syntara.data.content.ParsedContentPack
+import ru.sfedu.syntara.data.content.RemoteCatalog
+import ru.sfedu.syntara.data.content.RemoteCatalogManager
+import ru.sfedu.syntara.data.content.RemotePackItem
 import ru.sfedu.syntara.data.local.GrammarCatalog
 import ru.sfedu.syntara.data.local.SyntaraDatabase
 import ru.sfedu.syntara.data.local.SeedData
@@ -37,7 +41,8 @@ import java.time.format.DateTimeFormatter
 class SyntaraRepository(
     private val database: SyntaraDatabase,
     private val preferences: UserPreferencesStore,
-    private val assetReader: (String) -> String? = { null }
+    private val assetReader: (String) -> String? = { null },
+    private val onDataChanged: () -> Unit = {}
 ) {
     private val deckDao = database.deckDao()
     private val wordCardDao = database.wordCardDao()
@@ -134,9 +139,8 @@ class SyntaraRepository(
         return decksAddedOrUpdated to cardsInserted
     }
 
-    suspend fun importPackFromJson(jsonText: String): ImportSummary {
+    suspend fun importParsedPack(parsed: ParsedContentPack): ImportSummary {
         ensureSeeded()
-        val parsed = ContentPackManager.parsePack(jsonText, markDecksBuiltIn = false)
         if (parsed.decks.isEmpty() && parsed.grammarTopics.isEmpty()) {
             throw IllegalArgumentException("Пакет не содержит валидных колод или правил грамматики")
         }
@@ -151,6 +155,7 @@ class SyntaraRepository(
                 customGrammarDao.upsertTopics(parsed.grammarTopics.map { it.toCustomEntity() })
             }
         }
+        onDataChanged()
         return ImportSummary(
             decksImported = decksCount,
             cardsImported = cardsCount,
@@ -158,11 +163,43 @@ class SyntaraRepository(
         )
     }
 
+    suspend fun importPackFromJson(jsonText: String): ImportSummary {
+        val parsed = ContentPackManager.parsePack(jsonText, markDecksBuiltIn = false)
+        return importParsedPack(parsed)
+    }
+
     suspend fun downloadAndImportPackFromUrl(url: String): ImportSummary {
         val json = withContext(Dispatchers.IO) {
             ContentPackManager.downloadJsonOverHttps(url)
         }
         return importPackFromJson(json)
+    }
+
+    /**
+     * Loads the remote catalog manifest over HTTPS. Returns (catalog, isOfflineFallback).
+     */
+    suspend fun fetchRemoteCatalog(): Pair<RemoteCatalog, Boolean> {
+        return withContext(Dispatchers.IO) {
+            try {
+                RemoteCatalogManager.fetchManifest() to false
+            } catch (networkError: Throwable) {
+                val fallbackJson = assetReader(ASSET_CATALOG_MANIFEST_PATH)
+                if (!fallbackJson.isNullOrBlank()) {
+                    RemoteCatalogManager.parseManifest(fallbackJson) to true
+                } else {
+                    throw networkError
+                }
+            }
+        }
+    }
+
+    suspend fun downloadAndInstallRemotePack(item: RemotePackItem): ImportSummary {
+        val json = withContext(Dispatchers.IO) {
+            RemoteCatalogManager.downloadPackJson(item)
+        }
+        val summary = importPackFromJson(json)
+        preferences.markRemotePackInstalled(item.id, item.version)
+        return summary
     }
 
     suspend fun exportDeckToJson(deckId: Long): Pair<String, String> {
@@ -311,6 +348,7 @@ class SyntaraRepository(
 
     suspend fun deleteDeck(deckId: Long) {
         deckDao.deleteDeckById(deckId)
+        onDataChanged()
     }
 
     suspend fun upsertCard(card: WordCard): Long {
@@ -322,16 +360,19 @@ class SyntaraRepository(
             exampleRu = card.exampleRu.trim(),
             partOfSpeech = card.partOfSpeech.trim().ifEmpty { "word" }
         )
-        return if (cleaned.id == 0L) {
+        val id = if (cleaned.id == 0L) {
             wordCardDao.insertCard(cleaned.toEntity())
         } else {
             wordCardDao.updateCard(cleaned.toEntity())
             cleaned.id
         }
+        onDataChanged()
+        return id
     }
 
     suspend fun deleteCard(cardId: Long) {
         wordCardDao.deleteCardById(cardId)
+        onDataChanged()
     }
 
     suspend fun updateCardProgress(updatedCard: WordCard) {
@@ -381,6 +422,7 @@ class SyntaraRepository(
             }
             activityDao.upsert(updatedActivity)
         }
+        onDataChanged()
     }
 
     suspend fun toggleGrammarBookmark(topicId: String) {
@@ -395,6 +437,7 @@ class SyntaraRepository(
         const val CURRENT_ASSET_PACK_VERSION = 3
         private const val ASSET_VOCAB_PATH = "content/vocabulary_packs.json"
         private const val ASSET_GRAMMAR_PATH = "content/grammar_topics.json"
+        private const val ASSET_CATALOG_MANIFEST_PATH = "content/catalog_manifest.json"
         private val DATE_FORMAT = DateTimeFormatter.ISO_LOCAL_DATE
 
         fun todayDateKey(today: LocalDate = LocalDate.now()): String = today.format(DATE_FORMAT)

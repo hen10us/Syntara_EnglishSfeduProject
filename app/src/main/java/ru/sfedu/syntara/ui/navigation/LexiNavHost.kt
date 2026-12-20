@@ -8,13 +8,20 @@ import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import kotlinx.coroutines.launch
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavType
@@ -24,7 +31,12 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import androidx.navigation.navDeepLink
+import ru.sfedu.syntara.data.content.DeckShareCodec
+import ru.sfedu.syntara.data.content.DecodedShareLink
+import ru.sfedu.syntara.data.content.ParsedContentPack
 import ru.sfedu.syntara.di.AppContainer
+import ru.sfedu.syntara.domain.model.TrainingMode
+import ru.sfedu.syntara.ui.components.ImportPackPreviewDialog
 import ru.sfedu.syntara.ui.screens.dictionary.DeckDetailScreen
 import ru.sfedu.syntara.ui.screens.dictionary.DeckDetailViewModel
 import ru.sfedu.syntara.ui.screens.dictionary.DictionaryScreen
@@ -42,20 +54,66 @@ import ru.sfedu.syntara.ui.screens.test.ControlTestScreen
 import ru.sfedu.syntara.ui.screens.test.ControlTestViewModel
 import ru.sfedu.syntara.ui.screens.training.FlashcardsScreen
 import ru.sfedu.syntara.ui.screens.training.FlashcardsViewModel
+import ru.sfedu.syntara.ui.screens.training.ListeningScreen
+import ru.sfedu.syntara.ui.screens.training.ListeningViewModel
 import ru.sfedu.syntara.ui.screens.training.MatchPairsScreen
 import ru.sfedu.syntara.ui.screens.training.MatchPairsViewModel
 import ru.sfedu.syntara.ui.screens.training.MultipleChoiceScreen
 import ru.sfedu.syntara.ui.screens.training.MultipleChoiceViewModel
+import ru.sfedu.syntara.ui.screens.training.TrainingDeckPickerScreen
+import ru.sfedu.syntara.ui.screens.training.TrainingDeckPickerViewModel
 import ru.sfedu.syntara.ui.screens.training.WordBuilderScreen
 import ru.sfedu.syntara.ui.screens.training.WordBuilderViewModel
 
 @Composable
-fun SyntaraScaffold(container: AppContainer) {
+fun SyntaraScaffold(
+    container: AppContainer,
+    pendingDeepLinkUri: String? = null,
+    onConsumeDeepLink: () -> Unit = {}
+) {
     val navController = rememberNavController()
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentDestination = backStackEntry?.destination
     val topLevelRoutes = BottomNavDestination.entries.map { it.route }.toSet()
     val showBottomBar = currentDestination?.route in topLevelRoutes
+    val snackbarHostState = remember { SnackbarHostState() }
+    val scope = rememberCoroutineScope()
+
+    var pendingImportPack by remember { mutableStateOf<ParsedContentPack?>(null) }
+    var pendingImportSource by remember { mutableStateOf("QR / ссылка") }
+
+    LaunchedEffect(pendingDeepLinkUri) {
+        val uri = pendingDeepLinkUri ?: return@LaunchedEffect
+        onConsumeDeepLink()
+        runCatching { DeckShareCodec.decodeDeepLink(uri) }
+            .onSuccess { decoded ->
+                when (decoded) {
+                    is DecodedShareLink.InlinePack -> {
+                        pendingImportSource = "QR / ссылка друга"
+                        pendingImportPack = decoded.pack
+                    }
+                    is DecodedShareLink.RemotePackUrl -> {
+                        scope.launch {
+                            runCatching { container.repository.downloadAndImportPackFromUrl(decoded.url) }
+                                .onSuccess { summary ->
+                                    snackbarHostState.showSnackbar(
+                                        "Импортировано по ссылке: ${summary.decksImported} колод, ${summary.cardsImported} слов"
+                                    )
+                                    navController.navigate(LexiRoute.Dictionary.route) {
+                                        launchSingleTop = true
+                                    }
+                                }
+                                .onFailure { err ->
+                                    snackbarHostState.showSnackbar(err.message ?: "Не удалось загрузить пакет по ссылке")
+                                }
+                        }
+                    }
+                }
+            }
+            .onFailure { err ->
+                snackbarHostState.showSnackbar(err.message ?: "Некорректная ссылка syntara://")
+            }
+    }
 
     val startDestination = remember {
         if (container.preferences.placementCompleted.value) {
@@ -71,6 +129,7 @@ fun SyntaraScaffold(container: AppContainer) {
 
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
+        snackbarHost = { SnackbarHost(snackbarHostState) },
         bottomBar = {
             if (showBottomBar) {
                 NavigationBar(
@@ -149,6 +208,9 @@ fun SyntaraScaffold(container: AppContainer) {
                     viewModel = vm,
                     onOpenDeck = { deckId -> navController.navigate(LexiRoute.DeckDetail.createRoute(deckId)) },
                     onStartTraining = { mode, deckId -> navController.navigate(LexiRoute.trainingRoute(mode, deckId)) },
+                    onSelectDeckForTraining = { mode ->
+                        navController.navigate(LexiRoute.TrainingDeckPicker.createRoute(mode))
+                    },
                     onOpenDictionary = {
                         navController.navigate(LexiRoute.Dictionary.route) {
                             popUpTo(navController.graph.findStartDestination().id) { saveState = true }
@@ -173,9 +235,12 @@ fun SyntaraScaffold(container: AppContainer) {
                 route = LexiRoute.Dictionary.route,
                 deepLinks = listOf(navDeepLink { uriPattern = "syntara://dictionary" })
             ) {
-                val vm: DictionaryViewModel = viewModel(factory = DictionaryViewModel.factory(container.repository))
+                val vm: DictionaryViewModel = viewModel(
+                    factory = DictionaryViewModel.factory(container.repository, container.preferences)
+                )
                 DictionaryScreen(
                     viewModel = vm,
+                    speechManager = container.speechManager,
                     onOpenDeck = { deckId -> navController.navigate(LexiRoute.DeckDetail.createRoute(deckId)) }
                 )
             }
@@ -191,8 +256,38 @@ fun SyntaraScaffold(container: AppContainer) {
                 )
                 DeckDetailScreen(
                     viewModel = vm,
+                    speechManager = container.speechManager,
+                    preferences = container.preferences,
                     onBack = { navController.popBackStack() },
                     onStartTraining = { mode, id -> navController.navigate(LexiRoute.trainingRoute(mode, id)) }
+                )
+            }
+
+            composable(
+                route = LexiRoute.TrainingDeckPicker.route,
+                arguments = listOf(navArgument("mode") { type = NavType.StringType })
+            ) { entry ->
+                val rawMode = entry.arguments?.getString("mode")
+                val mode = TrainingMode.entries.firstOrNull {
+                    it.name.equals(rawMode, ignoreCase = true)
+                } ?: TrainingMode.FLASHCARDS
+                val vm: TrainingDeckPickerViewModel = viewModel(
+                    key = "deck_picker_${mode.name}",
+                    factory = TrainingDeckPickerViewModel.factory(mode, container.repository)
+                )
+                TrainingDeckPickerScreen(
+                    viewModel = vm,
+                    onBack = { navController.popBackStack() },
+                    onStartDeckTraining = { selectedMode, deckId ->
+                        navController.navigate(LexiRoute.trainingRoute(selectedMode, deckId))
+                    },
+                    onOpenDictionary = {
+                        navController.navigate(LexiRoute.Dictionary.route) {
+                            popUpTo(navController.graph.findStartDestination().id) { saveState = true }
+                            launchSingleTop = true
+                            restoreState = true
+                        }
+                    }
                 )
             }
 
@@ -204,7 +299,12 @@ fun SyntaraScaffold(container: AppContainer) {
                 val vm: FlashcardsViewModel = viewModel(
                     factory = FlashcardsViewModel.factory(deckId, container.repository)
                 )
-                FlashcardsScreen(viewModel = vm, onBack = { navController.popBackStack() })
+                FlashcardsScreen(
+                    viewModel = vm,
+                    speechManager = container.speechManager,
+                    preferences = container.preferences,
+                    onBack = { navController.popBackStack() }
+                )
             }
 
             composable(
@@ -241,6 +341,22 @@ fun SyntaraScaffold(container: AppContainer) {
             }
 
             composable(
+                route = LexiRoute.Listening.route,
+                arguments = listOf(navArgument("deckId") { type = NavType.LongType })
+            ) { entry ->
+                val deckId = entry.arguments?.getLong("deckId") ?: -1L
+                val vm: ListeningViewModel = viewModel(
+                    factory = ListeningViewModel.factory(
+                        deckId = deckId,
+                        repository = container.repository,
+                        preferences = container.preferences,
+                        speechManager = container.speechManager
+                    )
+                )
+                ListeningScreen(viewModel = vm, onBack = { navController.popBackStack() })
+            }
+
+            composable(
                 route = LexiRoute.ControlTest.route,
                 arguments = listOf(navArgument("deckId") { type = NavType.LongType })
             ) { entry ->
@@ -270,6 +386,9 @@ fun SyntaraScaffold(container: AppContainer) {
                 GrammarDetailScreen(
                     topicId = topicId,
                     viewModel = grammarViewModel,
+                    onSpeakExample = { text ->
+                        container.speechManager.speak(text, container.preferences.speechAccent.value)
+                    },
                     onBack = { navController.popBackStack() }
                 )
             }
@@ -287,5 +406,31 @@ fun SyntaraScaffold(container: AppContainer) {
                 )
             }
         }
+    }
+
+    pendingImportPack?.let { pack ->
+        ImportPackPreviewDialog(
+            pack = pack,
+            sourceLabel = pendingImportSource,
+            onDismiss = { pendingImportPack = null },
+            onConfirm = {
+                val targetPack = pack
+                pendingImportPack = null
+                scope.launch {
+                    runCatching { container.repository.importParsedPack(targetPack) }
+                        .onSuccess { summary ->
+                            snackbarHostState.showSnackbar(
+                                "Добавлено: ${summary.decksImported} колод, ${summary.cardsImported} слов"
+                            )
+                            navController.navigate(LexiRoute.Dictionary.route) {
+                                launchSingleTop = true
+                            }
+                        }
+                        .onFailure { err ->
+                            snackbarHostState.showSnackbar(err.message ?: "Ошибка импорта колоды")
+                        }
+                }
+            }
+        )
     }
 }

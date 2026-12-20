@@ -1,0 +1,330 @@
+{
+  "packVersion": 2,
+  "decks": [
+    {
+      "title": "Фразовые глаголы в речи",
+      "description": "35 самых нужных фразовых глаголов с понятными примерами для свободного общения и сериалов.",
+      "levelTag": "B1",
+      "iconKey": "phrases",
+      "accentHex": "0xFF0F766E",
+      "cards": [
+        {
+          "english": "bring up",
+          "transcription": "/brɪŋ ʌp/",
+          "russian": "поднять тему",
+          "exampleEn": "Do not hesitate to bring up questions.",
+          "exampleRu": "Не стесняйся поднимать вопросы.",
+          "partOfSpeech": "phrase",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "call off",
+          "transcription": "/kɔːl ɒf/",
+          "russian": "отменить",
+          "exampleEn": "They had to call off the outdoor trip.",
+          "exampleRu": "Им пришлось отменить выезд на природу.",
+          "partOfSpeech": "phrase",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "check out",
+          "transcription": "/tʃek aʊt/",
+          "russian": "посмотреть, проверить",
+          "exampleEn": "Check out the new cloud packs tab.",
+          "exampleRu": "Посмотри новую вкладку облачных пакетов.",
+          "partOfSpeech": "phrase",
+          "cefrLevel": "A2"
+        },
+        {
+          "english": "come across",
+          "transcription": "/kʌm əˈkrɒs/",
+          "russian": "случайно наткнуться",
+          "exampleEn": "I came across a great idiom today.",
+          "exampleRu": "Сегодня я случайно наткнулся на отличную идиому.",
+          "partOfSpeech": "phrase",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "come up with",
+          "transcription": "/kʌm ʌp wɪð/",
+          "russian": "придумать идею",
+          "exampleEn": "We came up with a neat QR sharing flow.",
+          "exampleRu": "Мы придумали удобный обмен по QR.",
+          "partOfSpeech": "phrase",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "cut down on",
+          "transcription": "/kʌt daʊn ɒn/",
+          "russian": "сократить потребление",
+          "exampleEn": "Cut down on late-night screen time.",
+          "exampleRu": "Сократи время перед экраном перед сном.",
+          "partOfSpeech": "phrase",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "drop by",
+          "transcription": "/drɒp baɪ/",
+          "russian": "заскочить ненадолго",
+          "exampleEn": "Feel free to drop by the office anytime.",
+          "exampleRu": "Заходи в офис в любое время.",
+          "partOfSpeech": "phrase",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "end up",
+          "transcription": "/end ʌp/",
+          "russian": "в итоге оказаться",
+          "exampleEn": "We ended up adding five training modes.",
+          "exampleRu": "В итоге мы добавили пять режимов тренировки.",
+          "partOfSpeech": "phrase",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "fall behind",
+          "transcription": "/fɔːl bɪˈhaɪnd/",
+          "russian": "отставать",
+          "exampleEn": "Daily reminders help you never fall behind.",
+          "exampleRu": "Напоминания помогают не отставать.",
+          "partOfSpeech": "phrase",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "fill in",
+          "transcription": "/fɪl ɪn/",
+          "russian": "заполнить",
+          "exampleEn": "Fill in the blank with the right verb.",
+          "exampleRu": "Заполни пропуск правильным глаголом.",
+          "partOfSpeech": "phrase",
+          "cefrLevel": "A2"
+        },
+        {
+          "english": "find out",
+          "transcription": "/faɪnd aʊt/",
+          "russian": "выяснить, узнать",
+          "exampleEn": "Take the quiz to find out your level.",
+          "exampleRu": "Пройди тест, чтобы узнать свой уровень.",
+          "partOfSpeech": "phrase",
+          "cefrLevel": "A2"
+        },
+        {
+          "english": "get along",
+          "transcription": "/ɡet əˈlɒŋ/",
+          "russian": "ладить",
+          "exampleEn": "Our study group gets along really well.",
+          "exampleRu": "Наша учебная группа отлично ладит.",
+          "partOfSpeech": "phrase",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "get over",
+          "transcription": "/ɡet ˈəʊ.vər/",
+          "russian": "преодолеть",
+          "exampleEn": "It takes time to get over stage fright.",
+          "exampleRu": "Нужно время, чтобы преодолеть страх сцены.",
+          "partOfSpeech": "phrase",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "give up",
+          "transcription": "/ɡɪv ʌp/",
+          "russian": "сдаваться; бросить",
+          "exampleEn": "Never give up after a few wrong answers.",
+          "exampleRu": "Не сдавайся после нескольких ошибок.",
+          "partOfSpeech": "phrase",
+          "cefrLevel": "A2"
+        },
+        {
+          "english": "go over",
+          "transcription": "/ɡəʊ ˈəʊ.vər/",
+          "russian": "просмотреть повторно",
+          "exampleEn": "Let us go over the rules before class.",
+          "exampleRu": "Давай повторим правила перед парой.",
+          "partOfSpeech": "phrase",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "grow up",
+          "transcription": "/ɡrəʊ ʌp/",
+          "russian": "вырастать",
+          "exampleEn": "He grew up near the Black Sea coast.",
+          "exampleRu": "Он вырос у побережья Чёрного моря.",
+          "partOfSpeech": "phrase",
+          "cefrLevel": "A2"
+        },
+        {
+          "english": "hand in",
+          "transcription": "/hænd ɪn/",
+          "russian": "сдать работу",
+          "exampleEn": "Hand in your report before Monday noon.",
+          "exampleRu": "Сдай отчёт до полудня понедельника.",
+          "partOfSpeech": "phrase",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "hold on",
+          "transcription": "/həʊld ɒn/",
+          "russian": "подождать",
+          "exampleEn": "Hold on, the audio clip is loading.",
+          "exampleRu": "Подожди, аудиозапись загружается.",
+          "partOfSpeech": "phrase",
+          "cefrLevel": "A2"
+        },
+        {
+          "english": "keep up",
+          "transcription": "/kiːp ʌp/",
+          "russian": "поддерживать темп",
+          "exampleEn": "Slow mode helps beginners keep up easily.",
+          "exampleRu": "Медленный режим помогает новичкам успевать.",
+          "partOfSpeech": "phrase",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "let down",
+          "transcription": "/let daʊn/",
+          "russian": "подвести",
+          "exampleEn": "A reliable app will not let you down.",
+          "exampleRu": "Надёжное приложение тебя не подведёт.",
+          "partOfSpeech": "phrase",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "look after",
+          "transcription": "/lʊk ˈɑːf.tər/",
+          "russian": "заботиться о",
+          "exampleEn": "She looks after the shared deck library.",
+          "exampleRu": "Она следит за общей библиотекой колод.",
+          "partOfSpeech": "phrase",
+          "cefrLevel": "A2"
+        },
+        {
+          "english": "look into",
+          "transcription": "/lʊk ˈɪn.tuː/",
+          "russian": "изучить вопрос",
+          "exampleEn": "We will look into that bug right away.",
+          "exampleRu": "Мы сразу же изучим эту ошибку.",
+          "partOfSpeech": "phrase",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "make up",
+          "transcription": "/meɪk ʌp/",
+          "russian": "выдумать; наверстать",
+          "exampleEn": "You can make up a missed day tonight.",
+          "exampleRu": "Пропущенный день можно наверстать вечером.",
+          "partOfSpeech": "phrase",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "pick up",
+          "transcription": "/pɪk ʌp/",
+          "russian": "усвоить; забрать",
+          "exampleEn": "Children pick up new accents effortlessly.",
+          "exampleRu": "Дети легко усваивают новые акценты.",
+          "partOfSpeech": "phrase",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "put off",
+          "transcription": "/pʊt ɒf/",
+          "russian": "откладывать",
+          "exampleEn": "Do not put off reviewing due cards.",
+          "exampleRu": "Не откладывай повторение срочных карточек.",
+          "partOfSpeech": "phrase",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "put together",
+          "transcription": "/pʊt təˈɡeð.ər/",
+          "russian": "собрать вместе",
+          "exampleEn": "Put together a custom deck for finals.",
+          "exampleRu": "Собери свою колоду к экзаменам.",
+          "partOfSpeech": "phrase",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "run into",
+          "transcription": "/rʌn ˈɪn.tuː/",
+          "russian": "случайно встретить",
+          "exampleEn": "I ran into my professor at the cafe.",
+          "exampleRu": "Я случайно встретил преподавателя в кафе.",
+          "partOfSpeech": "phrase",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "set off",
+          "transcription": "/set ɒf/",
+          "russian": "отправиться в путь",
+          "exampleEn": "We set off early to catch the train.",
+          "exampleRu": "Мы выехали рано, чтобы успеть на поезд.",
+          "partOfSpeech": "phrase",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "show up",
+          "transcription": "/ʃəʊ ʌp/",
+          "russian": "появиться, прийти",
+          "exampleEn": "Half of success is to show up every day.",
+          "exampleRu": "Половина успеха — заниматься каждый день.",
+          "partOfSpeech": "phrase",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "sort out",
+          "transcription": "/sɔːt aʊt/",
+          "russian": "уладить, разобраться",
+          "exampleEn": "Sort out hard words into their own deck.",
+          "exampleRu": "Собери сложные слова в отдельную колоду.",
+          "partOfSpeech": "phrase",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "stick to",
+          "transcription": "/stɪk tuː/",
+          "russian": "придерживаться",
+          "exampleEn": "Stick to fifteen words every morning.",
+          "exampleRu": "Придерживайся пятнадцати слов каждое утро.",
+          "partOfSpeech": "phrase",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "take off",
+          "transcription": "/teɪk ɒf/",
+          "russian": "взлететь; снять",
+          "exampleEn": "Our plane will take off in ten minutes.",
+          "exampleRu": "Наш самолёт взлетит через десять минут.",
+          "partOfSpeech": "phrase",
+          "cefrLevel": "A2"
+        },
+        {
+          "english": "take over",
+          "transcription": "/teɪk ˈəʊ.vər/",
+          "russian": "взять на себя",
+          "exampleEn": "She will take over testing next sprint.",
+          "exampleRu": "Она возьмёт тестирование в следующем спринте.",
+          "partOfSpeech": "phrase",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "turn down",
+          "transcription": "/tɜːn daʊn/",
+          "russian": "отклонить; убавить",
+          "exampleEn": "Turn down the volume if it is too loud.",
+          "exampleRu": "Убавь громкость, если слишком громко.",
+          "partOfSpeech": "phrase",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "work out",
+          "transcription": "/wɜːk aʊt/",
+          "russian": "решить; тренироваться",
+          "exampleEn": "Everything worked out smoothly in the end.",
+          "exampleRu": "В конце всё прошло гладко.",
+          "partOfSpeech": "phrase",
+          "cefrLevel": "B1"
+        }
+      ]
+    }
+  ],
+  "grammarTopics": []
+}

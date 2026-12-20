@@ -23,18 +23,25 @@ import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.EmojiEvents
 import androidx.compose.material.icons.rounded.LocalFireDepartment
 import androidx.compose.material.icons.rounded.School
+import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import ru.sfedu.syntara.domain.model.SpeechAccent
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -49,6 +56,9 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
+import ru.sfedu.syntara.domain.model.AiProvider
 import ru.sfedu.syntara.domain.model.CefrLevel
 import ru.sfedu.syntara.domain.model.ProgressOverview
 import ru.sfedu.syntara.domain.model.ThemePreference
@@ -150,10 +160,16 @@ fun ProfileScreen(
         item(key = "settings") {
             SettingsCard(
                 userLevel = state.userLevel,
+                speechAccent = state.speechAccent,
+                aiProvider = state.aiProvider,
+                hasAiApiKey = state.hasAiApiKey,
                 themePreference = state.themePreference,
                 dailyGoal = state.overview.dailyGoalWords,
                 dynamicColor = state.dynamicColor,
                 onUserLevelSelect = viewModel::setUserLevel,
+                onSpeechAccentSelect = viewModel::setSpeechAccent,
+                onAiProviderSelect = viewModel::setAiProvider,
+                onSaveAiKey = viewModel::setAiApiKey,
                 onRetakePlacementTest = onRetakePlacementTest,
                 onThemeSelect = viewModel::setTheme,
                 onDailyGoalSelect = viewModel::setDailyGoal,
@@ -183,7 +199,7 @@ fun ProfileScreen(
 
         item(key = "about_footer") {
             Text(
-                text = "Синтара v1.0.0 • Автономное приложение ИАЯ • ЮФУ, ИКТИБ, каф. МОП ЭВМ",
+                text = "Синтара v1.2.0 • Offline-first + Cloud Hub • ЮФУ, ИКТИБ, каф. МОП ЭВМ",
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(vertical = 8.dp)
@@ -448,15 +464,25 @@ private fun LegendRow(label: String, count: Int, color: Color) {
 @Composable
 private fun SettingsCard(
     userLevel: CefrLevel,
+    speechAccent: SpeechAccent,
+    aiProvider: AiProvider,
+    hasAiApiKey: Boolean,
     themePreference: ThemePreference,
     dailyGoal: Int,
     dynamicColor: Boolean,
     onUserLevelSelect: (CefrLevel) -> Unit,
+    onSpeechAccentSelect: (SpeechAccent) -> Unit,
+    onAiProviderSelect: (AiProvider) -> Unit,
+    onSaveAiKey: (String) -> Unit,
     onRetakePlacementTest: () -> Unit,
     onThemeSelect: (ThemePreference) -> Unit,
     onDailyGoalSelect: (Int) -> Unit,
     onDynamicColorToggle: (Boolean) -> Unit
 ) {
+    val extended = LexiTheme.extended
+    var keyDraft by remember { mutableStateOf("") }
+    var keyStatusBanner by remember { mutableStateOf<String?>(null) }
+
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = MaterialTheme.shapes.large,
@@ -523,6 +549,99 @@ private fun SettingsCard(
                             label = { Text("$goal") }
                         )
                     }
+                }
+            }
+
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(
+                    text = "Акцент озвучки (TTS)",
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    SpeechAccent.entries.forEach { acc ->
+                        FilterChip(
+                            selected = speechAccent == acc,
+                            onClick = { onSpeechAccentSelect(acc) },
+                            label = { Text(acc.labelRu) }
+                        )
+                    }
+                }
+            }
+
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(
+                    text = "ИИ-генератор колод",
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    items(AiProvider.entries, key = { it.code }) { provider ->
+                        FilterChip(
+                            selected = aiProvider == provider,
+                            onClick = {
+                                onAiProviderSelect(provider)
+                                keyStatusBanner = null
+                            },
+                            label = { Text(provider.titleRu, style = MaterialTheme.typography.labelSmall) }
+                        )
+                    }
+                }
+                Text(
+                    text = if (!aiProvider.requiresKey) {
+                        "Статус: бесплатно без API-ключа (${aiProvider.subtitleRu})"
+                    } else if (hasAiApiKey) {
+                        "Статус: ключ для ${aiProvider.titleRu} сохранён локально"
+                    } else {
+                        "Статус: требуется API-ключ для ${aiProvider.titleRu}"
+                    },
+                    style = MaterialTheme.typography.bodySmall,
+                    color = if (!aiProvider.requiresKey || hasAiApiKey) extended.success else MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                if (aiProvider.requiresKey) {
+                    OutlinedTextField(
+                        value = keyDraft,
+                        onValueChange = {
+                            keyDraft = it
+                            keyStatusBanner = null
+                        },
+                        label = { Text("API-ключ (${aiProvider.titleRu})") },
+                        placeholder = { Text(aiProvider.keyHint) },
+                        singleLine = true,
+                        visualTransformation = PasswordVisualTransformation(),
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Button(
+                            onClick = {
+                                onSaveAiKey(keyDraft)
+                                keyDraft = ""
+                                keyStatusBanner = "Ключ сохранён локально на устройстве"
+                            },
+                            enabled = keyDraft.isNotBlank(),
+                            shape = RoundedCornerShape(12.dp)
+                        ) {
+                            Text("Сохранить ключ")
+                        }
+                        if (hasAiApiKey) {
+                            TextButton(
+                                onClick = {
+                                    onSaveAiKey("")
+                                    keyDraft = ""
+                                    keyStatusBanner = "Локальный ключ очищен"
+                                }
+                            ) {
+                                Text("Сбросить")
+                            }
+                        }
+                    }
+                }
+                keyStatusBanner?.let { msg ->
+                    Text(
+                        text = msg,
+                        style = MaterialTheme.typography.labelSmall,
+                        color = extended.success
+                    )
                 }
             }
 

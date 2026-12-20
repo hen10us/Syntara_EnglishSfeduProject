@@ -28,6 +28,71 @@ enum class LearningStatus(val titleRu: String) {
 }
 
 /**
+ * Supported AI deck generation providers. FREE_AUTO works without any API key.
+ */
+enum class AiProvider(
+    val code: String,
+    val titleRu: String,
+    val subtitleRu: String,
+    val requiresKey: Boolean,
+    val keyHint: String
+) {
+    FREE_AUTO(
+        code = "free_auto",
+        titleRu = "Бесплатно (без ключа)",
+        subtitleRu = "Pollinations AI + открытые словари",
+        requiresKey = false,
+        keyHint = ""
+    ),
+    OPENROUTER_FREE(
+        code = "openrouter",
+        titleRu = "OpenRouter (DeepSeek / Qwen)",
+        subtitleRu = "Бесплатный тир DeepSeek и Qwen (:free)",
+        requiresKey = true,
+        keyHint = "sk-or-v1-..."
+    ),
+    GROQ_FREE(
+        code = "groq",
+        titleRu = "Groq (Qwen / Llama)",
+        subtitleRu = "Быстрый бесплатный тир Qwen3 / Llama",
+        requiresKey = true,
+        keyHint = "gsk_..."
+    ),
+    DEEPSEEK(
+        code = "deepseek",
+        titleRu = "DeepSeek API",
+        subtitleRu = "Официальный API DeepSeek",
+        requiresKey = true,
+        keyHint = "sk-..."
+    ),
+    QWEN(
+        code = "qwen",
+        titleRu = "Qwen (DashScope)",
+        subtitleRu = "Alibaba Cloud Qwen API",
+        requiresKey = true,
+        keyHint = "sk-..."
+    );
+
+    companion object {
+        fun fromCode(raw: String?): AiProvider =
+            entries.firstOrNull { it.code.equals(raw?.trim(), ignoreCase = true) } ?: FREE_AUTO
+    }
+}
+
+/**
+ * Preferred English pronunciation accent for Text-to-Speech.
+ */
+enum class SpeechAccent(val code: String, val labelRu: String, val badge: String) {
+    US("US", "Американский (US)", "US"),
+    UK("UK", "Британский (UK)", "UK");
+
+    companion object {
+        fun fromCode(raw: String?): SpeechAccent =
+            entries.firstOrNull { it.code.equals(raw?.trim(), ignoreCase = true) } ?: US
+    }
+}
+
+/**
  * Supported interactive training and assessment modes.
  */
 enum class TrainingMode(val titleRu: String, val subtitleRu: String) {
@@ -35,6 +100,7 @@ enum class TrainingMode(val titleRu: String, val subtitleRu: String) {
     MULTIPLE_CHOICE("Выбор перевода", "Выбери верный вариант из 4"),
     WORD_BUILDER("Сбор слова", "Составь английское слово из букв"),
     MATCH_PAIRS("Сопоставление пар", "Соедини слова с переводами"),
+    LISTENING("Аудирование", "Слушай слово и выбирай или вводи ответ"),
     CONTROL_TEST("Контрольный тест", "Итоговая проверка и оценка")
 }
 

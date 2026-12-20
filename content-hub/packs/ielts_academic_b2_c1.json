@@ -1,0 +1,375 @@
+{
+  "packVersion": 2,
+  "decks": [
+    {
+      "title": "IELTS и академический C1",
+      "description": "40 продвинутых слов уровней B2–C1 для экзаменов IELTS, научных статей, эссе и выступлений.",
+      "levelTag": "C1",
+      "iconKey": "academic",
+      "accentHex": "0xFF334155",
+      "cards": [
+        {
+          "english": "ambiguous",
+          "transcription": "/æmˈbɪɡ.ju.əs/",
+          "russian": "двусмысленный",
+          "exampleEn": "Avoid ambiguous wording in your thesis.",
+          "exampleRu": "Избегайте двусмысленных формулировок в дипломе.",
+          "partOfSpeech": "adj",
+          "cefrLevel": "C1"
+        },
+        {
+          "english": "articulate",
+          "transcription": "/ɑːˈtɪk.jə.lət/",
+          "russian": "чётко излагать",
+          "exampleEn": "She can articulate complex ideas calmly.",
+          "exampleRu": "Она умеет спокойно излагать сложные идеи.",
+          "partOfSpeech": "verb",
+          "cefrLevel": "C1"
+        },
+        {
+          "english": "benchmark",
+          "transcription": "/ˈbentʃ.mɑːk/",
+          "russian": "эталон, ориентир",
+          "exampleEn": "CEFR serves as an international benchmark.",
+          "exampleRu": "CEFR служит международным ориентиром.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "cognitive",
+          "transcription": "/ˈkɒɡ.nə.tɪv/",
+          "russian": "когнитивный",
+          "exampleEn": "Active recall boosts cognitive retention.",
+          "exampleRu": "Активное вспоминание усиливает когнитивное удержание.",
+          "partOfSpeech": "adj",
+          "cefrLevel": "C1"
+        },
+        {
+          "english": "compelling",
+          "transcription": "/kəmˈpel.ɪŋ/",
+          "russian": "убедительный",
+          "exampleEn": "The study offers compelling evidence.",
+          "exampleRu": "Исследование даёт убедительные доказательства.",
+          "partOfSpeech": "adj",
+          "cefrLevel": "C1"
+        },
+        {
+          "english": "concise",
+          "transcription": "/kənˈsaɪs/",
+          "russian": "лаконичный",
+          "exampleEn": "Write a concise abstract under 200 words.",
+          "exampleRu": "Напишите лаконичную аннотацию до 200 слов.",
+          "partOfSpeech": "adj",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "consensus",
+          "transcription": "/kənˈsen.səs/",
+          "russian": "консенсус",
+          "exampleEn": "Scholars reached a broad consensus.",
+          "exampleRu": "Учёные пришли к широкому консенсусу.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "C1"
+        },
+        {
+          "english": "contradict",
+          "transcription": "/ˌkɒn.trəˈdɪkt/",
+          "russian": "противоречить",
+          "exampleEn": "New data may contradict the assumption.",
+          "exampleRu": "Новые данные могут противоречить гипотезе.",
+          "partOfSpeech": "verb",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "correlate",
+          "transcription": "/ˈkɒr.ə.leɪt/",
+          "russian": "коррелировать",
+          "exampleEn": "Daily practice correlates with test scores.",
+          "exampleRu": "Ежедневная практика коррелирует с баллами теста.",
+          "partOfSpeech": "verb",
+          "cefrLevel": "C1"
+        },
+        {
+          "english": "credible",
+          "transcription": "/ˈkred.ə.bəl/",
+          "russian": "заслуживающий доверия",
+          "exampleEn": "Cite only credible peer-reviewed sources.",
+          "exampleRu": "Цитируйте только надёжные рецензируемые источники.",
+          "partOfSpeech": "adj",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "crucial",
+          "transcription": "/ˈkruː.ʃəl/",
+          "russian": "решающий, критический",
+          "exampleEn": "Listening speed is crucial in IELTS.",
+          "exampleRu": "Скорость восприятия на слух критична в IELTS.",
+          "partOfSpeech": "adj",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "deduce",
+          "transcription": "/dɪˈdjuːs/",
+          "russian": "выводить логически",
+          "exampleEn": "Deduce unfamiliar words from context.",
+          "exampleRu": "Определяйте незнакомые слова по контексту.",
+          "partOfSpeech": "verb",
+          "cefrLevel": "C1"
+        },
+        {
+          "english": "diminish",
+          "transcription": "/dɪˈmɪn.ɪʃ/",
+          "russian": "уменьшаться",
+          "exampleEn": "Gaps diminish when you review daily.",
+          "exampleRu": "Пробелы уменьшаются при ежедневном повторении.",
+          "partOfSpeech": "verb",
+          "cefrLevel": "C1"
+        },
+        {
+          "english": "empirical",
+          "transcription": "/ɪmˈpɪr.ɪ.kəl/",
+          "russian": "эмпирический",
+          "exampleEn": "Empirical tests confirm the hypothesis.",
+          "exampleRu": "Эмпирические тесты подтверждают гипотезу.",
+          "partOfSpeech": "adj",
+          "cefrLevel": "C1"
+        },
+        {
+          "english": "enhance",
+          "transcription": "/ɪnˈhɑːns/",
+          "russian": "усиливать, улучшать",
+          "exampleEn": "TTS audio enhances pronunciation skills.",
+          "exampleRu": "Озвучка TTS улучшает навыки произношения.",
+          "partOfSpeech": "verb",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "fluctuate",
+          "transcription": "/ˈflʌk.tʃu.eɪt/",
+          "russian": "колебаться",
+          "exampleEn": "Weekly review counts naturally fluctuate.",
+          "exampleRu": "Недельное число повторений естественно колеблется.",
+          "partOfSpeech": "verb",
+          "cefrLevel": "C1"
+        },
+        {
+          "english": "framework",
+          "transcription": "/ˈfreɪm.wɜːk/",
+          "russian": "концептуальная основа",
+          "exampleEn": "Define your analytical framework first.",
+          "exampleRu": "Сначала определите аналитическую основу.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "fundamental",
+          "transcription": "/ˌfʌn.dəˈmen.təl/",
+          "russian": "фундаментальный",
+          "exampleEn": "Grammar forms a fundamental pillar.",
+          "exampleRu": "Грамматика образует фундаментальную основу.",
+          "partOfSpeech": "adj",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "implication",
+          "transcription": "/ˌɪm.plɪˈkeɪ.ʃən/",
+          "russian": "следствие, подтекст",
+          "exampleEn": "Discuss each practical implication clearly.",
+          "exampleRu": "Чётко обсудите каждое практическое следствие.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "C1"
+        },
+        {
+          "english": "inevitable",
+          "transcription": "/ɪˈnev.ɪ.tə.bəl/",
+          "russian": "неизбежный",
+          "exampleEn": "Mistakes are an inevitable part of growth.",
+          "exampleRu": "Ошибки — неизбежная часть роста.",
+          "partOfSpeech": "adj",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "inherent",
+          "transcription": "/ɪnˈhɪə.rənt/",
+          "russian": "присущий",
+          "exampleEn": "Ambiguity is inherent in natural language.",
+          "exampleRu": "Двусмысленность присуща естественному языку.",
+          "partOfSpeech": "adj",
+          "cefrLevel": "C1"
+        },
+        {
+          "english": "interpret",
+          "transcription": "/ɪnˈtɜː.prɪt/",
+          "russian": "интерпретировать",
+          "exampleEn": "Interpret charts accurately during exams.",
+          "exampleRu": "Точно интерпретируйте графики на экзаменах.",
+          "partOfSpeech": "verb",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "justify",
+          "transcription": "/ˈdʒʌs.tɪ.faɪ/",
+          "russian": "обосновывать",
+          "exampleEn": "Justify your architecture choice clearly.",
+          "exampleRu": "Чётко обоснуйте выбор архитектуры.",
+          "partOfSpeech": "verb",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "mitigate",
+          "transcription": "/ˈmɪt.ɪ.ɡeɪt/",
+          "russian": "смягчать риск",
+          "exampleEn": "Offline packs mitigate network outages.",
+          "exampleRu": "Офлайн-пакеты смягчают сбои сети.",
+          "partOfSpeech": "verb",
+          "cefrLevel": "C1"
+        },
+        {
+          "english": "nuance",
+          "transcription": "/ˈnjuː.ɑːns/",
+          "russian": "оттенок, нюанс",
+          "exampleEn": "Notice the nuance between two synonyms.",
+          "exampleRu": "Замечайте нюанс между двумя синонимами.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "C1"
+        },
+        {
+          "english": "objective",
+          "transcription": "/əbˈdʒek.tɪv/",
+          "russian": "объективный; цель",
+          "exampleEn": "Keep your evaluation strictly objective.",
+          "exampleRu": "Сохраняйте оценку строго объективной.",
+          "partOfSpeech": "adj",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "paradigm",
+          "transcription": "/ˈpær.ə.daɪm/",
+          "russian": "парадигма",
+          "exampleEn": "Offline-first shifts the mobile paradigm.",
+          "exampleRu": "Offline-first меняет мобильную парадигму.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "C1"
+        },
+        {
+          "english": "plausible",
+          "transcription": "/ˈplɔː.zə.bəl/",
+          "russian": "правдоподобный",
+          "exampleEn": "That sounds like a plausible explanation.",
+          "exampleRu": "Это звучит как правдоподобное объяснение.",
+          "partOfSpeech": "adj",
+          "cefrLevel": "C1"
+        },
+        {
+          "english": "pragmatic",
+          "transcription": "/præɡˈmæt.ɪk/",
+          "russian": "прагматичный",
+          "exampleEn": "We chose a pragmatic storage design.",
+          "exampleRu": "Мы выбрали прагматичный дизайн хранения.",
+          "partOfSpeech": "adj",
+          "cefrLevel": "C1"
+        },
+        {
+          "english": "predominant",
+          "transcription": "/prɪˈdɒm.ɪ.nənt/",
+          "russian": "преобладающий",
+          "exampleEn": "Visual recall is predominant for many.",
+          "exampleRu": "Визуальное запоминание преобладает у многих.",
+          "partOfSpeech": "adj",
+          "cefrLevel": "C1"
+        },
+        {
+          "english": "prevalent",
+          "transcription": "/ˈprev.ə.lənt/",
+          "russian": "широко распространённый",
+          "exampleEn": "Remote collaboration is now prevalent.",
+          "exampleRu": "Удалённая работа сейчас широко распространена.",
+          "partOfSpeech": "adj",
+          "cefrLevel": "C1"
+        },
+        {
+          "english": "rigorous",
+          "transcription": "/ˈrɪɡ.ər.əs/",
+          "russian": "строгий, тщательный",
+          "exampleEn": "Rigorous testing caught two edge cases.",
+          "exampleRu": "Тщательное тестирование выявило два крайних случая.",
+          "partOfSpeech": "adj",
+          "cefrLevel": "C1"
+        },
+        {
+          "english": "scrutinize",
+          "transcription": "/ˈskruː.tɪ.naɪz/",
+          "russian": "внимательно изучать",
+          "exampleEn": "Reviewers scrutinize security boundaries.",
+          "exampleRu": "Ревьюеры тщательно проверяют границы безопасности.",
+          "partOfSpeech": "verb",
+          "cefrLevel": "C1"
+        },
+        {
+          "english": "substantiate",
+          "transcription": "/səbˈstæn.ʃi.eɪt/",
+          "russian": "подтверждать фактами",
+          "exampleEn": "Substantiate every claim with metrics.",
+          "exampleRu": "Подтверждайте каждое утверждение метриками.",
+          "partOfSpeech": "verb",
+          "cefrLevel": "C1"
+        },
+        {
+          "english": "subtle",
+          "transcription": "/ˈsʌt.əl/",
+          "russian": "тонкий, едва заметный",
+          "exampleEn": "Pay attention to subtle stress shifts.",
+          "exampleRu": "Обращайте внимание на тонкие сдвиги ударения.",
+          "partOfSpeech": "adj",
+          "cefrLevel": "C1"
+        },
+        {
+          "english": "sustainable",
+          "transcription": "/səˈsteɪ.nə.bəl/",
+          "russian": "устойчивый",
+          "exampleEn": "Ten words a day is a sustainable pace.",
+          "exampleRu": "Десять слов в день — устойчивый темп.",
+          "partOfSpeech": "adj",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "synthesis",
+          "transcription": "/ˈsɪn.θə.sɪs/",
+          "russian": "синтез, обобщение",
+          "exampleEn": "Speech synthesis enables instant audio.",
+          "exampleRu": "Синтез речи даёт мгновенную озвучку.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "C1"
+        },
+        {
+          "english": "ubiquitous",
+          "transcription": "/juːˈbɪk.wɪ.təs/",
+          "russian": "вездесущий",
+          "exampleEn": "QR codes have become ubiquitous today.",
+          "exampleRu": "QR-коды сегодня стали повсеместными.",
+          "partOfSpeech": "adj",
+          "cefrLevel": "C1"
+        },
+        {
+          "english": "underlying",
+          "transcription": "/ˌʌn.dəˈlaɪ.ɪŋ/",
+          "russian": "лежащий в основе",
+          "exampleEn": "Identify the underlying root cause first.",
+          "exampleRu": "Сначала найдите глубинную первопричину.",
+          "partOfSpeech": "adj",
+          "cefrLevel": "C1"
+        },
+        {
+          "english": "versatile",
+          "transcription": "/ˈvɜː.sə.taɪl/",
+          "russian": "универсальный",
+          "exampleEn": "JSON is a versatile exchange format.",
+          "exampleRu": "JSON — универсальный формат обмена.",
+          "partOfSpeech": "adj",
+          "cefrLevel": "C1"
+        }
+      ]
+    }
+  ],
+  "grammarTopics": []
+}

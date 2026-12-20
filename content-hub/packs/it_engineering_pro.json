@@ -1,0 +1,375 @@
+{
+  "packVersion": 2,
+  "decks": [
+    {
+      "title": "IT и Software Engineering B2",
+      "description": "40 профессиональных терминов архитектуры ПО, распределённых систем, безопасности и мобильной разработки.",
+      "levelTag": "B2",
+      "iconKey": "tech",
+      "accentHex": "0xFF0369A1",
+      "cards": [
+        {
+          "english": "abstraction",
+          "transcription": "/æbˈstræk.ʃən/",
+          "russian": "абстракция",
+          "exampleEn": "Repositories provide a clean data abstraction.",
+          "exampleRu": "Репозитории дают чистую абстракцию данных.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "asynchronous",
+          "transcription": "/eɪˈsɪŋ.krə.nəs/",
+          "russian": "асинхронный",
+          "exampleEn": "Coroutines simplify asynchronous I/O work.",
+          "exampleRu": "Корутины упрощают асинхронный ввод-вывод.",
+          "partOfSpeech": "adj",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "authentication",
+          "transcription": "/ɔːˌθen.tɪˈkeɪ.ʃən/",
+          "russian": "аутентификация",
+          "exampleEn": "Never hardcode authentication secrets.",
+          "exampleRu": "Никогда не зашивайте секреты аутентификации в код.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "bandwidth",
+          "transcription": "/ˈbænd.wɪdθ/",
+          "russian": "пропускная способность",
+          "exampleEn": "GZIP compression saves mobile bandwidth.",
+          "exampleRu": "Сжатие GZIP экономит мобильный трафик.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "bottleneck",
+          "transcription": "/ˈbɒt.əl.nek/",
+          "russian": "узкое место",
+          "exampleEn": "Disk parsing was our main bottleneck.",
+          "exampleRu": "Парсинг с диска был нашим главным узким местом.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "cache",
+          "transcription": "/kæʃ/",
+          "russian": "кэш; кэшировать",
+          "exampleEn": "Local Room tables cache remote packs.",
+          "exampleRu": "Локальные таблицы Room кэшируют удалённые пакеты.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "checksum",
+          "transcription": "/ˈtʃek.sʌm/",
+          "russian": "контрольная сумма",
+          "exampleEn": "Validate the file checksum after download.",
+          "exampleRu": "Проверь контрольную сумму файла после загрузки.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "concurrency",
+          "transcription": "/kənˈkʌr.ən.si/",
+          "russian": "многопоточность",
+          "exampleEn": "Mutex locks prevent concurrency bugs.",
+          "exampleRu": "Мьютексы предотвращают ошибки многопоточности.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "container",
+          "transcription": "/kənˈteɪ.nər/",
+          "russian": "контейнер",
+          "exampleEn": "Each service runs in its own container.",
+          "exampleRu": "Каждый сервис работает в своём контейнере.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "coupling",
+          "transcription": "/ˈkʌp.lɪŋ/",
+          "russian": "связность модулей",
+          "exampleEn": "Loose coupling makes unit testing easy.",
+          "exampleRu": "Слабая связанность упрощает модульное тестирование.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "credential",
+          "transcription": "/krɪˈden.ʃəl/",
+          "russian": "учётные данные",
+          "exampleEn": "Store every credential outside git history.",
+          "exampleRu": "Храни любые ключи вне истории git.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "deadlock",
+          "transcription": "/ˈded.lɒk/",
+          "russian": "взаимная блокировка",
+          "exampleEn": "Avoid nested locks to prevent deadlock.",
+          "exampleRu": "Избегайте вложенных блокировок против дедлока.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "deprecated",
+          "transcription": "/ˈdep.rɪ.keɪ.tɪd/",
+          "russian": "устаревший",
+          "exampleEn": "Replace deprecated Compose icons early.",
+          "exampleRu": "Заменяй устаревшие иконки Compose заранее.",
+          "partOfSpeech": "adj",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "encapsulation",
+          "transcription": "/ɪnˌkæp.sjʊˈleɪ.ʃən/",
+          "russian": "инкапсуляция",
+          "exampleEn": "Encapsulation hides internal state.",
+          "exampleRu": "Инкапсуляция скрывает внутреннее состояние.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "endpoint",
+          "transcription": "/ˈend.pɔɪnt/",
+          "russian": "конечная точка API",
+          "exampleEn": "Check the HTTPS endpoint before release.",
+          "exampleRu": "Проверь HTTPS-эндпоинт перед релизом.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "fault-tolerant",
+          "transcription": "/fɔːlt ˈtɒl.ər.ənt/",
+          "russian": "отказоустойчивый",
+          "exampleEn": "Offline-first apps are fault-tolerant.",
+          "exampleRu": "Offline-first приложения отказоустойчивы.",
+          "partOfSpeech": "adj",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "idempotent",
+          "transcription": "/ˌaɪ.demˈpəʊ.tənt/",
+          "russian": "идемпотентный",
+          "exampleEn": "Pack imports are idempotent and safe.",
+          "exampleRu": "Импорт пакетов идемпотентен и безопасен.",
+          "partOfSpeech": "adj",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "indexing",
+          "transcription": "/ˈɪn.dek.sɪŋ/",
+          "russian": "индексация",
+          "exampleEn": "Proper indexing speeds up SQLite queries.",
+          "exampleRu": "Грамотная индексация ускоряет запросы SQLite.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "inheritance",
+          "transcription": "/ɪnˈher.ɪ.təns/",
+          "russian": "наследование",
+          "exampleEn": "Prefer composition over deep inheritance.",
+          "exampleRu": "Предпочитай композицию глубокому наследованию.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "integration",
+          "transcription": "/ˌɪn.tɪˈɡreɪ.ʃən/",
+          "russian": "интеграция",
+          "exampleEn": "Run integration checks before merging.",
+          "exampleRu": "Запускай интеграционные проверки перед слиянием.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "invariant",
+          "transcription": "/ɪnˈveə.ri.ənt/",
+          "russian": "инвариант",
+          "exampleEn": "Document every core domain invariant.",
+          "exampleRu": "Документируй каждый ключевой инвариант домена.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "lifecycle",
+          "transcription": "/ˈlaɪf.saɪ.kəl/",
+          "russian": "жизненный цикл",
+          "exampleEn": "Bind TTS cleanup to the app lifecycle.",
+          "exampleRu": "Привяжи очистку TTS к жизненному циклу.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "middleware",
+          "transcription": "/ˈmɪd.əl.weər/",
+          "russian": "промежуточное ПО",
+          "exampleEn": "Middleware handles request logging.",
+          "exampleRu": "Промежуточное ПО отвечает за логирование запросов.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "migration",
+          "transcription": "/maɪˈɡreɪ.ʃən/",
+          "russian": "миграция схемы",
+          "exampleEn": "Test every database migration thoroughly.",
+          "exampleRu": "Тщательно тестируй каждую миграцию базы данных.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "minification",
+          "transcription": "/ˌmɪn.ɪ.fɪˈkeɪ.ʃən/",
+          "russian": "минификация кода",
+          "exampleEn": "R8 minification shrinks release APKs.",
+          "exampleRu": "Минификация R8 уменьшает размер релизного APK.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "observability",
+          "transcription": "/əbˌzɜː.vəˈbɪl.ə.ti/",
+          "russian": "наблюдаемость",
+          "exampleEn": "Logs and metrics boost observability.",
+          "exampleRu": "Логи и метрики повышают наблюдаемость системы.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "orchestration",
+          "transcription": "/ˌɔː.kɪˈstreɪ.ʃən/",
+          "russian": "оркестрация",
+          "exampleEn": "Workflow orchestration keeps steps clear.",
+          "exampleRu": "Оркестрация процессов делает шаги прозрачными.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "pagination",
+          "transcription": "/ˌpædʒ.ɪˈneɪ.ʃən/",
+          "russian": "постраничный вывод",
+          "exampleEn": "Pagination limits memory on large lists.",
+          "exampleRu": "Пагинация снижает потребление памяти в списках.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "payload",
+          "transcription": "/ˈpeɪ.ləʊd/",
+          "russian": "полезная нагрузка",
+          "exampleEn": "Cap the decompressed QR payload size.",
+          "exampleRu": "Ограничивай размер распакованного QR-пейлоада.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "pipeline",
+          "transcription": "/ˈpaɪp.laɪn/",
+          "russian": "конвейер (CI/CD)",
+          "exampleEn": "The CI pipeline runs tests on every push.",
+          "exampleRu": "CI-конвейер запускает тесты на каждый пуш.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "polymorphism",
+          "transcription": "/ˌpɒl.iˈmɔː.fɪ.zəm/",
+          "russian": "полиморфизм",
+          "exampleEn": "Sealed classes enable clean polymorphism.",
+          "exampleRu": "Sealed-классы дают чистый полиморфизм.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "provisioning",
+          "transcription": "/prəˈvɪʒ.ən.ɪŋ/",
+          "russian": "развёртывание ресурсов",
+          "exampleEn": "Automate environment provisioning early.",
+          "exampleRu": "Автоматизируй подготовку окружения заранее.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "redaction",
+          "transcription": "/rɪˈdæk.ʃən/",
+          "russian": "скрытие чувствительных данных",
+          "exampleEn": "Secret redaction keeps error logs safe.",
+          "exampleRu": "Маскирование секретов делает логи безопасными.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "regression",
+          "transcription": "/rɪˈɡreʃ.ən/",
+          "russian": "регрессия",
+          "exampleEn": "A regression test prevents old bugs.",
+          "exampleRu": "Регрессионный тест защищает от старых багов.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "resilience",
+          "transcription": "/rɪˈzɪl.jəns/",
+          "russian": "устойчивость к сбоям",
+          "exampleEn": "Fallback URLs improve network resilience.",
+          "exampleRu": "Резервные URL повышают сетевую устойчивость.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "sanitization",
+          "transcription": "/ˌsæn.ɪ.taɪˈzeɪ.ʃən/",
+          "russian": "санитизация ввода",
+          "exampleEn": "Apply strict sanitization to JSON packs.",
+          "exampleRu": "Применяй строгую проверку к JSON-пакетам.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "serialization",
+          "transcription": "/ˌsɪə.ri.ə.laɪˈzeɪ.ʃən/",
+          "russian": "сериализация",
+          "exampleEn": "MiniJson handles pure Kotlin serialization.",
+          "exampleRu": "MiniJson выполняет сериализацию на чистом Kotlin.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "throughput",
+          "transcription": "/ˈθruː.pʊt/",
+          "russian": "производительность потока",
+          "exampleEn": "Batch inserts maximize database throughput.",
+          "exampleRu": "Пакетная вставка повышает пропускную способность БД.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "timeout",
+          "transcription": "/ˈtaɪm.aʊt/",
+          "russian": "тайм-аут",
+          "exampleEn": "Always define an explicit network timeout.",
+          "exampleRu": "Всегда задавай явный сетевой тайм-аут.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "validation",
+          "transcription": "/ˌvæl.ɪˈdeɪ.ʃən/",
+          "russian": "валидация",
+          "exampleEn": "Run strict validation before Room inserts.",
+          "exampleRu": "Выполняй строгую валидацию до записи в Room.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "B2"
+        }
+      ]
+    }
+  ],
+  "grammarTopics": []
+}

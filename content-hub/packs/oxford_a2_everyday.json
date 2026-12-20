@@ -1,0 +1,375 @@
+{
+  "packVersion": 2,
+  "decks": [
+    {
+      "title": "Oxford 3000: Повседневный A2",
+      "description": "40 практичных слов уровня A2 для переписки, бытовых ситуаций, хобби и рассказов о себе.",
+      "levelTag": "A2",
+      "iconKey": "phrases",
+      "accentHex": "0xFF15803D",
+      "cards": [
+        {
+          "english": "ability",
+          "transcription": "/əˈbɪl.ə.ti/",
+          "russian": "способность",
+          "exampleEn": "She has the ability to learn quickly.",
+          "exampleRu": "У неё есть способность быстро учиться.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "A2"
+        },
+        {
+          "english": "advice",
+          "transcription": "/ədˈvaɪs/",
+          "russian": "совет",
+          "exampleEn": "Thank you for the helpful advice.",
+          "exampleRu": "Спасибо за полезный совет.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "A2"
+        },
+        {
+          "english": "afford",
+          "transcription": "/əˈfɔːd/",
+          "russian": "позволить себе",
+          "exampleEn": "We cannot afford a delay this week.",
+          "exampleRu": "Мы не можем позволить себе задержку на этой неделе.",
+          "partOfSpeech": "verb",
+          "cefrLevel": "A2"
+        },
+        {
+          "english": "agree",
+          "transcription": "/əˈɡriː/",
+          "russian": "соглашаться",
+          "exampleEn": "Both partners agree with the plan.",
+          "exampleRu": "Оба партнёра согласны с планом.",
+          "partOfSpeech": "verb",
+          "cefrLevel": "A2"
+        },
+        {
+          "english": "almost",
+          "transcription": "/ˈɔːl.məʊst/",
+          "russian": "почти",
+          "exampleEn": "I have almost finished this deck.",
+          "exampleRu": "Я почти закончил эту колоду.",
+          "partOfSpeech": "adv",
+          "cefrLevel": "A2"
+        },
+        {
+          "english": "amount",
+          "transcription": "/əˈmaʊnt/",
+          "russian": "количество",
+          "exampleEn": "A small amount of daily study works best.",
+          "exampleRu": "Небольшой объём ежедневных занятий работает лучше всего.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "A2"
+        },
+        {
+          "english": "announce",
+          "transcription": "/əˈnaʊns/",
+          "russian": "объявлять",
+          "exampleEn": "They will announce the winner tomorrow.",
+          "exampleRu": "Завтра они объявят победителя.",
+          "partOfSpeech": "verb",
+          "cefrLevel": "A2"
+        },
+        {
+          "english": "appear",
+          "transcription": "/əˈpɪər/",
+          "russian": "появляться",
+          "exampleEn": "New packs appear in the cloud catalog.",
+          "exampleRu": "Новые пакеты появляются в облачном каталоге.",
+          "partOfSpeech": "verb",
+          "cefrLevel": "A2"
+        },
+        {
+          "english": "arrange",
+          "transcription": "/əˈreɪndʒ/",
+          "russian": "организовывать",
+          "exampleEn": "Let us arrange a short review call.",
+          "exampleRu": "Давай организуем короткий созвон для проверки.",
+          "partOfSpeech": "verb",
+          "cefrLevel": "A2"
+        },
+        {
+          "english": "average",
+          "transcription": "/ˈæv.ər.ɪdʒ/",
+          "russian": "средний",
+          "exampleEn": "My average score reached ninety percent.",
+          "exampleRu": "Мой средний балл достиг девяноста процентов.",
+          "partOfSpeech": "adj",
+          "cefrLevel": "A2"
+        },
+        {
+          "english": "behavior",
+          "transcription": "/bɪˈheɪ.vjər/",
+          "russian": "поведение",
+          "exampleEn": "The app remembers your review behavior.",
+          "exampleRu": "Приложение запоминает твою историю повторений.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "A2"
+        },
+        {
+          "english": "belong",
+          "transcription": "/bɪˈlɒŋ/",
+          "russian": "принадлежать",
+          "exampleEn": "This card belongs to the travel deck.",
+          "exampleRu": "Эта карточка относится к колоде про путешествия.",
+          "partOfSpeech": "verb",
+          "cefrLevel": "A2"
+        },
+        {
+          "english": "benefit",
+          "transcription": "/ˈben.ɪ.fɪt/",
+          "russian": "польза, выгода",
+          "exampleEn": "Audio practice offers a clear benefit.",
+          "exampleRu": "Аудиопрактика даёт очевидную пользу.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "A2"
+        },
+        {
+          "english": "borrow",
+          "transcription": "/ˈbɒr.əʊ/",
+          "russian": "занимать",
+          "exampleEn": "Students borrow tablets from the lab.",
+          "exampleRu": "Студенты берут планшеты в лаборатории.",
+          "partOfSpeech": "verb",
+          "cefrLevel": "A2"
+        },
+        {
+          "english": "bright",
+          "transcription": "/braɪt/",
+          "russian": "яркий; способный",
+          "exampleEn": "Use a bright screen outdoors.",
+          "exampleRu": "Используй яркий экран на улице.",
+          "partOfSpeech": "adj",
+          "cefrLevel": "A2"
+        },
+        {
+          "english": "certain",
+          "transcription": "/ˈsɜː.tən/",
+          "russian": "уверенный; определённый",
+          "exampleEn": "I am certain this formula is right.",
+          "exampleRu": "Я уверен, что эта формула верна.",
+          "partOfSpeech": "adj",
+          "cefrLevel": "A2"
+        },
+        {
+          "english": "chance",
+          "transcription": "/tʃɑːns/",
+          "russian": "шанс",
+          "exampleEn": "Every quiz is a chance to improve.",
+          "exampleRu": "Каждый тест — это шанс стать лучше.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "A2"
+        },
+        {
+          "english": "choice",
+          "transcription": "/tʃɔɪs/",
+          "russian": "выбор",
+          "exampleEn": "Multiple choice builds quick recognition.",
+          "exampleRu": "Выбор ответа развивает быстрое узнавание.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "A2"
+        },
+        {
+          "english": "climb",
+          "transcription": "/klaɪm/",
+          "russian": "взбираться",
+          "exampleEn": "We plan to climb the hill at sunrise.",
+          "exampleRu": "Мы планируем подняться на холм на рассвете.",
+          "partOfSpeech": "verb",
+          "cefrLevel": "A2"
+        },
+        {
+          "english": "collect",
+          "transcription": "/kəˈlekt/",
+          "russian": "собирать",
+          "exampleEn": "Users collect themed vocabulary packs.",
+          "exampleRu": "Пользователи собирают тематические наборы слов.",
+          "partOfSpeech": "verb",
+          "cefrLevel": "A2"
+        },
+        {
+          "english": "common",
+          "transcription": "/ˈkɒm.ən/",
+          "russian": "общий, распространённый",
+          "exampleEn": "Missing articles is a common mistake.",
+          "exampleRu": "Пропуск артиклей — распространённая ошибка.",
+          "partOfSpeech": "adj",
+          "cefrLevel": "A2"
+        },
+        {
+          "english": "complete",
+          "transcription": "/kəmˈpliːt/",
+          "russian": "завершать; полный",
+          "exampleEn": "Complete ten cards before breakfast.",
+          "exampleRu": "Пройди десять карточек до завтрака.",
+          "partOfSpeech": "verb",
+          "cefrLevel": "A2"
+        },
+        {
+          "english": "condition",
+          "transcription": "/kənˈdɪʃ.ən/",
+          "russian": "условие, состояние",
+          "exampleEn": "The bike is in excellent condition.",
+          "exampleRu": "Велосипед в отличном состоянии.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "A2"
+        },
+        {
+          "english": "confirm",
+          "transcription": "/kənˈfɜːm/",
+          "russian": "подтверждать",
+          "exampleEn": "Please confirm your attendance by email.",
+          "exampleRu": "Пожалуйста, подтвердите участие по почте.",
+          "partOfSpeech": "verb",
+          "cefrLevel": "A2"
+        },
+        {
+          "english": "connect",
+          "transcription": "/kəˈnekt/",
+          "russian": "соединять",
+          "exampleEn": "Connect both columns in Match Pairs.",
+          "exampleRu": "Соедини оба столбца в режиме пар.",
+          "partOfSpeech": "verb",
+          "cefrLevel": "A2"
+        },
+        {
+          "english": "contain",
+          "transcription": "/kənˈteɪn/",
+          "russian": "содержать",
+          "exampleEn": "Each pack can contain forty words.",
+          "exampleRu": "Каждый пакет может содержать сорок слов.",
+          "partOfSpeech": "verb",
+          "cefrLevel": "A2"
+        },
+        {
+          "english": "correct",
+          "transcription": "/kəˈrekt/",
+          "russian": "правильный",
+          "exampleEn": "Type the correct spelling in dictation.",
+          "exampleRu": "Введите правильное написание в диктанте.",
+          "partOfSpeech": "adj",
+          "cefrLevel": "A2"
+        },
+        {
+          "english": "create",
+          "transcription": "/kriˈeɪt/",
+          "russian": "создавать",
+          "exampleEn": "Create your own deck in seconds.",
+          "exampleRu": "Создай собственную колоду за секунды.",
+          "partOfSpeech": "verb",
+          "cefrLevel": "A2"
+        },
+        {
+          "english": "crowded",
+          "transcription": "/ˈkraʊ.dɪd/",
+          "russian": "многолюдный",
+          "exampleEn": "The metro is crowded after six PM.",
+          "exampleRu": "В метро многолюдно после шести вечера.",
+          "partOfSpeech": "adj",
+          "cefrLevel": "A2"
+        },
+        {
+          "english": "customer",
+          "transcription": "/ˈkʌs.tə.mər/",
+          "russian": "клиент",
+          "exampleEn": "The customer asked for a digital receipt.",
+          "exampleRu": "Клиент попросил электронный чек.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "A2"
+        },
+        {
+          "english": "danger",
+          "transcription": "/ˈdeɪn.dʒər/",
+          "russian": "опасность",
+          "exampleEn": "Follow the signs to avoid danger.",
+          "exampleRu": "Следуйте знакам, чтобы избежать опасности.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "A2"
+        },
+        {
+          "english": "describe",
+          "transcription": "/dɪˈskraɪb/",
+          "russian": "описывать",
+          "exampleEn": "Describe your favorite book in English.",
+          "exampleRu": "Опиши любимую книгу на английском.",
+          "partOfSpeech": "verb",
+          "cefrLevel": "A2"
+        },
+        {
+          "english": "direction",
+          "transcription": "/dɪˈrek.ʃən/",
+          "russian": "направление",
+          "exampleEn": "Ask a local for the right direction.",
+          "exampleRu": "Спроси у местного правильное направление.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "A2"
+        },
+        {
+          "english": "discover",
+          "transcription": "/dɪˈskʌv.ər/",
+          "russian": "обнаруживать",
+          "exampleEn": "Discover new idioms in the catalog.",
+          "exampleRu": "Открывай новые идиомы в каталоге.",
+          "partOfSpeech": "verb",
+          "cefrLevel": "A2"
+        },
+        {
+          "english": "double",
+          "transcription": "/ˈdʌb.əl/",
+          "russian": "двойной; удваивать",
+          "exampleEn": "Spaced repetition can double retention.",
+          "exampleRu": "Интервальное повторение удваивает запоминание.",
+          "partOfSpeech": "verb",
+          "cefrLevel": "A2"
+        },
+        {
+          "english": "electricity",
+          "transcription": "/ɪˌlekˈtrɪs.ə.ti/",
+          "russian": "электричество",
+          "exampleEn": "Turn off lights to save electricity.",
+          "exampleRu": "Выключай свет, чтобы экономить электричество.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "A2"
+        },
+        {
+          "english": "experience",
+          "transcription": "/ɪkˈspɪə.ri.əns/",
+          "russian": "опыт",
+          "exampleEn": "Studying abroad is a great experience.",
+          "exampleRu": "Учёба за границей — отличный опыт.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "A2"
+        },
+        {
+          "english": "fashion",
+          "transcription": "/ˈfæʃ.ən/",
+          "russian": "мода",
+          "exampleEn": "She follows modern design and fashion.",
+          "exampleRu": "Она следит за современным дизайном и модой.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "A2"
+        },
+        {
+          "english": "health",
+          "transcription": "/helθ/",
+          "russian": "здоровье",
+          "exampleEn": "Good sleep protects your health.",
+          "exampleRu": "Хороший сон бережёт здоровье.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "A2"
+        },
+        {
+          "english": "necessary",
+          "transcription": "/ˈnes.ə.ser.i/",
+          "russian": "необходимый",
+          "exampleEn": "Internet is not necessary for reviews.",
+          "exampleRu": "Интернет не нужен для повторения слов.",
+          "partOfSpeech": "adj",
+          "cefrLevel": "A2"
+        }
+      ]
+    }
+  ],
+  "grammarTopics": []
+}

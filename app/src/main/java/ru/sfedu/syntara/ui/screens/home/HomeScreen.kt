@@ -23,6 +23,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.CompareArrows
 import androidx.compose.material.icons.automirrored.rounded.FactCheck
 import androidx.compose.material.icons.rounded.Abc
+import androidx.compose.material.icons.rounded.Headphones
 import androidx.compose.material.icons.rounded.LocalFireDepartment
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Quiz
@@ -67,6 +68,7 @@ fun HomeScreen(
     viewModel: HomeViewModel,
     onOpenDeck: (Long) -> Unit,
     onStartTraining: (TrainingMode, Long) -> Unit,
+    onSelectDeckForTraining: (TrainingMode) -> Unit,
     onOpenDictionary: () -> Unit,
     onOpenProfile: () -> Unit,
     onOpenPlacementTest: () -> Unit
@@ -157,7 +159,7 @@ fun HomeScreen(
         item(key = "quick_modes_header") {
             SectionHeader(
                 title = "Интерактивные тренировки",
-                subtitle = "Выбери формат занятия на 3–5 минут"
+                subtitle = "Выбери режим и колоду для занятия на 3–5 минут"
             )
         }
 
@@ -173,7 +175,7 @@ fun HomeScreen(
                         icon = Icons.Rounded.Style,
                         accent = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.weight(1f),
-                        onClick = { onStartTraining(TrainingMode.FLASHCARDS, -1L) }
+                        onClick = { onSelectDeckForTraining(TrainingMode.FLASHCARDS) }
                     )
                     TrainingModeCard(
                         title = "Выбор перевода",
@@ -181,7 +183,7 @@ fun HomeScreen(
                         icon = Icons.Rounded.Quiz,
                         accent = MaterialTheme.colorScheme.secondary,
                         modifier = Modifier.weight(1f),
-                        onClick = { onStartTraining(TrainingMode.MULTIPLE_CHOICE, -1L) }
+                        onClick = { onSelectDeckForTraining(TrainingMode.MULTIPLE_CHOICE) }
                     )
                 }
                 Row(
@@ -194,7 +196,7 @@ fun HomeScreen(
                         icon = Icons.Rounded.Abc,
                         accent = MaterialTheme.colorScheme.tertiary,
                         modifier = Modifier.weight(1f),
-                        onClick = { onStartTraining(TrainingMode.WORD_BUILDER, -1L) }
+                        onClick = { onSelectDeckForTraining(TrainingMode.WORD_BUILDER) }
                     )
                     TrainingModeCard(
                         title = "Пары слов",
@@ -202,7 +204,20 @@ fun HomeScreen(
                         icon = Icons.AutoMirrored.Rounded.CompareArrows,
                         accent = LexiTheme.extended.success,
                         modifier = Modifier.weight(1f),
-                        onClick = { onStartTraining(TrainingMode.MATCH_PAIRS, -1L) }
+                        onClick = { onSelectDeckForTraining(TrainingMode.MATCH_PAIRS) }
+                    )
+                }
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    TrainingModeCard(
+                        title = "Аудирование",
+                        subtitle = "Слух и диктант (US/UK)",
+                        icon = Icons.Rounded.Headphones,
+                        accent = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.fillMaxWidth(),
+                        onClick = { onSelectDeckForTraining(TrainingMode.LISTENING) }
                     )
                 }
             }

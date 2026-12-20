@@ -1,0 +1,510 @@
+{
+  "packVersion": 2,
+  "decks": [
+    {
+      "title": "Oxford 3000: Ядро A1",
+      "description": "40 частотных базовых слов для ежедневного общения, учёбы и понимания простых текстов.",
+      "levelTag": "A1",
+      "iconKey": "basics",
+      "accentHex": "0xFF0D7377",
+      "cards": [
+        {
+          "english": "address",
+          "transcription": "/əˈdres/",
+          "russian": "адрес",
+          "exampleEn": "Please write your home address here.",
+          "exampleRu": "Пожалуйста, напишите здесь свой домашний адрес.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "A1"
+        },
+        {
+          "english": "afternoon",
+          "transcription": "/ˌɑːf.təˈnuːn/",
+          "russian": "день, после полудня",
+          "exampleEn": "Let us meet on Tuesday afternoon.",
+          "exampleRu": "Давай встретимся во вторник днём.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "A1"
+        },
+        {
+          "english": "answer",
+          "transcription": "/ˈɑːn.sər/",
+          "russian": "ответ; отвечать",
+          "exampleEn": "Her answer was clear and polite.",
+          "exampleRu": "Её ответ был ясным и вежливым.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "A1"
+        },
+        {
+          "english": "arrive",
+          "transcription": "/əˈraɪv/",
+          "russian": "прибывать",
+          "exampleEn": "We arrive at the station at six.",
+          "exampleRu": "Мы прибываем на станцию в шесть.",
+          "partOfSpeech": "verb",
+          "cefrLevel": "A1"
+        },
+        {
+          "english": "autumn",
+          "transcription": "/ˈɔː.təm/",
+          "russian": "осень",
+          "exampleEn": "The new semester begins in autumn.",
+          "exampleRu": "Новый семестр начинается осенью.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "A1"
+        },
+        {
+          "english": "bakery",
+          "transcription": "/ˈbeɪ.kər.i/",
+          "russian": "пекарня",
+          "exampleEn": "I bought fresh bread at the bakery.",
+          "exampleRu": "Я купил свежий хлеб в пекарне.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "A1"
+        },
+        {
+          "english": "bathroom",
+          "transcription": "/ˈbɑːθ.ruːm/",
+          "russian": "ванная комната",
+          "exampleEn": "The bathroom is next to the kitchen.",
+          "exampleRu": "Ванная находится рядом с кухней.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "A1"
+        },
+        {
+          "english": "believe",
+          "transcription": "/bɪˈliːv/",
+          "russian": "верить",
+          "exampleEn": "I believe you can pass the exam.",
+          "exampleRu": "Я верю, что ты сможешь сдать экзамен.",
+          "partOfSpeech": "verb",
+          "cefrLevel": "A1"
+        },
+        {
+          "english": "borrow",
+          "transcription": "/ˈbɒr.əʊ/",
+          "russian": "одалживать (брать)",
+          "exampleEn": "Can I borrow your notebook for a minute?",
+          "exampleRu": "Можно одолжить твою тетрадь на минуту?",
+          "partOfSpeech": "verb",
+          "cefrLevel": "A1"
+        },
+        {
+          "english": "breakfast",
+          "transcription": "/ˈbrek.fəst/",
+          "russian": "завтрак",
+          "exampleEn": "She makes oatmeal for breakfast.",
+          "exampleRu": "Она готовит овсянку на завтрак.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "A1"
+        },
+        {
+          "english": "bridge",
+          "transcription": "/brɪdʒ/",
+          "russian": "мост",
+          "exampleEn": "Walk across the old stone bridge.",
+          "exampleRu": "Перейдите через старый каменный мост.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "A1"
+        },
+        {
+          "english": "calendar",
+          "transcription": "/ˈkæl.ɪn.dər/",
+          "russian": "календарь",
+          "exampleEn": "I marked the deadline on my calendar.",
+          "exampleRu": "Я отметил крайний срок в календаре.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "A1"
+        },
+        {
+          "english": "carry",
+          "transcription": "/ˈkær.i/",
+          "russian": "нести",
+          "exampleEn": "This bag is too heavy to carry.",
+          "exampleRu": "Эта сумка слишком тяжёлая, чтобы её нести.",
+          "partOfSpeech": "verb",
+          "cefrLevel": "A1"
+        },
+        {
+          "english": "cheap",
+          "transcription": "/tʃiːp/",
+          "russian": "дешёвый",
+          "exampleEn": "The campus cafe sells cheap coffee.",
+          "exampleRu": "В кафе кампуса продают дешёвый кофе.",
+          "partOfSpeech": "adj",
+          "cefrLevel": "A1"
+        },
+        {
+          "english": "choose",
+          "transcription": "/tʃuːz/",
+          "russian": "выбирать",
+          "exampleEn": "Choose one deck for today.",
+          "exampleRu": "Выбери одну колоду на сегодня.",
+          "partOfSpeech": "verb",
+          "cefrLevel": "A1"
+        },
+        {
+          "english": "clean",
+          "transcription": "/kliːn/",
+          "russian": "чистый; убирать",
+          "exampleEn": "Keep your desk clean and organized.",
+          "exampleRu": "Держи стол чистым и аккуратным.",
+          "partOfSpeech": "adj",
+          "cefrLevel": "A1"
+        },
+        {
+          "english": "clothes",
+          "transcription": "/kləʊðz/",
+          "russian": "одежда",
+          "exampleEn": "Pack warm clothes for the trip.",
+          "exampleRu": "Возьми тёплую одежду в поездку.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "A1"
+        },
+        {
+          "english": "coffee",
+          "transcription": "/ˈkɒf.i/",
+          "russian": "кофе",
+          "exampleEn": "Do you want coffee or green tea?",
+          "exampleRu": "Ты хочешь кофе или зелёный чай?",
+          "partOfSpeech": "noun",
+          "cefrLevel": "A1"
+        },
+        {
+          "english": "corner",
+          "transcription": "/ˈkɔː.nər/",
+          "russian": "угол",
+          "exampleEn": "The library is on the next corner.",
+          "exampleRu": "Библиотека находится за следующим углом.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "A1"
+        },
+        {
+          "english": "decide",
+          "transcription": "/dɪˈsaɪd/",
+          "russian": "решать",
+          "exampleEn": "We need to decide the topic soon.",
+          "exampleRu": "Нам нужно скоро выбрать тему.",
+          "partOfSpeech": "verb",
+          "cefrLevel": "A1"
+        },
+        {
+          "english": "dinner",
+          "transcription": "/ˈdɪn.ər/",
+          "russian": "ужин",
+          "exampleEn": "Dinner is ready in ten minutes.",
+          "exampleRu": "Ужин будет готов через десять минут.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "A1"
+        },
+        {
+          "english": "early",
+          "transcription": "/ˈɜː.li/",
+          "russian": "ранний; рано",
+          "exampleEn": "He wakes up early every weekday.",
+          "exampleRu": "Он просыпается рано каждый будний день.",
+          "partOfSpeech": "adv",
+          "cefrLevel": "A1"
+        },
+        {
+          "english": "empty",
+          "transcription": "/ˈemp.ti/",
+          "russian": "пустой",
+          "exampleEn": "The classroom is empty after five.",
+          "exampleRu": "Аудитория пуста после пяти часов.",
+          "partOfSpeech": "adj",
+          "cefrLevel": "A1"
+        },
+        {
+          "english": "enjoy",
+          "transcription": "/ɪnˈdʒɔɪ/",
+          "russian": "наслаждаться",
+          "exampleEn": "I enjoy learning languages with audio.",
+          "exampleRu": "Мне нравится учить языки с озвучкой.",
+          "partOfSpeech": "verb",
+          "cefrLevel": "A1"
+        },
+        {
+          "english": "evening",
+          "transcription": "/ˈiːv.nɪŋ/",
+          "russian": "вечер",
+          "exampleEn": "We review cards every evening.",
+          "exampleRu": "Мы повторяем карточки каждый вечер.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "A1"
+        },
+        {
+          "english": "famous",
+          "transcription": "/ˈfeɪ.məs/",
+          "russian": "знаменитый",
+          "exampleEn": "This museum is famous for its art.",
+          "exampleRu": "Этот музей знаменит своим искусством.",
+          "partOfSpeech": "adj",
+          "cefrLevel": "A1"
+        },
+        {
+          "english": "floor",
+          "transcription": "/flɔːr/",
+          "russian": "этаж; пол",
+          "exampleEn": "The lab is on the third floor.",
+          "exampleRu": "Лаборатория находится на третьем этаже.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "A1"
+        },
+        {
+          "english": "forget",
+          "transcription": "/fəˈɡet/",
+          "russian": "забывать",
+          "exampleEn": "Do not forget to save your work.",
+          "exampleRu": "Не забудь сохранить свою работу.",
+          "partOfSpeech": "verb",
+          "cefrLevel": "A1"
+        },
+        {
+          "english": "friendly",
+          "transcription": "/ˈfrend.li/",
+          "russian": "дружелюбный",
+          "exampleEn": "Our neighbors are very friendly.",
+          "exampleRu": "Наши соседи очень дружелюбные.",
+          "partOfSpeech": "adj",
+          "cefrLevel": "A1"
+        },
+        {
+          "english": "garden",
+          "transcription": "/ˈɡɑː.dən/",
+          "russian": "сад",
+          "exampleEn": "They planted flowers in the garden.",
+          "exampleRu": "Они посадили цветы в саду.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "A1"
+        },
+        {
+          "english": "heavy",
+          "transcription": "/ˈhev.i/",
+          "russian": "тяжёлый",
+          "exampleEn": "The box of books feels heavy.",
+          "exampleRu": "Коробка с книгами кажется тяжёлой.",
+          "partOfSpeech": "adj",
+          "cefrLevel": "A1"
+        },
+        {
+          "english": "holiday",
+          "transcription": "/ˈhɒl.ə.deɪ/",
+          "russian": "праздник; отпуск",
+          "exampleEn": "Monday is a national holiday.",
+          "exampleRu": "Понедельник — государственный праздник.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "A1"
+        },
+        {
+          "english": "invite",
+          "transcription": "/ɪnˈvaɪt/",
+          "russian": "приглашать",
+          "exampleEn": "We want to invite our classmates.",
+          "exampleRu": "Мы хотим пригласить одногруппников.",
+          "partOfSpeech": "verb",
+          "cefrLevel": "A1"
+        },
+        {
+          "english": "kitchen",
+          "transcription": "/ˈkɪtʃ.ən/",
+          "russian": "кухня",
+          "exampleEn": "The kettle is in the kitchen.",
+          "exampleRu": "Чайник стоит на кухне.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "A1"
+        },
+        {
+          "english": "library",
+          "transcription": "/ˈlaɪ.brər.i/",
+          "russian": "библиотека",
+          "exampleEn": "It is quiet inside the university library.",
+          "exampleRu": "В университетской библиотеке тихо.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "A1"
+        },
+        {
+          "english": "listen",
+          "transcription": "/ˈlɪs.ən/",
+          "russian": "слушать",
+          "exampleEn": "Listen carefully to the pronunciation.",
+          "exampleRu": "Внимательно слушай произношение.",
+          "partOfSpeech": "verb",
+          "cefrLevel": "A1"
+        },
+        {
+          "english": "message",
+          "transcription": "/ˈmes.ɪdʒ/",
+          "russian": "сообщение",
+          "exampleEn": "She sent a quick message with the link.",
+          "exampleRu": "Она прислала короткое сообщение со ссылкой.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "A1"
+        },
+        {
+          "english": "morning",
+          "transcription": "/ˈmɔː.nɪŋ/",
+          "russian": "утро",
+          "exampleEn": "Morning practice keeps your streak alive.",
+          "exampleRu": "Утренняя практика сохраняет серию дней.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "A1"
+        },
+        {
+          "english": "quiet",
+          "transcription": "/ˈkwaɪ.ət/",
+          "russian": "тихий",
+          "exampleEn": "Find a quiet corner to study.",
+          "exampleRu": "Найди тихий уголок для учёбы.",
+          "partOfSpeech": "adj",
+          "cefrLevel": "A1"
+        },
+        {
+          "english": "remember",
+          "transcription": "/rɪˈmem.bər/",
+          "russian": "помнить",
+          "exampleEn": "Repeat words to remember them longer.",
+          "exampleRu": "Повторяй слова, чтобы помнить их дольше.",
+          "partOfSpeech": "verb",
+          "cefrLevel": "A1"
+        },
+        {
+          "english": "street",
+          "transcription": "/striːt/",
+          "russian": "улица",
+          "exampleEn": "Our campus stands on a sunny street.",
+          "exampleRu": "Наш кампус стоит на солнечной улице.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "A1"
+        },
+        {
+          "english": "window",
+          "transcription": "/ˈwɪn.dəʊ/",
+          "russian": "окно",
+          "exampleEn": "Open the window for fresh air.",
+          "exampleRu": "Открой окно, чтобы проветрить комнату.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "A1"
+        },
+        {
+          "english": "ticket",
+          "transcription": "/ˈtɪk.ɪt/",
+          "russian": "билет",
+          "exampleEn": "Show your digital ticket at the door.",
+          "exampleRu": "Покажи электронный билет на входе.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "A1"
+        },
+        {
+          "english": "weather",
+          "transcription": "/ˈweð.ər/",
+          "russian": "погода",
+          "exampleEn": "The weather is warm in September.",
+          "exampleRu": "Погода в сентябре тёплая.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "A1"
+        },
+        {
+          "english": "family",
+          "transcription": "/ˈfæm.ə.li/",
+          "russian": "семья",
+          "exampleEn": "My family loves evening board games.",
+          "exampleRu": "Моя семья любит вечерние настольные игры.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "A1"
+        },
+        {
+          "english": "friend",
+          "transcription": "/frend/",
+          "russian": "друг",
+          "exampleEn": "Share this deck with a close friend.",
+          "exampleRu": "Поделись этой колодой с близким другом.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "A1"
+        },
+        {
+          "english": "language",
+          "transcription": "/ˈlæŋ.ɡwɪdʒ/",
+          "russian": "язык",
+          "exampleEn": "English is a global work language.",
+          "exampleRu": "Английский — мировой рабочий язык.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "A1"
+        },
+        {
+          "english": "notebook",
+          "transcription": "/ˈnəʊt.bʊk/",
+          "russian": "блокнот, тетрадь",
+          "exampleEn": "Write grammar formulas in your notebook.",
+          "exampleRu": "Записывай формулы грамматики в тетрадь.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "A1"
+        },
+        {
+          "english": "question",
+          "transcription": "/ˈkwes.tʃən/",
+          "russian": "вопрос",
+          "exampleEn": "Ask one clear question after the talk.",
+          "exampleRu": "Задай один чёткий вопрос после доклада.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "A1"
+        },
+        {
+          "english": "teacher",
+          "transcription": "/ˈtiː.tʃər/",
+          "russian": "преподаватель",
+          "exampleEn": "The teacher praised our listening quiz.",
+          "exampleRu": "Преподаватель похвалил наш тест на аудирование.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "A1"
+        },
+        {
+          "english": "travel",
+          "transcription": "/ˈtræv.əl/",
+          "russian": "путешествовать",
+          "exampleEn": "They travel by train every summer.",
+          "exampleRu": "Они путешествуют на поезде каждое лето.",
+          "partOfSpeech": "verb",
+          "cefrLevel": "A1"
+        },
+        {
+          "english": "weekend",
+          "transcription": "/ˌwiːkˈend/",
+          "russian": "выходные",
+          "exampleEn": "Let us finish the pack this weekend.",
+          "exampleRu": "Давай закончим пакет в эти выходные.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "A1"
+        },
+        {
+          "english": "music",
+          "transcription": "/ˈmjuː.zɪk/",
+          "russian": "музыка",
+          "exampleEn": "Soft music helps some students focus.",
+          "exampleRu": "Тихая музыка помогает некоторым сосредоточиться.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "A1"
+        },
+        {
+          "english": "school",
+          "transcription": "/skuːl/",
+          "russian": "школа",
+          "exampleEn": "She walked to school every morning.",
+          "exampleRu": "Она ходила в школу каждое утро.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "A1"
+        },
+        {
+          "english": "water",
+          "transcription": "/ˈwɔː.tər/",
+          "russian": "вода",
+          "exampleEn": "Drink enough water while studying.",
+          "exampleRu": "Пей достаточно воды во время учёбы.",
+          "partOfSpeech": "noun",
+          "cefrLevel": "A1"
+        }
+      ]
+    }
+  ],
+  "grammarTopics": []
+}

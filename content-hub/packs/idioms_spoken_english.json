@@ -1,0 +1,330 @@
+{
+  "packVersion": 2,
+  "decks": [
+    {
+      "title": "Живые идиомы и выражения",
+      "description": "35 выразительных идиом уровня B2, чтобы звучать естественно в разговоре и понимать носителей.",
+      "levelTag": "B2",
+      "iconKey": "phrases",
+      "accentHex": "0xFFC2410C",
+      "cards": [
+        {
+          "english": "break the ice",
+          "transcription": "/breɪk ði aɪs/",
+          "russian": "разрядить обстановку",
+          "exampleEn": "A short warm-up helps break the ice.",
+          "exampleRu": "Короткая разминка помогает разрядить обстановку.",
+          "partOfSpeech": "phrase",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "piece of cake",
+          "transcription": "/piːs əv keɪk/",
+          "russian": "проще простого",
+          "exampleEn": "After a week, basic quizzes are a piece of cake.",
+          "exampleRu": "Через неделю базовые тесты — проще простого.",
+          "partOfSpeech": "phrase",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "hit the books",
+          "transcription": "/hɪt ðə bʊks/",
+          "russian": "засесть за учёбу",
+          "exampleEn": "Finals start soon, so time to hit the books.",
+          "exampleRu": "Скоро сессия, пора засесть за учёбу.",
+          "partOfSpeech": "phrase",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "once in a blue moon",
+          "transcription": "/wʌns ɪn ə bluː muːn/",
+          "russian": "крайне редко",
+          "exampleEn": "That rare bug happens once in a blue moon.",
+          "exampleRu": "Этот редкий баг случается крайне редко.",
+          "partOfSpeech": "phrase",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "on the same page",
+          "transcription": "/ɒn ðə seɪm peɪdʒ/",
+          "russian": "на одной волне",
+          "exampleEn": "Review the spec so everyone is on the same page.",
+          "exampleRu": "Сверьте ТЗ, чтобы все были на одной волне.",
+          "partOfSpeech": "phrase",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "call it a day",
+          "transcription": "/kɔːl ɪt ə deɪ/",
+          "russian": "закончить на сегодня",
+          "exampleEn": "Great progress — let us call it a day.",
+          "exampleRu": "Отличный прогресс — закончим на сегодня.",
+          "partOfSpeech": "phrase",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "under the weather",
+          "transcription": "/ˈʌn.dər ðə ˈweð.ər/",
+          "russian": "плохо себя чувствовать",
+          "exampleEn": "He felt a bit under the weather yesterday.",
+          "exampleRu": "Вчера он чувствовал себя неважно.",
+          "partOfSpeech": "phrase",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "cut corners",
+          "transcription": "/kʌt ˈkɔː.nəz/",
+          "russian": "халтурить, экономить на качестве",
+          "exampleEn": "Do not cut corners on input validation.",
+          "exampleRu": "Не экономь на проверке входных данных.",
+          "partOfSpeech": "phrase",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "bite the bullet",
+          "transcription": "/baɪt ðə ˈbʊl.ɪt/",
+          "russian": "решиться на трудное",
+          "exampleEn": "Time to bite the bullet and practice dictation.",
+          "exampleRu": "Пора решиться и потренировать диктант.",
+          "partOfSpeech": "phrase",
+          "cefrLevel": "C1"
+        },
+        {
+          "english": "in the loop",
+          "transcription": "/ɪn ðə luːp/",
+          "russian": "в курсе дела",
+          "exampleEn": "Keep the supervisor in the loop weekly.",
+          "exampleRu": "Держи руководителя в курсе каждую неделю.",
+          "partOfSpeech": "phrase",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "think outside the box",
+          "transcription": "/θɪŋk ˌaʊtˈsaɪd ðə bɒks/",
+          "russian": "мыслить нестандартно",
+          "exampleEn": "QR sharing lets us think outside the box.",
+          "exampleRu": "Обмен по QR — это нестандартное решение.",
+          "partOfSpeech": "phrase",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "get the hang of",
+          "transcription": "/ɡet ðə hæŋ əv/",
+          "russian": "освоиться, понять принцип",
+          "exampleEn": "You quickly get the hang of SM-2 intervals.",
+          "exampleRu": "К интервалам SM-2 быстро привыкаешь.",
+          "partOfSpeech": "phrase",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "rule of thumb",
+          "transcription": "/ruːl əv θʌm/",
+          "russian": "практическое правило",
+          "exampleEn": "As a rule of thumb, study twenty minutes daily.",
+          "exampleRu": "По правилу, занимайся двадцать минут в день.",
+          "partOfSpeech": "phrase",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "so far so good",
+          "transcription": "/səʊ fɑːr səʊ ɡʊd/",
+          "russian": "пока всё хорошо",
+          "exampleEn": "All unit tests pass — so far so good.",
+          "exampleRu": "Все юнит-тесты проходят — пока всё отлично.",
+          "partOfSpeech": "phrase",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "better late than never",
+          "transcription": "/ˈbet.ər leɪt ðæn ˈnev.ər/",
+          "russian": "лучше поздно, чем никогда",
+          "exampleEn": "Start reviewing tonight — better late than never.",
+          "exampleRu": "Начни повторять вечером — лучше поздно, чем никогда.",
+          "partOfSpeech": "phrase",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "no pain no gain",
+          "transcription": "/nəʊ peɪn nəʊ ɡeɪn/",
+          "russian": "без труда не вытащишь",
+          "exampleEn": "Pronunciation drills take effort — no pain no gain.",
+          "exampleRu": "Тренировка произношения требует усилий.",
+          "partOfSpeech": "phrase",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "back to square one",
+          "transcription": "/bæk tuː skweər wʌn/",
+          "russian": "вернуться к началу",
+          "exampleEn": "Backups stop us from going back to square one.",
+          "exampleRu": "Резервные копии спасают от возврата к нулю.",
+          "partOfSpeech": "phrase",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "up in the air",
+          "transcription": "/ʌp ɪn ði eər/",
+          "russian": "под вопросом",
+          "exampleEn": "The exact defense room is still up in the air.",
+          "exampleRu": "Точная аудитория защиты пока под вопросом.",
+          "partOfSpeech": "phrase",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "go the extra mile",
+          "transcription": "/ɡəʊ ði ˈek.strə maɪl/",
+          "russian": "постараться сверх меры",
+          "exampleEn": "She went the extra mile on the UI polish.",
+          "exampleRu": "Она постаралась сверх меры над полировкой UI.",
+          "partOfSpeech": "phrase",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "hit the nail on the head",
+          "transcription": "/hɪt ðə neɪl ɒn ðə hed/",
+          "russian": "попасть в точку",
+          "exampleEn": "Your comment hit the nail on the head.",
+          "exampleRu": "Твой комментарий попал точно в цель.",
+          "partOfSpeech": "phrase",
+          "cefrLevel": "C1"
+        },
+        {
+          "english": "learn the ropes",
+          "transcription": "/lɜːn ðə rəʊps/",
+          "russian": "освоить азы дела",
+          "exampleEn": "New interns quickly learn the ropes here.",
+          "exampleRu": "Новые стажёры быстро осваиваются здесь.",
+          "partOfSpeech": "phrase",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "on cloud nine",
+          "transcription": "/ɒn klaʊd naɪn/",
+          "russian": "на седьмом небе",
+          "exampleEn": "He was on cloud nine after passing B2.",
+          "exampleRu": "Он был на седьмом небе после сдачи B2.",
+          "partOfSpeech": "phrase",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "ring a bell",
+          "transcription": "/rɪŋ ə bel/",
+          "russian": "казаться знакомым",
+          "exampleEn": "That phrasal verb definitely rings a bell.",
+          "exampleRu": "Этот фразовый глагол точно кажется знакомым.",
+          "partOfSpeech": "phrase",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "sleep on it",
+          "transcription": "/sliːp ɒn ɪt/",
+          "russian": "переспать с мыслью",
+          "exampleEn": "Do not rush — sleep on it until tomorrow.",
+          "exampleRu": "Не торопись — подумай до завтра.",
+          "partOfSpeech": "phrase",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "speak of the devil",
+          "transcription": "/spiːk əv ðə ˈdev.əl/",
+          "russian": "легок на помине",
+          "exampleEn": "Speak of the devil, here comes our mentor.",
+          "exampleRu": "Лёгок на помине — вот и наш наставник.",
+          "partOfSpeech": "phrase",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "time flies",
+          "transcription": "/taɪm flaɪz/",
+          "russian": "время летит",
+          "exampleEn": "Time flies when you enjoy practicing.",
+          "exampleRu": "Время летит, когда занятия в радость.",
+          "partOfSpeech": "phrase",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "turn a blind eye",
+          "transcription": "/tɜːn ə blaɪnd aɪ/",
+          "russian": "закрыть глаза на",
+          "exampleEn": "Never turn a blind eye to secret leaks.",
+          "exampleRu": "Никогда не закрывай глаза на утечки ключей.",
+          "partOfSpeech": "phrase",
+          "cefrLevel": "C1"
+        },
+        {
+          "english": "wrap up",
+          "transcription": "/ræp ʌp/",
+          "russian": "подвести итог",
+          "exampleEn": "Let us wrap up the demo with a live test.",
+          "exampleRu": "Завершим демо живым тестом.",
+          "partOfSpeech": "phrase",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "behind the scenes",
+          "transcription": "/bɪˈhaɪnd ðə siːnz/",
+          "russian": "за кулисами",
+          "exampleEn": "SM-2 calculates schedules behind the scenes.",
+          "exampleRu": "SM-2 считает расписание за кулисами.",
+          "partOfSpeech": "phrase",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "big picture",
+          "transcription": "/bɪɡ ˈpɪk.tʃər/",
+          "russian": "общая картина",
+          "exampleEn": "Charts help you see the big picture.",
+          "exampleRu": "Графики помогают видеть общую картину.",
+          "partOfSpeech": "phrase",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "by heart",
+          "transcription": "/baɪ hɑːt/",
+          "russian": "наизусть",
+          "exampleEn": "She knows all irregular verbs by heart.",
+          "exampleRu": "Она знает все неправильные глаголы наизусть.",
+          "partOfSpeech": "phrase",
+          "cefrLevel": "B1"
+        },
+        {
+          "english": "in a nutshell",
+          "transcription": "/ɪn ə ˈnʌt.ʃel/",
+          "russian": "в двух словах",
+          "exampleEn": "In a nutshell, it is offline-first plus cloud.",
+          "exampleRu": "В двух словах: это offline-first плюс облако.",
+          "partOfSpeech": "phrase",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "out of the blue",
+          "transcription": "/aʊt əv ðə bluː/",
+          "russian": "неожиданно",
+          "exampleEn": "The inspiration arrived out of the blue.",
+          "exampleRu": "Идея пришла совершенно неожиданно.",
+          "partOfSpeech": "phrase",
+          "cefrLevel": "B2"
+        },
+        {
+          "english": "silver lining",
+          "transcription": "/ˈsɪl.vər ˈlaɪ.nɪŋ/",
+          "russian": "светлая сторона",
+          "exampleEn": "Every mistake has a learning silver lining.",
+          "exampleRu": "У каждой ошибки есть полезная сторона.",
+          "partOfSpeech": "phrase",
+          "cefrLevel": "C1"
+        },
+        {
+          "english": "worth the effort",
+          "transcription": "/wɜːθ ði ˈef.ət/",
+          "russian": "стоит усилий",
+          "exampleEn": "Building clean code is always worth the effort.",
+          "exampleRu": "Писать чистый код всегда стоит усилий.",
+          "partOfSpeech": "phrase",
+          "cefrLevel": "B2"
+        }
+      ]
+    }
+  ],
+  "grammarTopics": []
+}

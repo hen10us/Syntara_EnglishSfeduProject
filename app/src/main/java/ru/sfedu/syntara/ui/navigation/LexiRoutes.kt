@@ -26,6 +26,10 @@ sealed class LexiRoute(val route: String) {
         fun createRoute(deckId: Long): String = "deck/$deckId"
     }
 
+    data object TrainingDeckPicker : LexiRoute("train/picker/{mode}") {
+        fun createRoute(mode: TrainingMode): String = "train/picker/${mode.name}"
+    }
+
     data object Flashcards : LexiRoute("train/flashcards/{deckId}") {
         fun createRoute(deckId: Long): String = "train/flashcards/$deckId"
     }
@@ -40,6 +44,10 @@ sealed class LexiRoute(val route: String) {
 
     data object MatchPairs : LexiRoute("train/match/{deckId}") {
         fun createRoute(deckId: Long): String = "train/match/$deckId"
+    }
+
+    data object Listening : LexiRoute("train/listening/{deckId}") {
+        fun createRoute(deckId: Long): String = "train/listening/$deckId"
     }
 
     data object ControlTest : LexiRoute("test/{deckId}") {
@@ -57,6 +65,7 @@ sealed class LexiRoute(val route: String) {
             TrainingMode.MULTIPLE_CHOICE -> MultipleChoice.createRoute(deckId)
             TrainingMode.WORD_BUILDER -> WordBuilder.createRoute(deckId)
             TrainingMode.MATCH_PAIRS -> MatchPairs.createRoute(deckId)
+            TrainingMode.LISTENING -> Listening.createRoute(deckId)
             TrainingMode.CONTROL_TEST -> ControlTest.createRoute(deckId)
         }
     }

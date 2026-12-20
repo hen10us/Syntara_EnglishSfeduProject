@@ -1,0 +1,406 @@
+{
+  "packVersion": 2,
+  "decks": [],
+  "grammarTopics": [
+    {
+      "id": "adv_past_continuous_vs_simple",
+      "category": "Времена",
+      "level": "A2",
+      "title": "Past Continuous vs Past Simple",
+      "summary": "Длительное фоновое действие в прошлом и короткое событие, которое его прервало.",
+      "formula": "S + was/were + V-ing   when   S + V2/V-ed",
+      "explanation": "Past Continuous рисует «фон сцены» в определённый момент прошлого, а Past Simple называет завершённый факт или действие, которое прервало процесс.",
+      "keyRules": [
+        "Маркеры процесса: while, at 5 PM yesterday, all evening.",
+        "Короткое прерывающее событие ставится в Past Simple после when.",
+        "Два параллельных длительных действия соединяются через while."
+      ],
+      "examples": [
+        {
+          "english": "I was reviewing cards when the bus arrived.",
+          "russian": "Я повторял карточки, когда подъехал автобус."
+        },
+        {
+          "english": "While she was reading, he was taking notes.",
+          "russian": "Пока она читала, он делал заметки."
+        }
+      ],
+      "commonMistake": "Неверно: «When I was seeing him...». Глагол see (видеть) здесь ставится в Past Simple: «When I saw him...»."
+    },
+    {
+      "id": "adv_used_to_be_used_to",
+      "category": "Конструкции",
+      "level": "B1",
+      "title": "used to vs be used to vs get used to",
+      "summary": "Прошлые привычки, привычка в настоящем и процесс привыкания.",
+      "formula": "used to + V1  |  be used to + V-ing/N  |  get used to + V-ing/N",
+      "explanation": "Все три конструкции звучат похоже, но описывают совершенно разные отношения ко времени и действию.",
+      "keyRules": [
+        "used to + V1 — регулярное действие или состояние в прошлом (раньше было, сейчас нет).",
+        "be used to + V-ing/существительное — уже привык к этому.",
+        "get used to + V-ing/существительное — находиться в процессе привыкания."
+      ],
+      "examples": [
+        {
+          "english": "I used to translate every word manually.",
+          "russian": "Раньше я переводил каждое слово вручную."
+        },
+        {
+          "english": "Now I am used to listening at normal speed.",
+          "russian": "Теперь я привык слушать на обычной скорости."
+        }
+      ],
+      "commonMistake": "После be used to нужен герундий (-ing), а не инфинитив: «I am used to waking up early»."
+    },
+    {
+      "id": "adv_present_perfect_continuous",
+      "category": "Времена",
+      "level": "B1",
+      "title": "Present Perfect Continuous",
+      "summary": "Действие, которое началось в прошлом и всё ещё длится (или только что закончилось с видимым следом).",
+      "formula": "S + have/has + been + V-ing",
+      "explanation": "Акцент делается на длительности и процессе до настоящего момента, обычно с предлогами for и since.",
+      "keyRules": [
+        "for + период (for two hours, for a week).",
+        "since + точка отсчёта (since Monday, since 2024).",
+        "С глаголами состояния (know, own, like) используйте Present Perfect Simple."
+      ],
+      "examples": [
+        {
+          "english": "She has been studying English for three years.",
+          "russian": "Она учит английский уже три года."
+        },
+        {
+          "english": "We have been testing the app since morning.",
+          "russian": "Мы тестируем приложение с самого утра."
+        }
+      ],
+      "commonMistake": "Неверно: «I am learning English for 2 years». Верно: «I have been learning English for 2 years»."
+    },
+    {
+      "id": "adv_past_perfect",
+      "category": "Времена",
+      "level": "B1",
+      "title": "Past Perfect (предпрошедшее время)",
+      "summary": "Действие, которое завершилось ДО другого момента в прошлом.",
+      "formula": "S + had + V3 (Past Participle)",
+      "explanation": "Когда рассказ идёт о прошлом, Past Perfect помогает чётко показать, какое событие произошло ещё раньше.",
+      "keyRules": [
+        "Часто сочетается с by the time, before, after, already.",
+        "Употребляется в косвенной речи при согласовании времён.",
+        "Не нужен, если порядок очевиден благодаря словам before/after."
+      ],
+      "examples": [
+        {
+          "english": "By the time we deployed, all tests had passed.",
+          "russian": "К моменту релиза все тесты уже прошли."
+        },
+        {
+          "english": "He realized he had left his keys at home.",
+          "russian": "Он понял, что оставил ключи дома."
+        }
+      ],
+      "commonMistake": "Не ставьте had в оба предложения, если одно произошло позже другого."
+    },
+    {
+      "id": "adv_reported_speech",
+      "category": "Конструкции",
+      "level": "B1",
+      "title": "Косвенная речь и сдвиг времён",
+      "summary": "Как пересказать чужие слова без кавычек, соблюдая согласование времён.",
+      "formula": "He said (that) + S + V(сдвиг на шаг назад)",
+      "explanation": "Если вводящий глагол стоит в прошлом (said, told, asked), время в придаточном обычно сдвигается на один шаг в прошлое.",
+      "keyRules": [
+        "Present Simple → Past Simple; Present Continuous → Past Continuous.",
+        "will → would; can → could; Past Simple → Past Perfect.",
+        "После tell всегда нужно дополнение (told me), после say — нет (said that)."
+      ],
+      "examples": [
+        {
+          "english": "She said that she liked the new audio mode.",
+          "russian": "Она сказала, что ей нравится новый аудиорежим."
+        },
+        {
+          "english": "They told us they would publish the update soon.",
+          "russian": "Они сказали нам, что скоро выпустят обновление."
+        }
+      ],
+      "commonMistake": "В косвенных вопросах порядок слов прямой: «He asked where I lived» (не where did I live)."
+    },
+    {
+      "id": "adv_relative_clauses",
+      "category": "Конструкции",
+      "level": "B1",
+      "title": "Определительные придаточные (who, which, that, where)",
+      "summary": "Как соединять два предложения в одно элегантное высказывание.",
+      "formula": "N + who/which/that/where + clause",
+      "explanation": "Defining clauses уточняют, о каком именно объекте речь; Non-defining выделяются запятыми и дают дополнительную справку.",
+      "keyRules": [
+        "who — для людей; which — для вещей; that — универсально в defining.",
+        "whose — принадлежность («чей»); where — место.",
+        "После запятой (non-defining) использовать that нельзя — только who/which."
+      ],
+      "examples": [
+        {
+          "english": "This is the feature that students requested most.",
+          "russian": "Это функция, которую студенты просили больше всего."
+        },
+        {
+          "english": "Room, which wraps SQLite, works fully offline.",
+          "russian": "Room, который оборачивает SQLite, работает полностью офлайн."
+        }
+      ],
+      "commonMistake": "Не повторяйте местоимение: «The book that I read it» неверно."
+    },
+    {
+      "id": "adv_comparatives_superlatives",
+      "category": "Артикли и предлоги",
+      "level": "A2",
+      "title": "Степени сравнения прилагательных",
+      "summary": "Сравнение двух и более объектов, исключения и усиление (much / far / a bit).",
+      "formula": "short: -er / the -est   |   long: more / the most   |   as ... as",
+      "explanation": "Односложные прилагательные получают суффикс, многосложные — слова more/most. Исключения учатся наизусть.",
+      "keyRules": [
+        "good → better → the best; bad → worse → the worst; far → farther/further.",
+        "Для усиления используйте much / far / slightly + comparative.",
+        "Конструкция the ..., the ... («чем ..., тем ...»)."
+      ],
+      "examples": [
+        {
+          "english": "This method is much faster than rote copying.",
+          "russian": "Этот метод намного быстрее простого переписывания."
+        },
+        {
+          "english": "The more you listen, the better you pronounce.",
+          "russian": "Чем больше слушаешь, тем лучше произносишь."
+        }
+      ],
+      "commonMistake": "Не смешивайте формы: «more faster» неверно, правильно «faster» или «much faster»."
+    },
+    {
+      "id": "adv_gerund_vs_infinitive",
+      "category": "Конструкции",
+      "level": "B2",
+      "title": "Герундий (V-ing) vs Инфинитив (to + V1)",
+      "summary": "После каких глаголов требуется -ing, после каких to, и когда меняется смысл.",
+      "formula": "enjoy/avoid/finish + V-ing   |   want/decide/plan + to V1",
+      "explanation": "В английском выбор формы второго глагола зависит от первого глагола или наличия предлога.",
+      "keyRules": [
+        "После любых предлогов (interested in, good at, without) всегда ставится V-ing.",
+        "Глаголы enjoy, avoid, mind, keep, suggest требуют V-ing.",
+        "remember/stop/forget меняют смысл в зависимости от формы."
+      ],
+      "examples": [
+        {
+          "english": "I enjoy practicing English with a widget.",
+          "russian": "Мне нравится практиковать английский через виджет."
+        },
+        {
+          "english": "We decided to split packs into a cloud hub.",
+          "russian": "Мы решили вынести пакеты в облачный каталог."
+        }
+      ],
+      "commonMistake": "Неверно: «I suggest to use JSON». Верно: «I suggest using JSON»."
+    },
+    {
+      "id": "adv_third_and_mixed_conditionals",
+      "category": "Конструкции",
+      "level": "B2",
+      "title": "Third Conditional и смешанные условия",
+      "summary": "Сожаления о прошлом и связь прошлых решений с настоящим результатом.",
+      "formula": "If + had + V3, would have + V3   |   Mixed: If + had + V3, would + V1",
+      "explanation": "Third Conditional описывает нереальное прошлое, которое уже нельзя изменить. Mixed связывает прошлое условие со следствием сейчас.",
+      "keyRules": [
+        "В if-части никогда не ставится would.",
+        "Вместо would можно использовать could/might для оттенка возможности.",
+        "Mixed Conditional часто содержит слово now в главной части."
+      ],
+      "examples": [
+        {
+          "english": "If we had backed up the key earlier, nothing would have failed.",
+          "russian": "Если бы мы сохранили ключ раньше, сбоя бы не случилось."
+        },
+        {
+          "english": "If I had learned phonetics earlier, I would speak clearer now.",
+          "russian": "Если бы я выучил фонетику раньше, я бы говорил чётче сейчас."
+        }
+      ],
+      "commonMistake": "Неверно: «If I would have known...». Верно: «If I had known...»."
+    },
+    {
+      "id": "adv_modals_deduction",
+      "category": "Конструкции",
+      "level": "B2",
+      "title": "Модальные глаголы предположения",
+      "summary": "Выражение уверенности, сомнения и логического вывода о настоящем и прошлом.",
+      "formula": "must / might / could / can't + V1 (сейчас)  |  + have V3 (прошлое)",
+      "explanation": "Позволяют точно передать степень уверенности говорящего от почти 100% («must») до невозможного («can't»).",
+      "keyRules": [
+        "must — почти наверняка правда (95–100%).",
+        "might / may / could — возможно (30–50%).",
+        "can't — не может быть правдой (невозможно)."
+      ],
+      "examples": [
+        {
+          "english": "He must be offline right now.",
+          "russian": "Он, должно быть, сейчас офлайн."
+        },
+        {
+          "english": "She might have scanned the wrong QR code.",
+          "russian": "Она, возможно, отсканировала не тот QR-код."
+        }
+      ],
+      "commonMistake": "Отрицание логического вывода — can't, а не mustn't."
+    },
+    {
+      "id": "adv_articles_geographic_abstract",
+      "category": "Артикли и предлоги",
+      "level": "B2",
+      "title": "Сложные случаи артикля THE",
+      "summary": "Географические названия, абстрактные понятия, учреждения и музыкальные инструменты.",
+      "formula": "the (реки/моря/горы/множ. страны)  |  Ø (города/одиноч. горы/языки)",
+      "explanation": "Продвинутое владение артиклями делает академический и деловой английский заметно точнее.",
+      "keyRules": [
+        "THE: the UK, the USA, the Thames, the Alps, the Black Sea, the internet.",
+        "Ø: Russia, London, Mount Everest, Lake Baikal, English, breakfast.",
+        "play the piano (инструмент), но play football (вид спорта)."
+      ],
+      "examples": [
+        {
+          "english": "He studied engineering in the United Kingdom.",
+          "russian": "Он изучал инженерию в Великобритании."
+        },
+        {
+          "english": "English has become essential in software engineering.",
+          "russian": "Английский стал обязательным в программной инженерии."
+        }
+      ],
+      "commonMistake": "Перед названиями языков артикль не ставится, если нет слова language: «English», но «the English language»."
+    },
+    {
+      "id": "adv_prepositions_dependent",
+      "category": "Артикли и предлоги",
+      "level": "B2",
+      "title": "Устойчивые предлоги (depend on, responsible for)",
+      "summary": "Самые частые связки глаголов и прилагательных с фиксированными предлогами.",
+      "formula": "depend ON  |  interested IN  |  good AT  |  responsible FOR",
+      "explanation": "Предлоги редко переводятся дословно с русского — запоминайте их сразу блоком вместе со словом.",
+      "keyRules": [
+        "depend on, rely on, focus on, insist on.",
+        "afraid of, proud of, aware of, capable of.",
+        "apologize for, apply for, responsible for, famous for."
+      ],
+      "examples": [
+        {
+          "english": "Retention depends on timely spaced repetition.",
+          "russian": "Запоминание зависит от своевременного повторения."
+        },
+        {
+          "english": "Are you aware of the new HTTPS rule?",
+          "russian": "Ты знаешь о новом правиле HTTPS?"
+        }
+      ],
+      "commonMistake": "Неверно: «depend from» и «interested with». Всегда: «depend on» и «interested in»."
+    },
+    {
+      "id": "adv_inversion_emphasis",
+      "category": "Конструкции",
+      "level": "C1",
+      "title": "Инверсия для выразительности (Never / Not only)",
+      "summary": "Стильный академический и ораторский приём для усиления мысли в начале фразы.",
+      "formula": "Negative adverb + Aux + S + V",
+      "explanation": "Когда отрицательное или ограничительное наречие выносится в начало предложения, порядок слов меняется как в вопросе.",
+      "keyRules": [
+        "Not only ... but also ... — «не только ..., но и ...».",
+        "Never / Rarely / Seldom / Hardly — требуют вспомогательного глагола.",
+        "Little did I know — «я и не подозревал»."
+      ],
+      "examples": [
+        {
+          "english": "Not only does it work offline, but it also syncs cloud packs.",
+          "russian": "Оно не только работает офлайн, но и синхронизирует облачные пакеты."
+        },
+        {
+          "english": "Never have I seen such a clean onboarding flow.",
+          "russian": "Никогда ещё я не видел такого чистого онбординга."
+        }
+      ],
+      "commonMistake": "Не забывайте вспомогательный do/does/did в Present/Past Simple при инверсии."
+    },
+    {
+      "id": "adv_cleft_sentences",
+      "category": "Конструкции",
+      "level": "C1",
+      "title": "Эмфатические конструкции (It is ... that / What ... is)",
+      "summary": "Как логически выделить главный аргумент в презентации или эссе.",
+      "formula": "It is/was + [фокус] + that/who ...   |   What + S + V + is ...",
+      "explanation": "Cleft-предложения работают как «маркер» в устной и письменной речи, направляя внимание слушателя на ключевой факт.",
+      "keyRules": [
+        "It-cleft идеально выделяет субъект, время или причину.",
+        "What-cleft подчёркивает потребность, вывод или действие.",
+        "Часто используется при защите проектов и в IELTS Writing."
+      ],
+      "examples": [
+        {
+          "english": "What matters most is consistent daily practice.",
+          "russian": "Самое важное — это регулярная ежедневная практика."
+        },
+        {
+          "english": "It was Room caching that eliminated network delays.",
+          "russian": "Именно кэширование в Room устранило сетевые задержки."
+        }
+      ],
+      "commonMistake": "Не ставьте лишнюю запятую после it-cleft фокуса."
+    },
+    {
+      "id": "adv_participle_clauses",
+      "category": "Конструкции",
+      "level": "C1",
+      "title": "Причастные обороты (V-ing / V3 clauses)",
+      "summary": "Компактная замена длинных придаточных предложений в статьях и документации.",
+      "formula": "V-ing (актив)  |  V3 (пассив)  |  Having + V3 (предшествование)",
+      "explanation": "Позволяют убрать повторы подлежащего и сделать текст плотнее, логичнее и академичнее.",
+      "keyRules": [
+        "V-ing заменяет активное действие, V3 — пассивное.",
+        "Having + V3 показывает, что действие завершилось раньше основного.",
+        "Подлежащее оборота и главной части должно совпадать!"
+      ],
+      "examples": [
+        {
+          "english": "Stored locally, all cards load instantly.",
+          "russian": "Хранясь локально, все карточки загружаются мгновенно."
+        },
+        {
+          "english": "Having scanned the QR code, she imported the deck.",
+          "russian": "Отсканировав QR-код, она импортировала колоду."
+        }
+      ],
+      "commonMistake": "Избегайте «висячих» причастий, когда субъект в обороте не совпадает с главным подлежащим."
+    },
+    {
+      "id": "adv_academic_hedging",
+      "category": "Лексика и фразы",
+      "level": "C1",
+      "title": "Академическое смягчение (Hedging)",
+      "summary": "Как формулировать научные выводы осторожно, точно и убедительно.",
+      "formula": "tend to / appear to / suggest that / is likely to",
+      "explanation": "В научных текстах и отчётах категоричные утверждения заменяют аккуратными модальными и оценочными маркерами.",
+      "keyRules": [
+        "Вместо 'proves' используйте 'suggests / indicates / demonstrates'.",
+        "Вместо 'always' используйте 'generally / typically / tends to'.",
+        "Оценка вероятности: 'is likely to', 'may help', 'appears to'."
+      ],
+      "examples": [
+        {
+          "english": "Spaced repetition tends to significantly boost recall.",
+          "russian": "Интервальное повторение, как правило, заметно улучшает запоминание."
+        },
+        {
+          "english": "These results suggest that audio cues aid beginners.",
+          "russian": "Эти результаты показывают, что аудиоподсказки помогают новичкам."
+        }
+      ],
+      "commonMistake": "Избегайте абсолютов вроде 'obviously everyone knows' в отчётах и эссе."
+    }
+  ]
+}

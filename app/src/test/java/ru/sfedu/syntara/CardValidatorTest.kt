@@ -56,4 +56,43 @@ class CardValidatorTest {
         assertEquals(3, current)
         assertEquals(4, best)
     }
+
+    @Test
+    fun `validateDeck rejects too short title overly long title and overly long description`() {
+        assertTrue(CardValidator.validateDeck("A", "desc") is ValidationResult.Invalid)
+        assertTrue(CardValidator.validateDeck("A".repeat(49), "desc") is ValidationResult.Invalid)
+        assertTrue(CardValidator.validateDeck("Valid", "D".repeat(161)) is ValidationResult.Invalid)
+    }
+
+    @Test
+    fun `validateCard rejects empty and boundary-exceeding fields`() {
+        assertTrue(CardValidator.validateCard(english = "", russian = "слово") is ValidationResult.Invalid)
+        assertTrue(CardValidator.validateCard(english = "a".repeat(61), russian = "слово") is ValidationResult.Invalid)
+        assertTrue(CardValidator.validateCard(english = "word", russian = "   ") is ValidationResult.Invalid)
+        assertTrue(CardValidator.validateCard(english = "word", russian = "я".repeat(81)) is ValidationResult.Invalid)
+        assertTrue(
+            CardValidator.validateCard(english = "word", russian = "слово", transcription = "t".repeat(61))
+                is ValidationResult.Invalid
+        )
+        assertTrue(
+            CardValidator.validateCard(english = "word", russian = "слово", exampleEn = "e".repeat(181))
+                is ValidationResult.Invalid
+        )
+        assertTrue(
+            CardValidator.validateCard(english = "word", russian = "слово", exampleRu = "п".repeat(181))
+                is ValidationResult.Invalid
+        )
+    }
+
+    @Test
+    fun `calculateStreaks handles empty broken and yesterday-anchored histories`() {
+        val today = LocalDate.of(2026, 12, 20)
+        assertEquals(0 to 0, SyntaraRepository.calculateStreaks(emptySet(), today))
+
+        val broken = setOf("2026-12-01", "2026-12-02", "2026-12-10")
+        assertEquals(0 to 2, SyntaraRepository.calculateStreaks(broken, today))
+
+        val yesterdayAnchored = setOf("2026-12-17", "2026-12-18", "2026-12-19")
+        assertEquals(3 to 3, SyntaraRepository.calculateStreaks(yesterdayAnchored, today))
+    }
 }
