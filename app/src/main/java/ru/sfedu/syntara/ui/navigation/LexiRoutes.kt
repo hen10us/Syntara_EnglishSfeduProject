@@ -26,6 +26,10 @@ sealed class LexiRoute(val route: String) {
         fun createRoute(deckId: Long): String = "deck/$deckId"
     }
 
+    data object TrainingDeckPicker : LexiRoute("train/picker/{mode}") {
+        fun createRoute(mode: TrainingMode): String = "train/picker/${mode.name}"
+    }
+
     data object Flashcards : LexiRoute("train/flashcards/{deckId}") {
         fun createRoute(deckId: Long): String = "train/flashcards/$deckId"
     }

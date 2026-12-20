@@ -35,6 +35,7 @@ import ru.sfedu.syntara.data.content.DeckShareCodec
 import ru.sfedu.syntara.data.content.DecodedShareLink
 import ru.sfedu.syntara.data.content.ParsedContentPack
 import ru.sfedu.syntara.di.AppContainer
+import ru.sfedu.syntara.domain.model.TrainingMode
 import ru.sfedu.syntara.ui.components.ImportPackPreviewDialog
 import ru.sfedu.syntara.ui.screens.dictionary.DeckDetailScreen
 import ru.sfedu.syntara.ui.screens.dictionary.DeckDetailViewModel
@@ -59,6 +60,8 @@ import ru.sfedu.syntara.ui.screens.training.MatchPairsScreen
 import ru.sfedu.syntara.ui.screens.training.MatchPairsViewModel
 import ru.sfedu.syntara.ui.screens.training.MultipleChoiceScreen
 import ru.sfedu.syntara.ui.screens.training.MultipleChoiceViewModel
+import ru.sfedu.syntara.ui.screens.training.TrainingDeckPickerScreen
+import ru.sfedu.syntara.ui.screens.training.TrainingDeckPickerViewModel
 import ru.sfedu.syntara.ui.screens.training.WordBuilderScreen
 import ru.sfedu.syntara.ui.screens.training.WordBuilderViewModel
 
@@ -205,6 +208,9 @@ fun SyntaraScaffold(
                     viewModel = vm,
                     onOpenDeck = { deckId -> navController.navigate(LexiRoute.DeckDetail.createRoute(deckId)) },
                     onStartTraining = { mode, deckId -> navController.navigate(LexiRoute.trainingRoute(mode, deckId)) },
+                    onSelectDeckForTraining = { mode ->
+                        navController.navigate(LexiRoute.TrainingDeckPicker.createRoute(mode))
+                    },
                     onOpenDictionary = {
                         navController.navigate(LexiRoute.Dictionary.route) {
                             popUpTo(navController.graph.findStartDestination().id) { saveState = true }
@@ -254,6 +260,34 @@ fun SyntaraScaffold(
                     preferences = container.preferences,
                     onBack = { navController.popBackStack() },
                     onStartTraining = { mode, id -> navController.navigate(LexiRoute.trainingRoute(mode, id)) }
+                )
+            }
+
+            composable(
+                route = LexiRoute.TrainingDeckPicker.route,
+                arguments = listOf(navArgument("mode") { type = NavType.StringType })
+            ) { entry ->
+                val rawMode = entry.arguments?.getString("mode")
+                val mode = TrainingMode.entries.firstOrNull {
+                    it.name.equals(rawMode, ignoreCase = true)
+                } ?: TrainingMode.FLASHCARDS
+                val vm: TrainingDeckPickerViewModel = viewModel(
+                    key = "deck_picker_${mode.name}",
+                    factory = TrainingDeckPickerViewModel.factory(mode, container.repository)
+                )
+                TrainingDeckPickerScreen(
+                    viewModel = vm,
+                    onBack = { navController.popBackStack() },
+                    onStartDeckTraining = { selectedMode, deckId ->
+                        navController.navigate(LexiRoute.trainingRoute(selectedMode, deckId))
+                    },
+                    onOpenDictionary = {
+                        navController.navigate(LexiRoute.Dictionary.route) {
+                            popUpTo(navController.graph.findStartDestination().id) { saveState = true }
+                            launchSingleTop = true
+                            restoreState = true
+                        }
+                    }
                 )
             }
 
