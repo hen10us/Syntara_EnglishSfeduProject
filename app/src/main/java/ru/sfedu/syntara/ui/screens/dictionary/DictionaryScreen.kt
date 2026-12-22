@@ -71,7 +71,11 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -131,6 +135,7 @@ fun DictionaryScreen(
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
+    val scope = rememberCoroutineScope()
     var showDeckSheet by remember { mutableStateOf(false) }
     var showHubSheet by remember { mutableStateOf(false) }
     var hubInitialTab by remember { mutableIntStateOf(0) }
@@ -158,17 +163,21 @@ fun DictionaryScreen(
         contract = ActivityResultContracts.GetContent()
     ) { uri ->
         if (uri != null) {
-            runCatching {
-                val stream = context.contentResolver.openInputStream(uri)
-                    ?: throw IllegalStateException("Не удалось открыть изображение")
-                val bitmap = stream.use { BitmapFactory.decodeStream(it) }
-                    ?: throw IllegalStateException("Файл не является корректным изображением")
-                QrCodeHelper.decodeQrFromBitmap(bitmap)
-                    ?: throw IllegalArgumentException("QR-код на изображении не найден")
-            }.onSuccess { decodedText ->
-                viewModel.handleShareOrHttpsLink(decodedText)
-            }.onFailure { err ->
-                viewModel.notifyExportError(err.message ?: "Ошибка распознавания QR-кода")
+            scope.launch {
+                runCatching {
+                    withContext(Dispatchers.Default) {
+                        val stream = context.contentResolver.openInputStream(uri)
+                            ?: throw IllegalStateException("Не удалось открыть изображение")
+                        val bitmap = stream.use { BitmapFactory.decodeStream(it) }
+                            ?: throw IllegalStateException("Файл не является корректным изображением")
+                        QrCodeHelper.decodeQrFromBitmap(bitmap)
+                            ?: throw IllegalArgumentException("QR-код на изображении не найден. Попробуйте обрезать скриншот ближе к QR-коду или используйте PNG-экспорт.")
+                    }
+                }.onSuccess { decodedText ->
+                    viewModel.handleShareOrHttpsLink(decodedText)
+                }.onFailure { err ->
+                    viewModel.notifyExportError(err.message ?: "Ошибка распознавания QR-кода")
+                }
             }
         }
     }
@@ -418,6 +427,7 @@ fun DictionaryScreen(
             initialTab = hubInitialTab,
             state = state,
             onDismiss = { showHubSheet = false },
+            onClearPackStatus = viewModel::clearPackStatus,
             onLoadCatalog = viewModel::loadRemoteCatalog,
             onInstallPack = viewModel::installRemotePack,
             onGenerateAi = viewModel::generateDeckWithAi,
@@ -455,10 +465,24 @@ fun DictionaryScreen(
     }
 
     state.hub.pendingShareImport?.let { pack ->
+        val multiPart = state.hub.pendingMultiPart
         ImportPackPreviewDialog(
             pack = pack,
-            sourceLabel = "QR-код / ссылка syntara://",
-            onConfirm = viewModel::confirmPendingShareImport,
+            sourceLabel = if (multiPart != null) {
+                "Составной QR (${multiPart.receivedParts.size}/${multiPart.totalParts})"
+            } else {
+                "QR-код / ссылка syntara://"
+            },
+            multiPartSnapshot = multiPart,
+            onScanMorePart = if (multiPart != null && !multiPart.isComplete) {
+                {
+                    viewModel.dismissPendingShareImport()
+                    pickQrImageLauncher.launch("image/*")
+                }
+            } else null,
+            onConfirm = {
+                viewModel.confirmPendingShareImport { showHubSheet = false }
+            },
             onDismiss = viewModel::dismissPendingShareImport
         )
     }
@@ -527,6 +551,7 @@ private fun LibraryHubBottomSheet(
     initialTab: Int,
     state: DictionaryUiState,
     onDismiss: () -> Unit,
+    onClearPackStatus: () -> Unit,
     onLoadCatalog: (Boolean) -> Unit,
     onInstallPack: (RemotePackItem) -> Unit,
     onGenerateAi: (topic: String, level: CefrLevel, count: Int) -> Unit,
@@ -581,7 +606,11 @@ private fun LibraryHubBottomSheet(
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 state.packStatusMessage?.let { msg ->
-                    PackStatusBanner(message = msg, isError = state.packStatusIsError, onDismiss = {})
+                    PackStatusBanner(
+                        message = msg,
+                        isError = state.packStatusIsError,
+                        onDismiss = onClearPackStatus
+                    )
                 }
 
                 when (selectedTab) {

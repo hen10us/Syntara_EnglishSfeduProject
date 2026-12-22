@@ -17,6 +17,8 @@ import ru.sfedu.syntara.data.ai.AiDeckRequest
 import ru.sfedu.syntara.data.ai.AiGeneratedDeckResult
 import ru.sfedu.syntara.data.content.DeckShareCodec
 import ru.sfedu.syntara.data.content.DecodedShareLink
+import ru.sfedu.syntara.data.content.MultiPartCollectSnapshot
+import ru.sfedu.syntara.data.content.MultiPartShareAssembler
 import ru.sfedu.syntara.data.content.ParsedContentPack
 import ru.sfedu.syntara.data.content.RemoteCatalog
 import ru.sfedu.syntara.data.content.RemotePackItem
@@ -45,7 +47,8 @@ data class HubUiState(
     val aiPreview: AiGeneratedDeckResult? = null,
     val aiProvider: AiProvider = AiProvider.FREE_AUTO,
     val hasAiApiKey: Boolean = false,
-    val pendingShareImport: ParsedContentPack? = null
+    val pendingShareImport: ParsedContentPack? = null,
+    val pendingMultiPart: MultiPartCollectSnapshot? = null
 )
 
 @Immutable
@@ -76,6 +79,7 @@ class DictionaryViewModel(
     private val statusFilterFlow = MutableStateFlow<LearningStatus?>(null)
     private val errorFlow = MutableStateFlow<String?>(null)
     private val packStateFlow = MutableStateFlow(Triple(false, null as String?, false))
+    private val multiPartAssembler = MultiPartShareAssembler()
     private val hubStateFlow = MutableStateFlow(
         HubUiState(
             installedPackVersions = preferences.installedRemotePacks.value,
@@ -318,17 +322,28 @@ class DictionaryViewModel(
     }
 
     fun handleShareOrHttpsLink(rawLink: String) {
-        val trimmed = rawLink.trim()
-        if (trimmed.isEmpty()) {
+        val extracted = DeckShareCodec.extractShareLink(rawLink) ?: rawLink.trim()
+        if (extracted.isEmpty()) {
             packStateFlow.value = Triple(false, "Вставьте ссылку syntara:// или https://", true)
             return
         }
-        if (trimmed.startsWith("syntara://", ignoreCase = true)) {
-            runCatching { DeckShareCodec.decodeDeepLink(trimmed) }
+        if (extracted.startsWith("syntara://", ignoreCase = true)) {
+            runCatching { DeckShareCodec.decodeDeepLink(extracted) }
                 .onSuccess { decoded ->
                     when (decoded) {
                         is DecodedShareLink.InlinePack -> {
-                            hubStateFlow.value = hubStateFlow.value.copy(pendingShareImport = decoded.pack)
+                            multiPartAssembler.reset()
+                            hubStateFlow.value = hubStateFlow.value.copy(
+                                pendingShareImport = decoded.pack,
+                                pendingMultiPart = null
+                            )
+                        }
+                        is DecodedShareLink.PartialPack -> {
+                            val snapshot = multiPartAssembler.accept(decoded)
+                            hubStateFlow.value = hubStateFlow.value.copy(
+                                pendingShareImport = snapshot.mergedPack,
+                                pendingMultiPart = snapshot
+                            )
                         }
                         is DecodedShareLink.RemotePackUrl -> {
                             downloadPackFromUrl(decoded.url)
@@ -343,13 +358,17 @@ class DictionaryViewModel(
                     )
                 }
         } else {
-            downloadPackFromUrl(trimmed)
+            downloadPackFromUrl(extracted)
         }
     }
 
-    fun confirmPendingShareImport() {
+    fun confirmPendingShareImport(onImported: () -> Unit = {}) {
         val pack = hubStateFlow.value.pendingShareImport ?: return
-        hubStateFlow.value = hubStateFlow.value.copy(pendingShareImport = null)
+        multiPartAssembler.reset()
+        hubStateFlow.value = hubStateFlow.value.copy(
+            pendingShareImport = null,
+            pendingMultiPart = null
+        )
         viewModelScope.launch {
             packStateFlow.value = Triple(true, null, false)
             runCatching { repository.importParsedPack(pack) }
@@ -359,6 +378,7 @@ class DictionaryViewModel(
                         "Импортировано из QR/ссылки: ${summary.decksImported} колод, ${summary.cardsImported} слов",
                         false
                     )
+                    onImported()
                 }
                 .onFailure { err ->
                     packStateFlow.value = Triple(
@@ -371,7 +391,21 @@ class DictionaryViewModel(
     }
 
     fun dismissPendingShareImport() {
-        hubStateFlow.value = hubStateFlow.value.copy(pendingShareImport = null)
+        val currentMulti = hubStateFlow.value.pendingMultiPart
+        if (currentMulti != null && !currentMulti.isComplete) {
+            hubStateFlow.value = hubStateFlow.value.copy(pendingShareImport = null)
+            packStateFlow.value = Triple(
+                false,
+                "Собрано частей: ${currentMulti.receivedParts.size}/${currentMulti.totalParts}. Загрузите следующую часть QR.",
+                false
+            )
+        } else {
+            multiPartAssembler.reset()
+            hubStateFlow.value = hubStateFlow.value.copy(
+                pendingShareImport = null,
+                pendingMultiPart = null
+            )
+        }
     }
 
     fun downloadPackFromUrl(url: String) {
