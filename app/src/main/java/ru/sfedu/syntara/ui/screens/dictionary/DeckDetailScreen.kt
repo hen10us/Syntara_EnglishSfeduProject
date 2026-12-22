@@ -1,5 +1,7 @@
 package ru.sfedu.syntara.ui.screens.dictionary
 
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -43,6 +45,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -53,10 +57,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import kotlinx.coroutines.launch
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -88,14 +95,37 @@ fun DeckDetailScreen(
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val accent by preferences.speechAccent.collectAsStateWithLifecycle()
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val snackbarHostState = remember { SnackbarHostState() }
     val deck = state.deck
     var showCardSheet by remember { mutableStateOf(false) }
     var showShareSheet by remember { mutableStateOf(false) }
     var editingCard by remember { mutableStateOf<WordCard?>(null) }
     var cardPendingDelete by remember { mutableStateOf<WordCard?>(null) }
+    var pendingExportJson by remember { mutableStateOf<Pair<String, String>?>(null) }
+
+    val createJsonLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.CreateDocument("application/json")
+    ) { uri ->
+        val payload = pendingExportJson
+        pendingExportJson = null
+        if (uri != null && payload != null) {
+            runCatching {
+                context.contentResolver.openOutputStream(uri)?.bufferedWriter(Charsets.UTF_8)?.use {
+                    it.write(payload.second)
+                } ?: throw IllegalStateException("Не удалось записать файл")
+            }.onSuccess {
+                scope.launch { snackbarHostState.showSnackbar("Колода сохранена в ${payload.first}") }
+            }.onFailure { err ->
+                scope.launch { snackbarHostState.showSnackbar(err.message ?: "Ошибка сохранения файла") }
+            }
+        }
+    }
 
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
+        snackbarHost = { SnackbarHost(snackbarHostState) },
         topBar = {
             TopAppBar(
                 title = { Text(deck?.title ?: "Колода") },
@@ -354,7 +384,18 @@ fun DeckDetailScreen(
         ShareDeckBottomSheet(
             deck = deck,
             cards = state.allCards,
-            onDismiss = { showShareSheet = false }
+            onDismiss = { showShareSheet = false },
+            onExportFullJson = {
+                viewModel.exportDeckJson(
+                    onReady = { fileName, json ->
+                        pendingExportJson = fileName to json
+                        createJsonLauncher.launch(fileName)
+                    },
+                    onError = { msg ->
+                        scope.launch { snackbarHostState.showSnackbar(msg) }
+                    }
+                )
+            }
         )
     }
 

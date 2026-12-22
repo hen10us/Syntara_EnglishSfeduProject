@@ -2,10 +2,13 @@ package ru.sfedu.syntara
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import ru.sfedu.syntara.data.content.DeckShareCodec
 import ru.sfedu.syntara.data.content.DecodedShareLink
+import ru.sfedu.syntara.data.content.MultiPartShareAssembler
 import ru.sfedu.syntara.domain.model.Deck
 import ru.sfedu.syntara.domain.model.WordCard
 
@@ -99,6 +102,128 @@ class DeckShareCodecTest {
     }
 
     @Test
+    fun `encodeDeckToQrPackage splits large deck losslessly and reassembles out of order`() {
+        val deck = Deck(
+            id = 55L,
+            title = "Большая колода B2",
+            description = "Проверка полного обмена без обрезки слов",
+            levelTag = "B2",
+            iconKey = "academic",
+            accentHex = 0xFF0369A1L
+        )
+        val manyCards = (1..45).map { idx ->
+            WordCard(
+                id = idx.toLong(),
+                deckId = 55L,
+                english = "term$idx",
+                transcription = "/tɜːm/",
+                russian = "термин номер $idx",
+                exampleEn = "Example sentence number $idx shows how term$idx is used in context.",
+                exampleRu = "Пример предложения номер $idx показывает использование термина.",
+                partOfSpeech = "noun",
+                cefrLevel = if (idx % 2 == 0) "B2" else "C1"
+            )
+        }
+
+        val pkg = DeckShareCodec.encodeDeckToQrPackage(deck, manyCards, maxChunkChars = 500)
+        assertTrue(pkg.isMultiPart)
+        assertEquals(45, pkg.totalCards)
+        assertEquals(45, pkg.chunks.sumOf { it.cardsCount })
+        assertTrue(pkg.chunks.all { it.payloadLength <= 500 })
+
+        // Reassemble in reverse order to verify order independence
+        val assembler = MultiPartShareAssembler()
+        var lastSnapshot = null as ru.sfedu.syntara.data.content.MultiPartCollectSnapshot?
+        pkg.chunks.reversed().forEach { chunk ->
+            val decoded = DeckShareCodec.decodeDeepLink(chunk.deepLink)
+            assertTrue("Expected PartialPack for multi-part chunk", decoded is DecodedShareLink.PartialPack)
+            lastSnapshot = assembler.accept(decoded as DecodedShareLink.PartialPack)
+        }
+
+        assertNotNull(lastSnapshot)
+        assertTrue(lastSnapshot!!.isComplete)
+        assertEquals(emptyList<Int>(), lastSnapshot!!.missingParts)
+        val restoredCards = lastSnapshot!!.mergedPack.decks.single().cards
+        assertEquals(45, restoredCards.size)
+        assertEquals(manyCards.map { it.english }, restoredCards.map { it.english })
+        assertEquals(manyCards.map { it.exampleEn }, restoredCards.map { it.exampleEn })
+        assertEquals(manyCards.map { it.cefrLevel }, restoredCards.map { it.cefrLevel })
+
+        // Full link must never truncate
+        val fullDecoded = DeckShareCodec.decodeDeepLink(pkg.fullDeepLink) as DecodedShareLink.InlinePack
+        assertEquals(45, fullDecoded.pack.decks.single().cards.size)
+
+        // Compact single QR must contain all 45 words
+        assertNotNull(pkg.compactSingleQrLink)
+        val compactDecoded = DeckShareCodec.decodeDeepLink(pkg.compactSingleQrLink!!) as DecodedShareLink.InlinePack
+        assertEquals(45, compactDecoded.pack.decks.single().cards.size)
+        assertEquals(manyCards.map { it.english }, compactDecoded.pack.decks.single().cards.map { it.english })
+    }
+
+    @Test
+    fun `v2 codec escapes tabs backslashes and newlines losslessly`() {
+        val deck = Deck(
+            id = 12L,
+            title = "Спецсимволы\\тест",
+            description = "Описание\tс табом",
+            levelTag = "C1",
+            iconKey = "tech",
+            accentHex = 0xFF15803DL
+        )
+        val cards = listOf(
+            WordCard(
+                id = 1L,
+                deckId = 12L,
+                english = "escape sequence",
+                transcription = "/ɪˈskeɪp/",
+                russian = "управляющая\\последовательность",
+                exampleEn = "Line one\nLine two\twith tab",
+                exampleRu = "Первая строка\nВторая строка",
+                partOfSpeech = "phrase",
+                cefrLevel = "C1"
+            )
+        )
+
+        val link = DeckShareCodec.encodeFullDeckToDeepLink(deck, cards)
+        val decoded = DeckShareCodec.decodeDeepLink(link) as DecodedShareLink.InlinePack
+        val restoredDeck = decoded.pack.decks.single()
+        assertEquals("Спецсимволы\\тест", restoredDeck.deck.title)
+        assertEquals("Описание\tс табом", restoredDeck.deck.description)
+        assertEquals("управляющая\\последовательность", restoredDeck.cards.single().russian)
+        assertEquals("Line one\nLine two\twith tab", restoredDeck.cards.single().exampleEn)
+    }
+
+    @Test
+    fun `extractShareLink pulls syntara link out of full messenger share text`() {
+        val deck = Deck(
+            id = 3L,
+            title = "IT",
+            description = "Test",
+            levelTag = "B1",
+            iconKey = "tech",
+            accentHex = 0xFF0D7377L
+        )
+        val card = WordCard(
+            id = 1L,
+            deckId = 3L,
+            english = "cache",
+            transcription = "/kæʃ/",
+            russian = "кэш",
+            exampleEn = "Clear the cache.",
+            exampleRu = "Очистите кэш.",
+            partOfSpeech = "noun",
+            cefrLevel = "B1"
+        )
+        val link = DeckShareCodec.encodeFullDeckToDeepLink(deck, listOf(card))
+        val messengerText = "Колода «IT» (B1, 1 слов) для приложения Синтара:\n$link"
+
+        assertEquals(link, DeckShareCodec.extractShareLink(messengerText))
+        val decoded = DeckShareCodec.decodeDeepLink(messengerText) as DecodedShareLink.InlinePack
+        assertEquals("cache", decoded.pack.decks.single().cards.single().english)
+        assertNull(DeckShareCodec.extractShareLink("просто текст без ссылки"))
+    }
+
+    @Test
     fun `remote pack HTTPS link round-trips cleanly`() {
         val target = "https://raw.githubusercontent.com/hen10us/Syntara_EnglishSfeduProject/main/content-hub/packs/oxford_a1_core.json"
         val deepLink = DeckShareCodec.encodeRemotePackLink(target)
@@ -120,5 +245,13 @@ class DeckShareCodecTest {
     @Test(expected = IllegalArgumentException::class)
     fun `decodeDeepLink rejects corrupted base64 payload`() {
         DeckShareCodec.decodeDeepLink("syntara://import?pack=%%%NOT_VALID_BASE64%%%")
+    }
+
+    @Test(expected = IllegalArgumentException::class)
+    fun `decodeDeepLink rejects invalid multipart bounds`() {
+        val deck = Deck(id = 1L, title = "Test", description = "", levelTag = "A1", iconKey = "basics", accentHex = 0xFF0D7377L)
+        val card = WordCard(id = 1L, deckId = 1L, english = "test", transcription = "", russian = "тест", exampleEn = "", exampleRu = "", partOfSpeech = "noun", cefrLevel = "A1")
+        val base = DeckShareCodec.encodeFullDeckToDeepLink(deck, listOf(card))
+        DeckShareCodec.decodeDeepLink("$base&sid=abcd1234&part=5&of=2")
     }
 }

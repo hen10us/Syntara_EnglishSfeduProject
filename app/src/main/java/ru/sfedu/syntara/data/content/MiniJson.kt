@@ -23,17 +23,19 @@ object MiniJson {
                     sb.append("{}")
                     return
                 }
-                sb.append("{\n")
+                val compact = indent <= 0
+                sb.append(if (compact) "{" else "{\n")
                 val entries = value.entries.toList()
                 entries.forEachIndexed { idx, (k, v) ->
-                    sb.append(" ".repeat((depth + 1) * indent))
+                    if (!compact) sb.append(" ".repeat((depth + 1) * indent))
                     writeEscapedString(sb, k.toString())
-                    sb.append(": ")
+                    sb.append(if (compact) ":" else ": ")
                     writeValue(sb, v, indent, depth + 1)
                     if (idx < entries.lastIndex) sb.append(',')
-                    sb.append('\n')
+                    if (!compact) sb.append('\n')
                 }
-                sb.append(" ".repeat(depth * indent)).append('}')
+                if (!compact) sb.append(" ".repeat(depth * indent))
+                sb.append('}')
             }
             is Iterable<*> -> {
                 val list = value.toList()
@@ -41,14 +43,16 @@ object MiniJson {
                     sb.append("[]")
                     return
                 }
-                sb.append("[\n")
+                val compact = indent <= 0
+                sb.append(if (compact) "[" else "[\n")
                 list.forEachIndexed { idx, item ->
-                    sb.append(" ".repeat((depth + 1) * indent))
+                    if (!compact) sb.append(" ".repeat((depth + 1) * indent))
                     writeValue(sb, item, indent, depth + 1)
                     if (idx < list.lastIndex) sb.append(',')
-                    sb.append('\n')
+                    if (!compact) sb.append('\n')
                 }
-                sb.append(" ".repeat(depth * indent)).append(']')
+                if (!compact) sb.append(" ".repeat(depth * indent))
+                sb.append(']')
             }
             else -> writeEscapedString(sb, value.toString())
         }

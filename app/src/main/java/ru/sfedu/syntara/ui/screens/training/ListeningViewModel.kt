@@ -17,6 +17,7 @@ import ru.sfedu.syntara.domain.engine.SpacedRepetitionEngine
 import ru.sfedu.syntara.domain.model.SpeechAccent
 import ru.sfedu.syntara.domain.model.TrainingMode
 import ru.sfedu.syntara.domain.model.WordCard
+import ru.sfedu.syntara.domain.validation.CardValidator
 
 enum class ListeningSubMode(val labelRu: String) {
     CHOICE("Выбор перевода"),
@@ -173,10 +174,15 @@ class ListeningViewModel(
         val state = _uiState.value
         if (state.isAnswered) return
         val question = state.currentQuestion ?: return
-        val userClean = state.dictationInput.trim().lowercase().replace(Regex("\\s+"), " ")
-        val targetClean = question.card.english.trim().lowercase().replace(Regex("\\s+"), " ")
-        val isCorrect = userClean == targetClean
+        val userClean = CardValidator.normalizeAnswer(state.dictationInput)
+        val targetClean = CardValidator.normalizeAnswer(question.card.english)
+        val isCorrect = userClean.isNotEmpty() && userClean == targetClean
         recordAnswer(question.card, isCorrect, selectedOption = null)
+    }
+
+    override fun onCleared() {
+        super.onCleared()
+        speechManager.stop()
     }
 
     private fun recordAnswer(card: WordCard, isCorrect: Boolean, selectedOption: String?) {

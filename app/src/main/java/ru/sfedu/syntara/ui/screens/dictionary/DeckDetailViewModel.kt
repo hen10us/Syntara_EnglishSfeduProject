@@ -135,6 +135,14 @@ class DeckDetailViewModel(
         }
     }
 
+    fun exportDeckJson(onReady: (fileName: String, json: String) -> Unit, onError: (String) -> Unit) {
+        viewModelScope.launch {
+            runCatching { repository.exportDeckToJson(deckId) }
+                .onSuccess { (fileName, json) -> onReady(fileName, json) }
+                .onFailure { err -> onError(err.message ?: "Не удалось экспортировать колоду") }
+        }
+    }
+
     companion object {
         fun factory(deckId: Long, repository: SyntaraRepository) = object : ViewModelProvider.Factory {
             @Suppress("UNCHECKED_CAST")

@@ -49,6 +49,8 @@ class MainActivity : ComponentActivity() {
         val data = intent?.dataString ?: return
         if (data.startsWith("syntara://import", ignoreCase = true)) {
             pendingDeepLinkUri.value = data
+            // Clear consumed import data so configuration changes do not re-trigger the dialog
+            intent.data = null
         }
     }
 }

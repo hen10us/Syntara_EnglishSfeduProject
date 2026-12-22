@@ -33,6 +33,8 @@ import androidx.navigation.navArgument
 import androidx.navigation.navDeepLink
 import ru.sfedu.syntara.data.content.DeckShareCodec
 import ru.sfedu.syntara.data.content.DecodedShareLink
+import ru.sfedu.syntara.data.content.MultiPartCollectSnapshot
+import ru.sfedu.syntara.data.content.MultiPartShareAssembler
 import ru.sfedu.syntara.data.content.ParsedContentPack
 import ru.sfedu.syntara.di.AppContainer
 import ru.sfedu.syntara.domain.model.TrainingMode
@@ -81,6 +83,8 @@ fun SyntaraScaffold(
 
     var pendingImportPack by remember { mutableStateOf<ParsedContentPack?>(null) }
     var pendingImportSource by remember { mutableStateOf("QR / ссылка") }
+    var pendingMultiPart by remember { mutableStateOf<MultiPartCollectSnapshot?>(null) }
+    val multiPartAssembler = remember { MultiPartShareAssembler() }
 
     LaunchedEffect(pendingDeepLinkUri) {
         val uri = pendingDeepLinkUri ?: return@LaunchedEffect
@@ -89,8 +93,16 @@ fun SyntaraScaffold(
             .onSuccess { decoded ->
                 when (decoded) {
                     is DecodedShareLink.InlinePack -> {
+                        multiPartAssembler.reset()
+                        pendingMultiPart = null
                         pendingImportSource = "QR / ссылка друга"
                         pendingImportPack = decoded.pack
+                    }
+                    is DecodedShareLink.PartialPack -> {
+                        val snapshot = multiPartAssembler.accept(decoded)
+                        pendingMultiPart = snapshot
+                        pendingImportSource = "Составной QR (${snapshot.receivedParts.size}/${snapshot.totalParts})"
+                        pendingImportPack = snapshot.mergedPack
                     }
                     is DecodedShareLink.RemotePackUrl -> {
                         scope.launch {
@@ -409,13 +421,29 @@ fun SyntaraScaffold(
     }
 
     pendingImportPack?.let { pack ->
+        val snap = pendingMultiPart
         ImportPackPreviewDialog(
             pack = pack,
             sourceLabel = pendingImportSource,
-            onDismiss = { pendingImportPack = null },
+            multiPartSnapshot = snap,
+            onDismiss = {
+                pendingImportPack = null
+                if (snap != null && !snap.isComplete) {
+                    scope.launch {
+                        snackbarHostState.showSnackbar(
+                            "Собрано ${snap.receivedParts.size}/${snap.totalParts} частей — отсканируйте следующую часть QR"
+                        )
+                    }
+                } else {
+                    pendingMultiPart = null
+                    multiPartAssembler.reset()
+                }
+            },
             onConfirm = {
                 val targetPack = pack
                 pendingImportPack = null
+                pendingMultiPart = null
+                multiPartAssembler.reset()
                 scope.launch {
                     runCatching { container.repository.importParsedPack(targetPack) }
                         .onSuccess { summary ->
