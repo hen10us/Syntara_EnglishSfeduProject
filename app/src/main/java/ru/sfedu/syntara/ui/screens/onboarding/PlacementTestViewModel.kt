@@ -13,12 +13,18 @@ import ru.sfedu.syntara.domain.engine.PlacementResult
 import ru.sfedu.syntara.domain.engine.PlacementTestEngine
 import ru.sfedu.syntara.domain.model.CefrLevel
 
+/**
+ * Lifecycle stages of the onboarding placement test flow.
+ */
 enum class PlacementStage {
     WELCOME,
     QUIZ,
     RESULT
 }
 
+/**
+ * Immutable UI state for the CEFR placement test screen.
+ */
 @Immutable
 data class PlacementUiState(
     val stage: PlacementStage = PlacementStage.WELCOME,
@@ -32,6 +38,9 @@ data class PlacementUiState(
     val progress: Float get() = if (questions.isEmpty()) 0f else currentIndex.toFloat() / questions.size.toFloat()
 }
 
+/**
+ * ViewModel managing placement quiz progression, scoring, and manual CEFR level selection.
+ */
 class PlacementTestViewModel(
     private val preferences: UserPreferencesStore
 ) : ViewModel() {
@@ -41,6 +50,7 @@ class PlacementTestViewModel(
     )
     val uiState: StateFlow<PlacementUiState> = _uiState.asStateFlow()
 
+    /** Resets state and enters the interactive quiz stage. */
     fun startQuiz() {
         _uiState.value = PlacementUiState(
             stage = PlacementStage.QUIZ,
@@ -48,6 +58,7 @@ class PlacementTestViewModel(
         )
     }
 
+    /** Records the chosen [option] for the current question and advances or evaluates the result. */
     fun answerQuestion(option: String) {
         val state = _uiState.value
         val question = state.currentQuestion ?: return
@@ -75,17 +86,22 @@ class PlacementTestViewModel(
         }
     }
 
+    /** Updates the user's manually chosen CEFR [level]. */
     fun selectManualLevel(level: CefrLevel) {
         _uiState.update { it.copy(selectedManualLevel = level) }
     }
 
+    /** Persists the selected CEFR level, marks placement as completed, and invokes [onDone]. */
     fun confirmAndFinish(onDone: () -> Unit) {
         preferences.setUserLevel(_uiState.value.selectedManualLevel, markPlacementCompleted = true)
         onDone()
     }
 
+    /** Factory helpers for constructing [PlacementTestViewModel]. */
     companion object {
+        /** Creates a [ViewModelProvider.Factory] for [PlacementTestViewModel]. */
         fun factory(preferences: UserPreferencesStore) = object : ViewModelProvider.Factory {
+            /** Instantiates [PlacementTestViewModel] with the supplied [preferences]. */
             @Suppress("UNCHECKED_CAST")
             override fun <T : ViewModel> create(modelClass: Class<T>): T =
                 PlacementTestViewModel(preferences) as T

@@ -6,6 +6,9 @@ import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
 
+/**
+ * Recall outcomes that drive SM-2 interval scheduling and card mastery transitions.
+ */
 enum class ReviewOutcome {
     /** User did not recall the word; resets repetitions and schedules immediate review. */
     AGAIN,
@@ -24,6 +27,9 @@ object SpacedRepetitionEngine {
     private const val TEN_MINUTES_MS = 10L * 60L * 1000L
     private const val ONE_DAY_MS = 24L * 60L * 60L * 1000L
 
+    /**
+     * Applies a spaced-repetition [outcome] to [card] at [nowMillis] and returns the updated card.
+     */
     fun applyReview(
         card: WordCard,
         outcome: ReviewOutcome,

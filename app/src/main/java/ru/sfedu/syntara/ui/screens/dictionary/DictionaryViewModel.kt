@@ -34,6 +34,7 @@ import ru.sfedu.syntara.domain.model.WordCard
 import ru.sfedu.syntara.domain.validation.CardValidator
 import ru.sfedu.syntara.domain.validation.ValidationResult
 
+/** Immutable UI state for the library hub covering remote catalog browsing, AI deck generation, and share-link imports. */
 @Immutable
 data class HubUiState(
     val isLoadingCatalog: Boolean = false,
@@ -51,6 +52,7 @@ data class HubUiState(
     val pendingMultiPart: MultiPartCollectSnapshot? = null
 )
 
+/** Immutable UI state for [DictionaryScreen], combining deck lists, word search results, and hub import/generation status. */
 @Immutable
 data class DictionaryUiState(
     val query: String = "",
@@ -70,6 +72,7 @@ data class DictionaryUiState(
         get() = query.isNotBlank() || selectedStatus != null
 }
 
+/** Manages deck CRUD, global word search, remote catalog installation, AI deck generation, and QR/JSON import-export. */
 class DictionaryViewModel(
     private val repository: SyntaraRepository,
     private val preferences: UserPreferencesStore
@@ -143,22 +146,27 @@ class DictionaryViewModel(
         initialValue = DictionaryUiState()
     )
 
+    /** Updates the search query used to filter both decks and individual word cards. */
     fun onQueryChange(value: String) {
         queryFlow.value = value
     }
 
+    /** Updates the optional [LearningStatus] filter applied to global word search results. */
     fun onStatusFilterChange(status: LearningStatus?) {
         statusFilterFlow.value = status
     }
 
+    /** Clears the current deck editor validation error. */
     fun clearError() {
         errorFlow.value = null
     }
 
+    /** Dismisses the active pack import/export status banner. */
     fun clearPackStatus() {
         packStateFlow.value = Triple(false, null, false)
     }
 
+    /** Fetches the remote pack catalog, optionally bypassing cached results when [forceRefresh] is true. */
     fun loadRemoteCatalog(forceRefresh: Boolean = false) {
         val current = hubStateFlow.value
         if (current.isLoadingCatalog) return
@@ -189,6 +197,7 @@ class DictionaryViewModel(
         }
     }
 
+    /** Downloads and installs the specified remote pack [item] into the local repository. */
     fun installRemotePack(item: RemotePackItem) {
         if (hubStateFlow.value.installingPackId != null) return
         viewModelScope.launch {
@@ -214,6 +223,7 @@ class DictionaryViewModel(
         }
     }
 
+    /** Persists the selected [AiProvider] and clears any previous AI error message. */
     fun selectAiProvider(provider: AiProvider) {
         preferences.setAiProvider(provider)
         hubStateFlow.value = hubStateFlow.value.copy(
@@ -222,6 +232,7 @@ class DictionaryViewModel(
         )
     }
 
+    /** Stores the user's AI API [key] locally and updates key availability state. */
     fun saveUserAiKey(key: String) {
         preferences.setAiApiKey(key)
         hubStateFlow.value = hubStateFlow.value.copy(
@@ -230,7 +241,16 @@ class DictionaryViewModel(
         )
     }
 
+    /** Validates input and generates a preview deck for [topic] at [level] with [cardCount] cards using the active AI provider. */
     fun generateDeckWithAi(topic: String, level: CefrLevel, cardCount: Int) {
+        if (hubStateFlow.value.isGeneratingAi) return
+        when (val topicValidation = CardValidator.validateAiTopic(topic)) {
+            is ValidationResult.Invalid -> {
+                hubStateFlow.value = hubStateFlow.value.copy(aiError = topicValidation.messageRu)
+                return
+            }
+            ValidationResult.Valid -> Unit
+        }
         val provider = preferences.aiProvider.value
         val apiKey = preferences.aiApiKey.value.trim()
         if (provider.requiresKey && apiKey.isEmpty()) {
@@ -272,6 +292,7 @@ class DictionaryViewModel(
         }
     }
 
+    /** Imports the generated AI preview deck into the local dictionary and invokes [onSaved] on success. */
     fun confirmSaveAiDeck(onSaved: () -> Unit = {}) {
         val preview = hubStateFlow.value.aiPreview ?: return
         viewModelScope.launch {
@@ -296,10 +317,12 @@ class DictionaryViewModel(
         }
     }
 
+    /** Resets the current AI deck preview and any AI error state. */
     fun clearAiPreview() {
         hubStateFlow.value = hubStateFlow.value.copy(aiPreview = null, aiError = null)
     }
 
+    /** Parses and imports a content pack from raw [jsonText] into the repository. */
     fun importFromJson(jsonText: String) {
         viewModelScope.launch {
             packStateFlow.value = Triple(true, null, false)
@@ -321,6 +344,7 @@ class DictionaryViewModel(
         }
     }
 
+    /** Decodes a `syntara://` deep link (single or multi-part) or triggers an HTTPS download for [rawLink]. */
     fun handleShareOrHttpsLink(rawLink: String) {
         val extracted = DeckShareCodec.extractShareLink(rawLink) ?: rawLink.trim()
         if (extracted.isEmpty()) {
@@ -362,6 +386,7 @@ class DictionaryViewModel(
         }
     }
 
+    /** Imports the staged share-link pack into the repository and invokes [onImported] upon completion. */
     fun confirmPendingShareImport(onImported: () -> Unit = {}) {
         val pack = hubStateFlow.value.pendingShareImport ?: return
         multiPartAssembler.reset()
@@ -390,6 +415,7 @@ class DictionaryViewModel(
         }
     }
 
+    /** Dismisses the share import preview, preserving partial multi-part progress when additional QR parts remain. */
     fun dismissPendingShareImport() {
         val currentMulti = hubStateFlow.value.pendingMultiPart
         if (currentMulti != null && !currentMulti.isComplete) {
@@ -408,6 +434,7 @@ class DictionaryViewModel(
         }
     }
 
+    /** Downloads and imports a JSON content pack from the given HTTPS [url]. */
     fun downloadPackFromUrl(url: String) {
         if (url.isBlank()) {
             packStateFlow.value = Triple(false, "Введите HTTPS-ссылку на JSON-пакет", true)
@@ -433,6 +460,7 @@ class DictionaryViewModel(
         }
     }
 
+    /** Exports the deck identified by [deckId] to JSON and delivers the file name and content to [onReady]. */
     fun exportDeckJson(deckId: Long, onReady: (fileName: String, json: String) -> Unit) {
         viewModelScope.launch {
             runCatching { repository.exportDeckToJson(deckId) }
@@ -449,14 +477,17 @@ class DictionaryViewModel(
         }
     }
 
+    /** Displays a confirmation banner indicating that a deck was saved to [fileName]. */
     fun notifyExportSuccess(fileName: String) {
         packStateFlow.value = Triple(false, "Колода сохранена в файл $fileName", false)
     }
 
+    /** Displays an error banner with the given [message] for file export or import failures. */
     fun notifyExportError(message: String) {
         packStateFlow.value = Triple(false, message, true)
     }
 
+    /** Validates and creates or updates a deck in the repository, invoking [onSaved] on success. */
     fun saveDeck(
         existingDeck: Deck?,
         title: String,
@@ -475,6 +506,14 @@ class DictionaryViewModel(
         }
 
         viewModelScope.launch {
+            val normalizedTitle = title.trim().lowercase()
+            val duplicate = repository.getAllDecksSnapshot().any { deck ->
+                deck.id != existingDeck?.id && deck.title.trim().lowercase() == normalizedTitle
+            }
+            if (duplicate) {
+                errorFlow.value = "Колода с таким названием уже существует"
+                return@launch
+            }
             if (existingDeck == null) {
                 repository.createDeck(
                     title = title,
@@ -498,17 +537,21 @@ class DictionaryViewModel(
         }
     }
 
+    /** Permanently deletes the deck identified by [deckId] and its cards. */
     fun deleteDeck(deckId: Long) {
         viewModelScope.launch {
             repository.deleteDeck(deckId)
         }
     }
 
+    /** Provides factory construction helpers for [DictionaryViewModel]. */
     companion object {
+        /** Creates a [ViewModelProvider.Factory] for [DictionaryViewModel]. */
         fun factory(
             repository: SyntaraRepository,
             preferences: UserPreferencesStore
         ) = object : ViewModelProvider.Factory {
+            /** Instantiates [DictionaryViewModel] with the configured repository and preferences store. */
             @Suppress("UNCHECKED_CAST")
             override fun <T : ViewModel> create(modelClass: Class<T>): T =
                 DictionaryViewModel(repository, preferences) as T

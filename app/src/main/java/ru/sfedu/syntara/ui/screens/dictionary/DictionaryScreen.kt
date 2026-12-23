@@ -126,6 +126,7 @@ private val AiTopicSuggestions = listOf(
     "Защита диплома"
 )
 
+/** Displays the user's deck library, global word search, remote catalog, AI deck generator, and QR/JSON import-export flows. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DictionaryScreen(

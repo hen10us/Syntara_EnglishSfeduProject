@@ -104,6 +104,7 @@ private fun modeVisuals(mode: TrainingMode): TrainingModeVisuals = when (mode) {
     )
 }
 
+/** Displays a CEFR-filterable list of decks so the user can choose an eligible deck before starting a training mode. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TrainingDeckPickerScreen(

@@ -74,6 +74,9 @@ fun deckIconForKey(key: String): ImageVector = when (key) {
     else -> Icons.Rounded.Style
 }
 
+/**
+ * Renders a rounded tinted badge containing the semantic icon for a vocabulary deck.
+ */
 @Composable
 fun DeckIconBadge(
     iconKey: String,
@@ -151,6 +154,9 @@ fun StatusBadge(
     }
 }
 
+/**
+ * Displays a section title with an optional subtitle and trailing pill action button.
+ */
 @Composable
 fun SectionHeader(
     title: String,
@@ -201,6 +207,9 @@ fun SectionHeader(
     }
 }
 
+/**
+ * Horizontal linear progress bar with smooth animated fill transitions.
+ */
 @Composable
 fun AnimatedLinearProgress(
     progress: Float,
@@ -231,6 +240,9 @@ fun AnimatedLinearProgress(
     }
 }
 
+/**
+ * Circular ring progress indicator with centered title and subtitle labels.
+ */
 @Composable
 fun CircularProgressRing(
     progress: Float,
@@ -284,6 +296,9 @@ fun CircularProgressRing(
     }
 }
 
+/**
+ * Centered placeholder card shown when a list or screen has no content to display.
+ */
 @Composable
 fun EmptyStateCard(
     title: String,
@@ -344,6 +359,9 @@ fun EmptyStateCard(
     }
 }
 
+/**
+ * Color-coded CEFR level badge chip (A1–C2).
+ */
 @Composable
 fun LevelTagChip(
     level: String,
@@ -378,6 +396,9 @@ fun LevelTagChip(
     }
 }
 
+/**
+ * Compact speaker icon button that triggers text-to-speech playback.
+ */
 @Composable
 fun SpeakIconButton(
     onClick: () -> Unit,
@@ -397,6 +418,9 @@ fun SpeakIconButton(
     }
 }
 
+/**
+ * Control bar for normal-speed playback, slow 0.7x playback, and US/UK accent toggling.
+ */
 @Composable
 fun PronunciationBar(
     accent: SpeechAccent,

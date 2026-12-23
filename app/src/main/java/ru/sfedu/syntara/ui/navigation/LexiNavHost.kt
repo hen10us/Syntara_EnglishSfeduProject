@@ -67,6 +67,9 @@ import ru.sfedu.syntara.ui.screens.training.TrainingDeckPickerViewModel
 import ru.sfedu.syntara.ui.screens.training.WordBuilderScreen
 import ru.sfedu.syntara.ui.screens.training.WordBuilderViewModel
 
+/**
+ * Root application scaffold hosting the bottom navigation bar, NavHost graph, and deep-link pack import flow.
+ */
 @Composable
 fun SyntaraScaffold(
     container: AppContainer,

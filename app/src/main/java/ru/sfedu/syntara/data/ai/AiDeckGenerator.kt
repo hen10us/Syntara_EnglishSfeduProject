@@ -5,6 +5,8 @@ import ru.sfedu.syntara.data.content.MiniJson
 import ru.sfedu.syntara.data.content.ParsedContentPack
 import ru.sfedu.syntara.domain.model.AiProvider
 import ru.sfedu.syntara.domain.model.CefrLevel
+import ru.sfedu.syntara.domain.validation.CardValidator
+import ru.sfedu.syntara.domain.validation.ValidationResult
 import java.io.BufferedReader
 import java.io.InputStreamReader
 import java.io.OutputStreamWriter
@@ -12,6 +14,7 @@ import java.net.HttpURLConnection
 import java.net.URI
 import java.net.URLEncoder
 
+/** Input parameters describing a vocabulary deck to generate with AI or open lexical APIs. */
 data class AiDeckRequest(
     val topic: String,
     val level: CefrLevel,
@@ -19,12 +22,14 @@ data class AiDeckRequest(
     val provider: AiProvider = AiProvider.FREE_AUTO
 )
 
+/** Result of a successful deck generation, including parsed pack data, raw JSON, and model attribution. */
 data class AiGeneratedDeckResult(
     val pack: ParsedContentPack,
     val rawPackJson: String,
     val modelUsed: String
 )
 
+/** Candidate English word parsed from a Datamuse API response. */
 data class DatamuseCandidate(
     val word: String,
     val partOfSpeech: String,
@@ -62,6 +67,7 @@ object AiDeckGenerator {
     private val LATIN_WORD_REGEX = Regex("^[a-zA-Z][a-zA-Z\\s\\-]{1,28}$")
     private val THINK_BLOCK_REGEX = Regex("<think>[\\s\\S]*?</think>", RegexOption.IGNORE_CASE)
 
+    /** Builds the structured JSON-only instruction prompt for the requested topic, level, and card count. */
     fun buildPrompt(request: AiDeckRequest): String {
         val count = request.cardCount.coerceIn(5, 20)
         val safeTopic = request.topic.trim().replace("\n", " ")
@@ -104,6 +110,7 @@ object AiDeckGenerator {
         """.trimIndent()
     }
 
+    /** Serializes an OpenAI-compatible chat completions request body as compact JSON. */
     fun buildOpenAiRequestBody(
         model: String,
         prompt: String,
@@ -125,6 +132,7 @@ object AiDeckGenerator {
         return MiniJson.stringify(body, indent = 0)
     }
 
+    /** Extracts the assistant message content from an OpenAI-compatible JSON response, throwing on API errors. */
     fun parseOpenAiResponseText(apiResponseJson: String): String {
         val root = MiniJson.parse(apiResponseJson) as? Map<*, *>
             ?: throw IllegalStateException("Пустой или некорректный ответ от сервера")
@@ -150,6 +158,7 @@ object AiDeckGenerator {
         return content
     }
 
+    /** Strips thinking blocks and markdown fences to isolate the outermost JSON object from raw model output. */
     fun extractJsonFromModelResponse(rawText: String): String {
         var cleaned = rawText.replace(THINK_BLOCK_REGEX, "").trim()
         if (cleaned.contains("```")) {
@@ -170,6 +179,7 @@ object AiDeckGenerator {
         return cleaned.substring(firstBrace, lastBrace + 1)
     }
 
+    /** Parses a Datamuse JSON array into filtered English lexical candidates with parts of speech and definitions. */
     fun parseDatamuseWords(jsonText: String): List<DatamuseCandidate> {
         val root = runCatching { MiniJson.parse(jsonText) as? List<*> }.getOrNull() ?: return emptyList()
         return root.mapNotNull { item ->
@@ -202,6 +212,7 @@ object AiDeckGenerator {
         }
     }
 
+    /** Extracts the first available IPA phonetic transcription and example sentence from a Free Dictionary API payload. */
     fun parseFreeDictionaryEntry(jsonText: String): Pair<String, String?> {
         val root = runCatching { MiniJson.parse(jsonText) as? List<*> }.getOrNull() ?: return "" to null
         val first = root.firstOrNull() as? Map<*, *> ?: return "" to null
@@ -229,6 +240,7 @@ object AiDeckGenerator {
         return ipa to example
     }
 
+    /** Extracts the translated text from a MyMemory API JSON response, or returns `null` on warnings or empty output. */
     fun parseMyMemoryTranslation(jsonText: String): String? {
         val root = runCatching { MiniJson.parse(jsonText) as? Map<*, *> }.getOrNull() ?: return null
         val data = root["responseData"] as? Map<*, *> ?: return null
@@ -239,10 +251,15 @@ object AiDeckGenerator {
         return translated
     }
 
+    /**
+     * Validates the request and generates a vocabulary deck using the selected AI provider
+     * or the key-free fallback pipeline.
+     */
     fun generateDeckPack(request: AiDeckRequest, apiKey: String = ""): AiGeneratedDeckResult {
         val cleanTopic = request.topic.trim()
-        if (cleanTopic.length < 2) {
-            throw IllegalArgumentException("Введите тему колоды (минимум 2 символа)")
+        val topicValidation = CardValidator.validateAiTopic(cleanTopic)
+        if (topicValidation is ValidationResult.Invalid) {
+            throw IllegalArgumentException(topicValidation.messageRu)
         }
         val cleanKey = apiKey.trim()
         if (request.provider.requiresKey && cleanKey.isEmpty()) {

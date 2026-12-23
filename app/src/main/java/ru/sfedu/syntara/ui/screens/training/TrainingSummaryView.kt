@@ -31,6 +31,7 @@ import androidx.compose.ui.unit.dp
 import ru.sfedu.syntara.ui.components.CircularProgressRing
 import ru.sfedu.syntara.ui.theme.LexiTheme
 
+/** Displays the post-session training summary with accuracy ring, correct-answer count, duration, and retry/finish actions. */
 @Composable
 fun TrainingSummaryView(
     title: String,

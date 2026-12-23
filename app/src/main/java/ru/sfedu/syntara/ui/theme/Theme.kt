@@ -72,6 +72,9 @@ private val DarkColorScheme = darkColorScheme(
     onErrorContainer = OnErrorContainerDark
 )
 
+/**
+ * Applies the Syntara Material 3 theme, extended semantic colors, and system bar appearance.
+ */
 @Composable
 fun SyntaraTheme(
     themePreference: ThemePreference = ThemePreference.SYSTEM,
@@ -116,6 +119,9 @@ fun SyntaraTheme(
     }
 }
 
+/**
+ * Theme accessor exposing Syntara-specific tokens such as [extended] semantic colors.
+ */
 object LexiTheme {
     val extended: LexiExtendedColors
         @Composable get() = LocalLexiColors.current

@@ -38,6 +38,7 @@ import ru.sfedu.syntara.ui.components.AnimatedLinearProgress
 import ru.sfedu.syntara.ui.components.EmptyStateCard
 import ru.sfedu.syntara.ui.theme.LexiTheme
 
+/** Displays the two-column English-to-Russian pair-matching exercise with mistake tracking and completion summary. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MatchPairsScreen(

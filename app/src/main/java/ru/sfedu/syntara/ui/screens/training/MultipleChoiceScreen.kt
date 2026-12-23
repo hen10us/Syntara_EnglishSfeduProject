@@ -49,6 +49,7 @@ import ru.sfedu.syntara.ui.components.EmptyStateCard
 import ru.sfedu.syntara.ui.components.LevelTagChip
 import ru.sfedu.syntara.ui.theme.LexiTheme
 
+/** Displays the multiple-choice translation quiz with instant answer feedback, example sentences, and session summary. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MultipleChoiceScreen(

@@ -27,6 +27,9 @@ import ru.sfedu.syntara.domain.engine.SpacedRepetitionEngine
  */
 class WordOfDayWidgetProvider : AppWidgetProvider() {
 
+    /**
+     * Refreshes all active widget instances asynchronously with the current or next due word.
+     */
     override fun onUpdate(
         context: Context,
         appWidgetManager: AppWidgetManager,
@@ -42,6 +45,9 @@ class WordOfDayWidgetProvider : AppWidgetProvider() {
         }
     }
 
+    /**
+     * Processes widget button broadcasts to cycle words or mark the active word as mastered.
+     */
     override fun onReceive(context: Context, intent: Intent) {
         super.onReceive(context, intent)
         val action = intent.action ?: return
@@ -164,6 +170,9 @@ class WordOfDayWidgetProvider : AppWidgetProvider() {
         const val ACTION_NEXT_WORD = "ru.sfedu.syntara.widget.ACTION_NEXT_WORD"
         const val ACTION_MARK_KNOWN = "ru.sfedu.syntara.widget.ACTION_MARK_KNOWN"
 
+        /**
+         * Broadcasts an update request to all active instances of [WordOfDayWidgetProvider].
+         */
         fun requestUpdate(context: Context) {
             runCatching {
                 val manager = AppWidgetManager.getInstance(context)

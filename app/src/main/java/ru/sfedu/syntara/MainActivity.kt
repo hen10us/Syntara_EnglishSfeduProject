@@ -11,10 +11,16 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import ru.sfedu.syntara.ui.navigation.SyntaraScaffold
 import ru.sfedu.syntara.ui.theme.SyntaraTheme
 
+/**
+ * Main entry-point activity hosting the Compose UI, theme state, and deep-link handling.
+ */
 class MainActivity : ComponentActivity() {
 
     private val pendingDeepLinkUri = MutableStateFlow<String?>(null)
 
+    /**
+     * Enables edge-to-edge rendering, captures any incoming deep link, and mounts the Compose root.
+     */
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -39,6 +45,9 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    /**
+     * Handles new intents delivered to an existing activity instance and extracts import deep links.
+     */
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)

@@ -16,12 +16,14 @@ import ru.sfedu.syntara.domain.engine.SpacedRepetitionEngine
 import ru.sfedu.syntara.domain.model.TrainingMode
 import ru.sfedu.syntara.domain.model.WordCard
 
+/** Represents a single selectable word or translation tile linked to a [WordCard] by [cardId]. */
 @Immutable
 data class MatchItem(
     val cardId: Long,
     val text: String
 )
 
+/** Immutable UI state for [MatchPairsScreen], tracking shuffled columns, selections, matched pairs, and mistakes. */
 @Immutable
 data class MatchPairsUiState(
     val isLoading: Boolean = true,
@@ -38,6 +40,7 @@ data class MatchPairsUiState(
     val durationSeconds: Int = 0
 )
 
+/** Manages a pair-matching training round, evaluating tile selections and recording spaced-repetition results. */
 class MatchPairsViewModel(
     private val deckId: Long,
     private val repository: SyntaraRepository
@@ -54,6 +57,7 @@ class MatchPairsViewModel(
         loadSession()
     }
 
+    /** Loads up to six distinct word-translation pairs and shuffles both columns for a new round. */
     fun loadSession() {
         viewModelScope.launch {
             _uiState.value = MatchPairsUiState(isLoading = true)
@@ -65,8 +69,15 @@ class MatchPairsViewModel(
             } else {
                 "Слова на повторение"
             }
+            val seenEnglish = HashSet<String>()
+            val seenRussian = HashSet<String>()
+            val distinctCandidates = repository.getCardsForTraining(deckId).filter { card ->
+                val enKey = card.english.trim().lowercase()
+                val ruKey = card.russian.trim().lowercase()
+                enKey.isNotEmpty() && ruKey.isNotEmpty() && seenEnglish.add(enKey) && seenRussian.add(ruKey)
+            }
             roundCards = SpacedRepetitionEngine.prioritizeForSession(
-                repository.getCardsForTraining(deckId),
+                distinctCandidates,
                 maxCount = 6
             )
 
@@ -80,6 +91,7 @@ class MatchPairsViewModel(
         }
     }
 
+    /** Toggles selection of an English tile in the left column and evaluates a match if a right tile is also selected. */
     fun selectLeft(cardId: Long) {
         val state = _uiState.value
         if (cardId in state.matchedIds || state.mismatchPair != null) return
@@ -88,6 +100,7 @@ class MatchPairsViewModel(
         evaluatePair()
     }
 
+    /** Toggles selection of a Russian tile in the right column and evaluates a match if a left tile is also selected. */
     fun selectRight(cardId: Long) {
         val state = _uiState.value
         if (cardId in state.matchedIds || state.mismatchPair != null) return
@@ -156,8 +169,11 @@ class MatchPairsViewModel(
         }
     }
 
+    /** Provides factory construction helpers for [MatchPairsViewModel]. */
     companion object {
+        /** Creates a [ViewModelProvider.Factory] for [MatchPairsViewModel] scoped to [deckId]. */
         fun factory(deckId: Long, repository: SyntaraRepository) = object : ViewModelProvider.Factory {
+            /** Instantiates [MatchPairsViewModel] with the configured deck ID and repository. */
             @Suppress("UNCHECKED_CAST")
             override fun <T : ViewModel> create(modelClass: Class<T>): T =
                 MatchPairsViewModel(deckId, repository) as T

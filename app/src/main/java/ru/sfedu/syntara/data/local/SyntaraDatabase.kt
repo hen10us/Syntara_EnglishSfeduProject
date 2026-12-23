@@ -19,6 +19,7 @@ import ru.sfedu.syntara.data.local.entity.GrammarBookmarkEntity
 import ru.sfedu.syntara.data.local.entity.TrainingSessionEntity
 import ru.sfedu.syntara.data.local.entity.WordCardEntity
 
+/** Room database storing decks, flashcards, training sessions, daily activity, and grammar data. */
 @Database(
     entities = [
         DeckEntity::class,
@@ -32,17 +33,30 @@ import ru.sfedu.syntara.data.local.entity.WordCardEntity
     exportSchema = true
 )
 abstract class SyntaraDatabase : RoomDatabase() {
+    /** Returns the DAO for vocabulary decks. */
     abstract fun deckDao(): DeckDao
+
+    /** Returns the DAO for word flashcards. */
     abstract fun wordCardDao(): WordCardDao
+
+    /** Returns the DAO for recorded training sessions. */
     abstract fun trainingSessionDao(): TrainingSessionDao
+
+    /** Returns the DAO for daily study activity aggregates. */
     abstract fun dailyActivityDao(): DailyActivityDao
+
+    /** Returns the DAO for bookmarked grammar topics. */
     abstract fun grammarBookmarkDao(): GrammarBookmarkDao
+
+    /** Returns the DAO for imported and asset-backed custom grammar topics. */
     abstract fun customGrammarTopicDao(): CustomGrammarTopicDao
 
+    /** Holds schema migrations and the thread-safe singleton database accessor. */
     companion object {
         private const val DB_NAME = "syntara_app.db"
 
         val MIGRATION_1_2 = object : Migration(1, 2) {
+            /** Adds `cefr_level` to `word_cards` with parent-deck backfill and creates `custom_grammar_topics`. */
             override fun migrate(db: SupportSQLiteDatabase) {
                 db.execSQL("ALTER TABLE word_cards ADD COLUMN cefr_level TEXT NOT NULL DEFAULT 'A1'")
                 db.execSQL("CREATE INDEX IF NOT EXISTS index_word_cards_cefr_level ON word_cards(cefr_level)")
@@ -78,6 +92,7 @@ abstract class SyntaraDatabase : RoomDatabase() {
         @Volatile
         private var INSTANCE: SyntaraDatabase? = null
 
+        /** Returns the singleton [SyntaraDatabase] instance, creating it with migrations if needed. */
         fun getInstance(context: Context): SyntaraDatabase {
             return INSTANCE ?: synchronized(this) {
                 INSTANCE ?: Room.databaseBuilder(

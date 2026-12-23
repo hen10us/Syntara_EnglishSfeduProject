@@ -49,6 +49,9 @@ import ru.sfedu.syntara.ui.components.EmptyStateCard
 import ru.sfedu.syntara.ui.components.LevelTagChip
 import ru.sfedu.syntara.ui.theme.LexiTheme
 
+/**
+ * Offline grammar reference screen with search, category filters, and bookmark filtering.
+ */
 @Composable
 fun GrammarScreen(
     viewModel: GrammarViewModel,
@@ -221,6 +224,9 @@ private fun GrammarTopicCard(
     }
 }
 
+/**
+ * Detailed grammar topic screen displaying explanation, formula, key rules, spoken examples, and common mistakes.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun GrammarDetailScreen(

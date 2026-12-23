@@ -15,6 +15,7 @@ import ru.sfedu.syntara.domain.engine.SpacedRepetitionEngine
 import ru.sfedu.syntara.domain.model.TrainingMode
 import ru.sfedu.syntara.domain.model.WordCard
 
+/** Immutable UI state for [FlashcardsScreen], tracking the active card queue, flip state, counts, and session completion. */
 @Immutable
 data class FlashcardsUiState(
     val isLoading: Boolean = true,
@@ -31,6 +32,7 @@ data class FlashcardsUiState(
     val progress: Float get() = if (cards.isEmpty()) 0f else currentIndex.toFloat() / cards.size.toFloat()
 }
 
+/** Manages a spaced-repetition flashcard training session and records completed results. */
 class FlashcardsViewModel(
     private val deckId: Long,
     private val repository: SyntaraRepository
@@ -46,6 +48,7 @@ class FlashcardsViewModel(
         loadSession()
     }
 
+    /** Loads and prioritizes a fresh batch of flashcards for the configured deck or review queue. */
     fun loadSession() {
         viewModelScope.launch {
             _uiState.value = FlashcardsUiState(isLoading = true)
@@ -68,10 +71,12 @@ class FlashcardsViewModel(
         }
     }
 
+    /** Flips the current flashcard between its front (English) and back (translation/example) faces. */
     fun toggleFlip() {
         _uiState.update { it.copy(isFlipped = !it.isFlipped) }
     }
 
+    /** Records the user's self-assessment for the current card, updates SM-2 progress, and advances or finishes the session. */
     fun submitAnswer(knowsWord: Boolean, markMasteredImmediately: Boolean = false) {
         val state = _uiState.value
         val card = state.currentCard ?: return
@@ -122,8 +127,11 @@ class FlashcardsViewModel(
         }
     }
 
+    /** Provides factory construction helpers for [FlashcardsViewModel]. */
     companion object {
+        /** Creates a [ViewModelProvider.Factory] for [FlashcardsViewModel] scoped to [deckId]. */
         fun factory(deckId: Long, repository: SyntaraRepository) = object : ViewModelProvider.Factory {
+            /** Instantiates [FlashcardsViewModel] with the configured deck ID and repository. */
             @Suppress("UNCHECKED_CAST")
             override fun <T : ViewModel> create(modelClass: Class<T>): T =
                 FlashcardsViewModel(deckId, repository) as T

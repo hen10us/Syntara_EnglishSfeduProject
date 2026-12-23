@@ -43,19 +43,23 @@ class SpeechManager(context: Context) {
                     _isReady.value = true
                     _lastError.value = null
                     tts?.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
+                        /** Marks speech synthesis as active when playback starts. */
                         override fun onStart(utteranceId: String?) {
                             _isSpeaking.value = true
                         }
 
+                        /** Clears the speaking flag when utterance playback completes. */
                         override fun onDone(utteranceId: String?) {
                             _isSpeaking.value = false
                         }
 
+                        /** Clears the speaking flag on legacy TTS playback error callbacks. */
                         @Deprecated("Deprecated in Java")
                         override fun onError(utteranceId: String?) {
                             _isSpeaking.value = false
                         }
 
+                        /** Clears the speaking flag when TTS playback fails with an error code. */
                         override fun onError(utteranceId: String?, errorCode: Int) {
                             _isSpeaking.value = false
                         }
@@ -77,6 +81,7 @@ class SpeechManager(context: Context) {
         }
     }
 
+    /** Speaks [text] using the requested English [accent] and optional [slow] playback rate, queueing until TTS initializes. */
     fun speak(text: String, accent: SpeechAccent = SpeechAccent.US, slow: Boolean = false) {
         val cleaned = text.trim()
         if (cleaned.isEmpty()) return
@@ -109,11 +114,13 @@ class SpeechManager(context: Context) {
         engine.speak(text, TextToSpeech.QUEUE_FLUSH, null, utteranceId)
     }
 
+    /** Immediately stops any active speech playback. */
     fun stop() {
         runCatching { tts?.stop() }
         _isSpeaking.value = false
     }
 
+    /** Releases the underlying TextToSpeech engine and resets manager state. */
     fun shutdown() {
         pendingUtterance = null
         runCatching {

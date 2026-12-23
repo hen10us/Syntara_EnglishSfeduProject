@@ -188,4 +188,17 @@ class AiDeckGeneratorTest {
             apiKey = ""
         )
     }
+
+    @Test(expected = IllegalArgumentException::class)
+    fun `generateDeckPack rejects oversized topic exceeding 100 chars`() {
+        AiDeckGenerator.generateDeckPack(
+            request = AiDeckRequest(
+                topic = "Software ".repeat(20),
+                level = CefrLevel.B2,
+                cardCount = 8,
+                provider = AiProvider.FREE_AUTO
+            ),
+            apiKey = ""
+        )
+    }
 }

@@ -21,6 +21,9 @@ import java.time.format.DateTimeFormatter
 import java.time.format.TextStyle
 import java.util.Locale
 
+/**
+ * Single day data point for the 7-day vocabulary review bar chart.
+ */
 @Immutable
 data class DayBarPoint(
     val dateKey: String,
@@ -29,6 +32,9 @@ data class DayBarPoint(
     val isToday: Boolean
 )
 
+/**
+ * Immutable UI state for the profile statistics and settings screen.
+ */
 @Immutable
 data class ProfileUiState(
     val overview: ProgressOverview = ProgressOverview(),
@@ -42,6 +48,9 @@ data class ProfileUiState(
     val dynamicColor: Boolean = false
 )
 
+/**
+ * ViewModel aggregating learning progress, 7-day activity bars, recent sessions, and user preferences.
+ */
 class ProfileViewModel(
     private val repository: SyntaraRepository,
     private val preferences: UserPreferencesStore
@@ -97,39 +106,49 @@ class ProfileViewModel(
         initialValue = ProfileUiState()
     )
 
+    /** Updates the application theme [preference]. */
     fun setTheme(preference: ThemePreference) {
         preferences.setThemePreference(preference)
     }
 
+    /** Updates the daily vocabulary review target to [words] per day. */
     fun setDailyGoal(words: Int) {
         preferences.setDailyGoalWords(words)
     }
 
+    /** Enables or disables Material You dynamic color theming. */
     fun setDynamicColor(enabled: Boolean) {
         preferences.setDynamicColor(enabled)
     }
 
+    /** Updates the user's CEFR [level] and marks onboarding placement as completed. */
     fun setUserLevel(level: CefrLevel) {
         preferences.setUserLevel(level, markPlacementCompleted = true)
     }
 
+    /** Sets the preferred text-to-speech [accent]. */
     fun setSpeechAccent(accent: SpeechAccent) {
         preferences.setSpeechAccent(accent)
     }
 
+    /** Selects the active AI deck-generation [provider]. */
     fun setAiProvider(provider: AiProvider) {
         preferences.setAiProvider(provider)
     }
 
+    /** Saves or clears the locally stored API [key] for the selected AI provider. */
     fun setAiApiKey(key: String) {
         preferences.setAiApiKey(key)
     }
 
+    /** Factory helpers for constructing [ProfileViewModel]. */
     companion object {
+        /** Creates a [ViewModelProvider.Factory] for [ProfileViewModel]. */
         fun factory(
             repository: SyntaraRepository,
             preferences: UserPreferencesStore
         ) = object : ViewModelProvider.Factory {
+            /** Instantiates [ProfileViewModel] with the supplied dependencies. */
             @Suppress("UNCHECKED_CAST")
             override fun <T : ViewModel> create(modelClass: Class<T>): T =
                 ProfileViewModel(repository, preferences) as T

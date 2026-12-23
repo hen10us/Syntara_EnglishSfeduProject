@@ -14,6 +14,9 @@ import ru.sfedu.syntara.data.local.GrammarCatalog
 import ru.sfedu.syntara.data.repository.SyntaraRepository
 import ru.sfedu.syntara.domain.model.GrammarTopic
 
+/**
+ * Immutable UI state for the grammar catalog and topic detail screens.
+ */
 @Immutable
 data class GrammarUiState(
     val query: String = "",
@@ -24,6 +27,9 @@ data class GrammarUiState(
     val allTopics: List<GrammarTopic> = emptyList()
 )
 
+/**
+ * ViewModel providing filtered grammar topics, dynamic categories, and bookmark toggling.
+ */
 class GrammarViewModel(
     private val repository: SyntaraRepository
 ) : ViewModel() {
@@ -72,26 +78,33 @@ class GrammarViewModel(
         initialValue = GrammarUiState()
     )
 
+    /** Updates the search query used to filter grammar topics. */
     fun onQueryChange(value: String) {
         queryFlow.value = value
     }
 
+    /** Selects a grammar [category] filter, or clears it when `null`. */
     fun onCategorySelect(category: String?) {
         categoryFlow.value = category
     }
 
+    /** Toggles filtering to show only bookmarked grammar topics. */
     fun onToggleBookmarksOnly() {
         bookmarksOnlyFlow.value = !bookmarksOnlyFlow.value
     }
 
+    /** Persists toggling the bookmark status for the topic identified by [topicId]. */
     fun toggleBookmark(topicId: String) {
         viewModelScope.launch {
             repository.toggleGrammarBookmark(topicId)
         }
     }
 
+    /** Factory helpers for constructing [GrammarViewModel]. */
     companion object {
+        /** Creates a [ViewModelProvider.Factory] for [GrammarViewModel]. */
         fun factory(repository: SyntaraRepository) = object : ViewModelProvider.Factory {
+            /** Instantiates [GrammarViewModel] with the supplied [repository]. */
             @Suppress("UNCHECKED_CAST")
             override fun <T : ViewModel> create(modelClass: Class<T>): T = GrammarViewModel(repository) as T
         }

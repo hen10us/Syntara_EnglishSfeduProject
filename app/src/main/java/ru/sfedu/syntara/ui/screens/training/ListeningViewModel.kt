@@ -19,11 +19,13 @@ import ru.sfedu.syntara.domain.model.TrainingMode
 import ru.sfedu.syntara.domain.model.WordCard
 import ru.sfedu.syntara.domain.validation.CardValidator
 
+/** Supported answer interaction modes for the listening training exercise. */
 enum class ListeningSubMode(val labelRu: String) {
     CHOICE("Выбор перевода"),
     DICTATION("Диктант")
 }
 
+/** Represents a single listening question with its target [WordCard] and shuffled translation [options]. */
 @Immutable
 data class ListeningQuestion(
     val card: WordCard,
@@ -31,6 +33,7 @@ data class ListeningQuestion(
     val correctTranslation: String
 )
 
+/** Immutable UI state for [ListeningScreen], tracking audio settings, active sub-mode, question progress, and answer feedback. */
 @Immutable
 data class ListeningUiState(
     val isLoading: Boolean = true,
@@ -51,6 +54,7 @@ data class ListeningUiState(
     val progress: Float get() = if (questions.isEmpty()) 0f else currentIndex.toFloat() / questions.size.toFloat()
 }
 
+/** Orchestrates listening training sessions, TTS playback, answer evaluation, and spaced-repetition updates. */
 class ListeningViewModel(
     private val deckId: Long,
     private val repository: SyntaraRepository,
@@ -71,6 +75,7 @@ class ListeningViewModel(
         loadSession()
     }
 
+    /** Loads a prioritized set of listening questions and speaks the first word automatically. */
     fun loadSession() {
         viewModelScope.launch {
             _uiState.update {
@@ -125,6 +130,7 @@ class ListeningViewModel(
         }
     }
 
+    /** Switches between translation choice and spelling dictation [mode], resetting current answer state. */
     fun setSubMode(mode: ListeningSubMode) {
         if (_uiState.value.subMode == mode) return
         _uiState.update {
@@ -139,17 +145,20 @@ class ListeningViewModel(
         speakCurrentWord(slow = false)
     }
 
+    /** Persists the selected speech [accent] and replays the current word using the new accent. */
     fun setAccent(accent: SpeechAccent) {
         preferences.setSpeechAccent(accent)
         _uiState.update { it.copy(accent = accent) }
         speakCurrentWord(slow = false)
     }
 
+    /** Speaks the current question's English word at normal or reduced ([slow]) playback speed. */
     fun speakCurrentWord(slow: Boolean) {
         val word = _uiState.value.currentQuestion?.card?.english ?: return
         speechManager.speak(word, _uiState.value.accent, slow = slow)
     }
 
+    /** Speaks the current card's English example sentence if one is available. */
     fun speakCurrentExample() {
         val example = _uiState.value.currentQuestion?.card?.exampleEn ?: return
         if (example.isNotBlank()) {
@@ -157,11 +166,13 @@ class ListeningViewModel(
         }
     }
 
+    /** Updates the typed dictation text while the current question has not yet been answered. */
     fun onDictationInputChange(value: String) {
         if (_uiState.value.isAnswered) return
         _uiState.update { it.copy(dictationInput = value) }
     }
 
+    /** Evaluates the selected translation [option] in choice mode and updates card review state. */
     fun selectChoiceOption(option: String) {
         val state = _uiState.value
         if (state.isAnswered) return
@@ -170,6 +181,7 @@ class ListeningViewModel(
         recordAnswer(question.card, isCorrect, selectedOption = option)
     }
 
+    /** Normalizes and checks the user's dictation input against the target English word. */
     fun checkDictation() {
         val state = _uiState.value
         if (state.isAnswered) return
@@ -180,6 +192,7 @@ class ListeningViewModel(
         recordAnswer(question.card, isCorrect, selectedOption = null)
     }
 
+    /** Stops active text-to-speech playback when the ViewModel is cleared. */
     override fun onCleared() {
         super.onCleared()
         speechManager.stop()
@@ -201,6 +214,7 @@ class ListeningViewModel(
         }
     }
 
+    /** Advances to the next listening question or completes and records the finished session. */
     fun nextQuestion() {
         val state = _uiState.value
         if (!state.isAnswered) return
@@ -243,13 +257,16 @@ class ListeningViewModel(
         }
     }
 
+    /** Provides factory construction helpers for [ListeningViewModel]. */
     companion object {
+        /** Creates a [ViewModelProvider.Factory] for [ListeningViewModel] scoped to [deckId]. */
         fun factory(
             deckId: Long,
             repository: SyntaraRepository,
             preferences: UserPreferencesStore,
             speechManager: SpeechManager
         ) = object : ViewModelProvider.Factory {
+            /** Instantiates [ListeningViewModel] with the configured deck ID, repository, preferences, and speech manager. */
             @Suppress("UNCHECKED_CAST")
             override fun <T : ViewModel> create(modelClass: Class<T>): T =
                 ListeningViewModel(deckId, repository, preferences, speechManager) as T

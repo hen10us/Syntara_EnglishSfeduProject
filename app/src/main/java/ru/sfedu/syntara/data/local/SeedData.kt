@@ -3,6 +3,7 @@ package ru.sfedu.syntara.data.local
 import ru.sfedu.syntara.data.local.entity.DeckEntity
 import ru.sfedu.syntara.data.local.entity.WordCardEntity
 
+/** Pairing of a deck entity with its initial list of word cards for seeding or pack import. */
 data class SeedDeckBundle(
     val deck: DeckEntity,
     val cards: List<WordCardEntity>
@@ -13,6 +14,7 @@ data class SeedDeckBundle(
  */
 object SeedData {
 
+    /** Builds the default offline vocabulary deck bundles stamped with [now] creation offsets. */
     fun buildInitialDecks(now: Long = System.currentTimeMillis()): List<SeedDeckBundle> = listOf(
         SeedDeckBundle(
             deck = DeckEntity(

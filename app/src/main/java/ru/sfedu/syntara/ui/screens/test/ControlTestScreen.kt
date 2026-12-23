@@ -63,6 +63,9 @@ import ru.sfedu.syntara.ui.components.EmptyStateCard
 import ru.sfedu.syntara.ui.components.LevelTagChip
 import ru.sfedu.syntara.ui.theme.LexiTheme
 
+/**
+ * Control test screen supporting scope selection, mixed choice/typed questions, and graded result review.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ControlTestScreen(

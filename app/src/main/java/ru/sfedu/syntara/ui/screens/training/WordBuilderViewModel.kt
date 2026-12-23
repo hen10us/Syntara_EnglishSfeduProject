@@ -17,12 +17,14 @@ import ru.sfedu.syntara.domain.model.CefrLevel
 import ru.sfedu.syntara.domain.model.TrainingMode
 import ru.sfedu.syntara.domain.model.WordCard
 
+/** Difficulty presets controlling scaffolding and decoy letters in [WordBuilderScreen]. */
 enum class WordBuilderDifficulty(val titleRu: String, val hintRu: String) {
     EASY("Лёгкий", "1-я буква открыта"),
     NORMAL("Стандарт", "Точный набор букв"),
     HARD("Сложный", "+ лишние буквы")
 }
 
+/** Represents an individual selectable letter tile and whether it is currently placed in the word. */
 @Immutable
 data class LetterTile(
     val id: Int,
@@ -30,6 +32,7 @@ data class LetterTile(
     val isUsed: Boolean = false
 )
 
+/** Immutable UI state for [WordBuilderScreen], tracking CEFR/difficulty settings, letter tiles, assembled input, and results. */
 @Immutable
 data class WordBuilderUiState(
     val isLoading: Boolean = true,
@@ -55,6 +58,7 @@ data class WordBuilderUiState(
     val progress: Float get() = if (cards.isEmpty()) 0f else currentIndex.toFloat() / cards.size.toFloat()
 }
 
+/** Manages adaptive word-building sessions, tile placement, hint assistance, answer checking, and session persistence. */
 class WordBuilderViewModel(
     private val deckId: Long,
     private val repository: SyntaraRepository,
@@ -84,16 +88,19 @@ class WordBuilderViewModel(
         loadSession()
     }
 
+    /** Updates the optional CEFR [level] filter and reloads the word-building session. */
     fun selectLevelFilter(level: CefrLevel?) {
         _uiState.update { it.copy(selectedLevelFilter = level) }
         loadSession()
     }
 
+    /** Switches the word-building [difficulty] preset and reloads the session. */
     fun selectDifficulty(difficulty: WordBuilderDifficulty) {
         _uiState.update { it.copy(difficulty = difficulty) }
         loadSession()
     }
 
+    /** Loads eligible words matching the active deck, CEFR filter, and difficulty, then prepares the first puzzle. */
     fun loadSession() {
         viewModelScope.launch {
             val currentFilter = _uiState.value.selectedLevelFilter
@@ -162,6 +169,7 @@ class WordBuilderViewModel(
         }
     }
 
+    /** Places the unused letter tile with [tileId] into the next slot and auto-checks the answer when full. */
     fun tapTile(tileId: Int) {
         val state = _uiState.value
         if (state.isChecked) return
@@ -180,6 +188,7 @@ class WordBuilderViewModel(
         }
     }
 
+    /** Removes the most recently placed letter tile and returns it to the available pool. */
     fun removeLastLetter() {
         val state = _uiState.value
         if (state.isChecked || state.selectedTileIds.isEmpty()) return
@@ -192,6 +201,7 @@ class WordBuilderViewModel(
         }
     }
 
+    /** Clears all currently placed letter tiles for the active word. */
     fun clearSelection() {
         val state = _uiState.value
         if (state.isChecked) return
@@ -203,6 +213,7 @@ class WordBuilderViewModel(
         }
     }
 
+    /** Fills the next expected letter (resetting first if the current prefix is wrong) and marks the word as hint-assisted. */
     fun useHint() {
         val state = _uiState.value
         if (state.isChecked) return
@@ -226,6 +237,7 @@ class WordBuilderViewModel(
         tapTile(matchingTile.id)
     }
 
+    /** Compares the assembled letters against the target word, records the SM-2 review, and updates check state. */
     fun checkAnswer() {
         val state = _uiState.value
         if (state.isChecked) return
@@ -248,6 +260,7 @@ class WordBuilderViewModel(
         }
     }
 
+    /** Advances to the next word puzzle or completes and persists the finished training session. */
     fun nextWord() {
         val state = _uiState.value
         if (!state.isChecked) return
@@ -339,12 +352,15 @@ class WordBuilderViewModel(
     private fun extractLetters(word: String): String =
         word.lowercase().filter { it in 'a'..'z' }
 
+    /** Provides factory construction helpers for [WordBuilderViewModel]. */
     companion object {
+        /** Creates a [ViewModelProvider.Factory] for [WordBuilderViewModel] scoped to [deckId]. */
         fun factory(
             deckId: Long,
             repository: SyntaraRepository,
             preferences: UserPreferencesStore
         ) = object : ViewModelProvider.Factory {
+            /** Instantiates [WordBuilderViewModel] with the configured deck ID, repository, and preferences store. */
             @Suppress("UNCHECKED_CAST")
             override fun <T : ViewModel> create(modelClass: Class<T>): T =
                 WordBuilderViewModel(deckId, repository, preferences) as T

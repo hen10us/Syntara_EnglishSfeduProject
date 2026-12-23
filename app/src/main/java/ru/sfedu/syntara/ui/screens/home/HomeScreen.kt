@@ -63,6 +63,9 @@ import ru.sfedu.syntara.ui.components.SectionHeader
 import ru.sfedu.syntara.ui.theme.LexiTheme
 import java.time.LocalTime
 
+/**
+ * Main dashboard screen showing daily review progress, streak, training modes, control test banner, and deck previews.
+ */
 @Composable
 fun HomeScreen(
     viewModel: HomeViewModel,

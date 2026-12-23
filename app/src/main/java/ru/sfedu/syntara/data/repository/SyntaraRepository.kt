@@ -38,6 +38,7 @@ import ru.sfedu.syntara.domain.model.WordCard
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 
+/** Single source of truth coordinating Room persistence, user preferences, content pack imports, and study analytics. */
 class SyntaraRepository(
     private val database: SyntaraDatabase,
     private val preferences: UserPreferencesStore,
@@ -55,6 +56,7 @@ class SyntaraRepository(
     @Volatile
     private var seeded = false
 
+    /** Idempotently seeds or upgrades built-in vocabulary decks and grammar topics from bundled assets or fallback data. */
     suspend fun ensureSeeded() {
         if (seeded) return
         seedMutex.withLock {
@@ -139,6 +141,7 @@ class SyntaraRepository(
         return decksAddedOrUpdated to cardsInserted
     }
 
+    /** Merges a validated [ParsedContentPack] into local storage in a single transaction and returns import counts. */
     suspend fun importParsedPack(parsed: ParsedContentPack): ImportSummary {
         ensureSeeded()
         if (parsed.decks.isEmpty() && parsed.grammarTopics.isEmpty()) {
@@ -163,11 +166,13 @@ class SyntaraRepository(
         )
     }
 
+    /** Parses raw [jsonText] as a user content pack and imports its decks and grammar topics. */
     suspend fun importPackFromJson(jsonText: String): ImportSummary {
         val parsed = ContentPackManager.parsePack(jsonText, markDecksBuiltIn = false)
         return importParsedPack(parsed)
     }
 
+    /** Downloads a content pack over HTTPS from [url] and imports it into local storage. */
     suspend fun downloadAndImportPackFromUrl(url: String): ImportSummary {
         val json = withContext(Dispatchers.IO) {
             ContentPackManager.downloadJsonOverHttps(url)
@@ -193,6 +198,7 @@ class SyntaraRepository(
         }
     }
 
+    /** Downloads a remote catalog [item], imports its content, and records its installed version in preferences. */
     suspend fun downloadAndInstallRemotePack(item: RemotePackItem): ImportSummary {
         val json = withContext(Dispatchers.IO) {
             RemoteCatalogManager.downloadPackJson(item)
@@ -202,6 +208,7 @@ class SyntaraRepository(
         return summary
     }
 
+    /** Exports the deck identified by [deckId] and its cards as a `(filename, jsonContent)` pair. */
     suspend fun exportDeckToJson(deckId: Long): Pair<String, String> {
         val deck = deckDao.getDeckById(deckId)?.toDomain()
             ?: throw IllegalArgumentException("Колода не найдена")
@@ -214,6 +221,7 @@ class SyntaraRepository(
         return "${safeName}.json" to ContentPackManager.exportDeckToJson(deck, cards)
     }
 
+    /** Observes built-in and custom grammar topics merged by ID with current bookmark flags applied. */
     fun observeAllGrammarTopics(): Flow<List<GrammarTopic>> =
         combine(
             customGrammarDao.observeCustomTopics(),
@@ -230,6 +238,7 @@ class SyntaraRepository(
             mergedById.values.toList()
         }
 
+    /** Observes all decks enriched with card status counts and due-for-review totals. */
     fun observeDecksWithStats(): Flow<List<DeckWithStats>> =
         combine(
             deckDao.observeAllDecks(),
@@ -250,24 +259,31 @@ class SyntaraRepository(
             }
         }
 
+    /** Observes a single deck by [deckId], emitting `null` if not found. */
     fun observeDeck(deckId: Long): Flow<Deck?> =
         deckDao.observeDeckById(deckId).map { it?.toDomain() }
 
+    /** Observes all word cards belonging to [deckId]. */
     fun observeCardsByDeck(deckId: Long): Flow<List<WordCard>> =
         wordCardDao.observeCardsByDeck(deckId).map { list -> list.map { it.toDomain() } }
 
+    /** Observes all word cards across every deck. */
     fun observeAllCards(): Flow<List<WordCard>> =
         wordCardDao.observeAllCards().map { list -> list.map { it.toDomain() } }
 
+    /** Observes up to [limit] most recent training sessions. */
     fun observeRecentSessions(limit: Int = 20): Flow<List<TrainingSession>> =
         sessionDao.observeRecentSessions(limit).map { list -> list.map { it.toDomain() } }
 
+    /** Observes all recorded daily activity summaries. */
     fun observeDailyActivity(): Flow<List<DailyActivity>> =
         activityDao.observeAllActivity().map { list -> list.map { it.toDomain() } }
 
+    /** Observes the set of bookmarked grammar topic IDs. */
     fun observeBookmarkedGrammarIds(): Flow<Set<String>> =
         bookmarkDao.observeBookmarkedTopicIds().map { it.toSet() }
 
+    /** Observes aggregated learning statistics, streaks, accuracy, and daily goal progress. */
     fun observeProgressOverview(): Flow<ProgressOverview> =
         combine(
             wordCardDao.observeAllCards(),
@@ -302,8 +318,10 @@ class SyntaraRepository(
             )
         }
 
+    /** Fetches a single deck by [deckId], or returns `null` if absent. */
     suspend fun getDeckById(deckId: Long): Deck? = deckDao.getDeckById(deckId)?.toDomain()
 
+    /** Returns cards for a training session: cards of [deckId], or due/all cards when [deckId] is non-positive. */
     suspend fun getCardsForTraining(deckId: Long): List<WordCard> {
         ensureSeeded()
         val entities = if (deckId <= 0L) {
@@ -315,11 +333,25 @@ class SyntaraRepository(
         return entities.map { it.toDomain() }
     }
 
+    /** Ensures initial seeding and returns a one-shot snapshot of all word cards. */
     suspend fun getAllCardsSnapshot(): List<WordCard> {
         ensureSeeded()
         return wordCardDao.getAllCards().map { it.toDomain() }
     }
 
+    /** Ensures initial seeding and returns a one-shot snapshot of all decks. */
+    suspend fun getAllDecksSnapshot(): List<Deck> {
+        ensureSeeded()
+        return deckDao.getAllDecks().map { it.toDomain() }
+    }
+
+    /** Ensures initial seeding and returns a one-shot snapshot of all cards in [deckId]. */
+    suspend fun getCardsByDeckSnapshot(deckId: Long): List<WordCard> {
+        ensureSeeded()
+        return wordCardDao.getCardsByDeck(deckId).map { it.toDomain() }
+    }
+
+    /** Creates a new user-owned deck and returns its generated ID. */
     suspend fun createDeck(
         title: String,
         description: String,
@@ -337,6 +369,7 @@ class SyntaraRepository(
         )
     )
 
+    /** Updates metadata of an existing [deck] with trimmed text fields. */
     suspend fun updateDeck(deck: Deck) {
         deckDao.updateDeck(
             deck.copy(
@@ -346,11 +379,15 @@ class SyntaraRepository(
         )
     }
 
+    /** Deletes a non-built-in deck by [deckId] and notifies observers of data changes. */
     suspend fun deleteDeck(deckId: Long) {
+        val existing = deckDao.getDeckById(deckId) ?: return
+        if (existing.isBuiltIn) return
         deckDao.deleteDeckById(deckId)
         onDataChanged()
     }
 
+    /** Inserts or updates a sanitized [card], notifies observers, and returns its ID. */
     suspend fun upsertCard(card: WordCard): Long {
         val cleaned = card.copy(
             english = card.english.trim(),
@@ -370,15 +407,18 @@ class SyntaraRepository(
         return id
     }
 
+    /** Deletes a word card by [cardId] and notifies observers of data changes. */
     suspend fun deleteCard(cardId: Long) {
         wordCardDao.deleteCardById(cardId)
         onDataChanged()
     }
 
+    /** Persists updated spaced-repetition progress for a single [updatedCard]. */
     suspend fun updateCardProgress(updatedCard: WordCard) {
         wordCardDao.updateCard(updatedCard.toEntity())
     }
 
+    /** Atomically saves updated cards, inserts the completed training session, and increments today's activity counters. */
     suspend fun recordCompletedSession(
         deckId: Long?,
         deckTitle: String,
@@ -425,6 +465,7 @@ class SyntaraRepository(
         onDataChanged()
     }
 
+    /** Toggles the bookmark state for the grammar topic with [topicId]. */
     suspend fun toggleGrammarBookmark(topicId: String) {
         if (bookmarkDao.isBookmarked(topicId)) {
             bookmarkDao.removeBookmark(topicId)
@@ -433,6 +474,7 @@ class SyntaraRepository(
         }
     }
 
+    /** Bundled content pack constants and date/streak calculation helpers. */
     companion object {
         const val CURRENT_ASSET_PACK_VERSION = 3
         private const val ASSET_VOCAB_PATH = "content/vocabulary_packs.json"
@@ -440,6 +482,7 @@ class SyntaraRepository(
         private const val ASSET_CATALOG_MANIFEST_PATH = "content/catalog_manifest.json"
         private val DATE_FORMAT = DateTimeFormatter.ISO_LOCAL_DATE
 
+        /** Formats [today] as an ISO-8601 `YYYY-MM-DD` date key for daily activity records. */
         fun todayDateKey(today: LocalDate = LocalDate.now()): String = today.format(DATE_FORMAT)
 
         /**

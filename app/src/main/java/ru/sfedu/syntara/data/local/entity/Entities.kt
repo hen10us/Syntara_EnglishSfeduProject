@@ -14,6 +14,7 @@ import ru.sfedu.syntara.domain.model.TrainingMode
 import ru.sfedu.syntara.domain.model.TrainingSession
 import ru.sfedu.syntara.domain.model.WordCard
 
+/** Room entity representing a vocabulary deck in the `decks` table. */
 @Entity(tableName = "decks")
 data class DeckEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0L,
@@ -26,6 +27,7 @@ data class DeckEntity(
     @ColumnInfo(name = "created_at") val createdAt: Long = System.currentTimeMillis()
 )
 
+/** Room entity representing a vocabulary flashcard and its spaced-repetition state. */
 @Entity(
     tableName = "word_cards",
     foreignKeys = [
@@ -63,6 +65,7 @@ data class WordCardEntity(
     @ColumnInfo(name = "created_at") val createdAt: Long = System.currentTimeMillis()
 )
 
+/** Room entity recording the outcome and duration of a completed training session. */
 @Entity(
     tableName = "training_sessions",
     foreignKeys = [
@@ -89,6 +92,7 @@ data class TrainingSessionEntity(
     @ColumnInfo(name = "completed_at") val completedAt: Long = System.currentTimeMillis()
 )
 
+/** Room entity aggregating study metrics for a single calendar day (`YYYY-MM-DD`). */
 @Entity(tableName = "daily_activity")
 data class DailyActivityEntity(
     @PrimaryKey
@@ -99,6 +103,7 @@ data class DailyActivityEntity(
     @ColumnInfo(name = "total_answers") val totalAnswers: Int = 0
 )
 
+/** Room entity marking a grammar topic ID as bookmarked by the learner. */
 @Entity(tableName = "grammar_bookmarks")
 data class GrammarBookmarkEntity(
     @PrimaryKey
@@ -106,6 +111,7 @@ data class GrammarBookmarkEntity(
     @ColumnInfo(name = "bookmarked_at") val bookmarkedAt: Long = System.currentTimeMillis()
 )
 
+/** Room entity persisting an imported or asset-loaded grammar topic with serialized rules and examples. */
 @Entity(tableName = "custom_grammar_topics")
 data class CustomGrammarTopicEntity(
     @PrimaryKey
@@ -122,6 +128,7 @@ data class CustomGrammarTopicEntity(
 )
 
 // Mappers
+/** Maps this [DeckEntity] to the domain [Deck] model. */
 fun DeckEntity.toDomain() = Deck(
     id = id,
     title = title,
@@ -133,6 +140,7 @@ fun DeckEntity.toDomain() = Deck(
     createdAt = createdAt
 )
 
+/** Maps this domain [Deck] to a Room [DeckEntity]. */
 fun Deck.toEntity() = DeckEntity(
     id = id,
     title = title,
@@ -144,6 +152,7 @@ fun Deck.toEntity() = DeckEntity(
     createdAt = createdAt
 )
 
+/** Maps this [WordCardEntity] to the domain [WordCard] model. */
 fun WordCardEntity.toDomain() = WordCard(
     id = id,
     deckId = deckId,
@@ -164,6 +173,7 @@ fun WordCardEntity.toDomain() = WordCard(
     createdAt = createdAt
 )
 
+/** Maps this domain [WordCard] to a Room [WordCardEntity]. */
 fun WordCard.toEntity() = WordCardEntity(
     id = id,
     deckId = deckId,
@@ -184,6 +194,7 @@ fun WordCard.toEntity() = WordCardEntity(
     createdAt = createdAt
 )
 
+/** Maps this [TrainingSessionEntity] to the domain [TrainingSession] model. */
 fun TrainingSessionEntity.toDomain() = TrainingSession(
     id = id,
     deckId = deckId,
@@ -195,6 +206,7 @@ fun TrainingSessionEntity.toDomain() = TrainingSession(
     completedAt = completedAt
 )
 
+/** Maps this domain [TrainingSession] to a Room [TrainingSessionEntity]. */
 fun TrainingSession.toEntity() = TrainingSessionEntity(
     id = id,
     deckId = deckId,
@@ -206,6 +218,7 @@ fun TrainingSession.toEntity() = TrainingSessionEntity(
     completedAt = completedAt
 )
 
+/** Maps this [DailyActivityEntity] to the domain [DailyActivity] model. */
 fun DailyActivityEntity.toDomain() = DailyActivity(
     dateKey = dateKey,
     wordsReviewed = wordsReviewed,
@@ -217,6 +230,7 @@ fun DailyActivityEntity.toDomain() = DailyActivity(
 private const val RULE_SEP = "\n|||\n"
 private const val EXAMPLE_PAIR_SEP = " => "
 
+/** Maps this domain [GrammarTopic] to a Room [CustomGrammarTopicEntity] with joined rules and examples. */
 fun GrammarTopic.toCustomEntity() = CustomGrammarTopicEntity(
     id = id,
     category = category,
@@ -230,6 +244,7 @@ fun GrammarTopic.toCustomEntity() = CustomGrammarTopicEntity(
     commonMistake = commonMistake
 )
 
+/** Maps this [CustomGrammarTopicEntity] to a domain [GrammarTopic] with the supplied [isBookmarked] flag. */
 fun CustomGrammarTopicEntity.toDomain(isBookmarked: Boolean = false) = GrammarTopic(
     id = id,
     category = category,

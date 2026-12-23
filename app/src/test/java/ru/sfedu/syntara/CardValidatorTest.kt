@@ -95,4 +95,28 @@ class CardValidatorTest {
         val yesterdayAnchored = setOf("2026-12-17", "2026-12-18", "2026-12-19")
         assertEquals(3 to 3, SyntaraRepository.calculateStreaks(yesterdayAnchored, today))
     }
+
+    @Test
+    fun `validateDeck rejects punctuation-only titles`() {
+        assertTrue(CardValidator.validateDeck("---", "desc") is ValidationResult.Invalid)
+        assertTrue(CardValidator.validateDeck("...", "") is ValidationResult.Invalid)
+        assertTrue(CardValidator.validateDeck("A1", "") is ValidationResult.Valid)
+    }
+
+    @Test
+    fun `validateCard rejects cyrillic in english and symbol-only russian translation`() {
+        assertTrue(CardValidator.validateCard(english = "привет a", russian = "слово") is ValidationResult.Invalid)
+        assertTrue(CardValidator.validateCard(english = "word", russian = "12345") is ValidationResult.Invalid)
+        assertTrue(CardValidator.validateCard(english = "word", russian = "????") is ValidationResult.Invalid)
+    }
+
+    @Test
+    fun `validateAiTopic enforces min max bounds and letter presence`() {
+        assertTrue(CardValidator.validateAiTopic("a") is ValidationResult.Invalid)
+        assertTrue(CardValidator.validateAiTopic("IT") is ValidationResult.Valid)
+        assertTrue(CardValidator.validateAiTopic("a".repeat(100)) is ValidationResult.Valid)
+        assertTrue(CardValidator.validateAiTopic("a".repeat(101)) is ValidationResult.Invalid)
+        assertTrue(CardValidator.validateAiTopic("12345!!!") is ValidationResult.Invalid)
+        assertTrue(CardValidator.validateAiTopic("Space\nInjection") is ValidationResult.Invalid)
+    }
 }

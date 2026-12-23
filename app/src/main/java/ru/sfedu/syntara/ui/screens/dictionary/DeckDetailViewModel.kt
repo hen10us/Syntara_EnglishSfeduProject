@@ -17,6 +17,7 @@ import ru.sfedu.syntara.domain.model.WordCard
 import ru.sfedu.syntara.domain.validation.CardValidator
 import ru.sfedu.syntara.domain.validation.ValidationResult
 
+/** Immutable UI state for [DeckDetailScreen], holding deck metadata, card counts, filters, and validation errors. */
 @Immutable
 data class DeckDetailUiState(
     val deck: Deck? = null,
@@ -31,6 +32,7 @@ data class DeckDetailUiState(
     val validationError: String? = null
 )
 
+/** Manages deck details, card filtering, CRUD operations, and JSON export for a single deck. */
 class DeckDetailViewModel(
     private val deckId: Long,
     private val repository: SyntaraRepository
@@ -73,18 +75,22 @@ class DeckDetailViewModel(
         initialValue = DeckDetailUiState()
     )
 
+    /** Updates the in-deck search query used to filter visible cards. */
     fun onQueryChange(value: String) {
         queryFlow.value = value
     }
 
+    /** Updates the optional [LearningStatus] filter applied to the deck's card list. */
     fun onStatusFilterChange(status: LearningStatus?) {
         statusFlow.value = status
     }
 
+    /** Clears any active card form validation error message. */
     fun clearError() {
         errorFlow.value = null
     }
 
+    /** Validates and inserts or updates a word card in the current deck, invoking [onSaved] on success. */
     fun saveCard(
         existing: WordCard?,
         english: String,
@@ -105,6 +111,14 @@ class DeckDetailViewModel(
         }
 
         viewModelScope.launch {
+            val normalizedEn = english.trim().lowercase()
+            val duplicate = repository.getCardsByDeckSnapshot(deckId).any { item ->
+                item.id != existing?.id && item.english.trim().lowercase() == normalizedEn
+            }
+            if (duplicate) {
+                errorFlow.value = "Такое слово уже есть в этой колоде"
+                return@launch
+            }
             val card = (existing ?: WordCard(
                 deckId = deckId,
                 english = "",
@@ -129,12 +143,14 @@ class DeckDetailViewModel(
         }
     }
 
+    /** Permanently deletes the card with the given [cardId] from the repository. */
     fun deleteCard(cardId: Long) {
         viewModelScope.launch {
             repository.deleteCard(cardId)
         }
     }
 
+    /** Exports the current deck to JSON and delivers the file name and payload to [onReady], or an error to [onError]. */
     fun exportDeckJson(onReady: (fileName: String, json: String) -> Unit, onError: (String) -> Unit) {
         viewModelScope.launch {
             runCatching { repository.exportDeckToJson(deckId) }
@@ -143,8 +159,11 @@ class DeckDetailViewModel(
         }
     }
 
+    /** Provides factory construction helpers for [DeckDetailViewModel]. */
     companion object {
+        /** Creates a [ViewModelProvider.Factory] for [DeckDetailViewModel] scoped to [deckId]. */
         fun factory(deckId: Long, repository: SyntaraRepository) = object : ViewModelProvider.Factory {
+            /** Instantiates [DeckDetailViewModel] with the configured deck ID and repository. */
             @Suppress("UNCHECKED_CAST")
             override fun <T : ViewModel> create(modelClass: Class<T>): T =
                 DeckDetailViewModel(deckId, repository) as T

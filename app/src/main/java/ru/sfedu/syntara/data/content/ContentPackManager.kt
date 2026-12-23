@@ -15,12 +15,14 @@ import java.io.InputStreamReader
 import java.net.HttpURLConnection
 import java.net.URI
 
+/** Validated decks and grammar topics extracted from a Syntara JSON content pack. */
 data class ParsedContentPack(
     val packVersion: Int,
     val decks: List<SeedDeckBundle>,
     val grammarTopics: List<GrammarTopic>
 )
 
+/** Counts of decks, word cards, and grammar topics imported from a content pack. */
 data class ImportSummary(
     val decksImported: Int,
     val cardsImported: Int,
@@ -36,6 +38,7 @@ object ContentPackManager {
     private const val CONNECT_TIMEOUT_MS = 10_000
     private const val READ_TIMEOUT_MS = 12_000
 
+    /** Parses and validates a Syntara JSON content pack into deck bundles and grammar topics. */
     fun parsePack(jsonText: String, markDecksBuiltIn: Boolean = false): ParsedContentPack {
         require(jsonText.isNotBlank()) { "Пустой JSON-файл пакета" }
         require(jsonText.length <= MAX_PACK_BYTES) { "Размер пакета превышает допустимый лимит (2 МБ)" }
@@ -143,6 +146,7 @@ object ContentPackManager {
         )
     }
 
+    /** Serializes a single [deck] and its [cards] into a version-2 Syntara JSON content pack. */
     fun exportDeckToJson(deck: Deck, cards: List<WordCard>): String {
         val deckMap = linkedMapOf<String, Any?>(
             "title" to deck.title,

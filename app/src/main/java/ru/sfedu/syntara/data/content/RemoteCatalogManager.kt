@@ -2,6 +2,7 @@ package ru.sfedu.syntara.data.content
 
 import androidx.compose.runtime.Immutable
 
+/** Metadata describing a downloadable vocabulary or grammar pack in the remote content catalog. */
 @Immutable
 data class RemotePackItem(
     val id: String,
@@ -17,6 +18,7 @@ data class RemotePackItem(
     val downloadUrl: String
 )
 
+/** Parsed remote content catalog manifest listing available downloadable packs. */
 @Immutable
 data class RemoteCatalog(
     val catalogVersion: Int,
@@ -35,6 +37,7 @@ object RemoteCatalogManager {
     const val FALLBACK_BRANCH_BASE_URL =
         "https://raw.githubusercontent.com/hen10us/Syntara_EnglishSfeduProject/week-10/cloud-hub-audio-ai-qr-widget/content-hub/"
 
+    /** Parses raw `manifest.json` text into a [RemoteCatalog] with validated pack entries. */
     fun parseManifest(jsonText: String): RemoteCatalog {
         require(jsonText.isNotBlank()) { "Пустой manifest облачного каталога" }
         val root = MiniJson.parse(jsonText) as? Map<*, *>
@@ -73,6 +76,7 @@ object RemoteCatalogManager {
         )
     }
 
+    /** Downloads and parses the remote catalog manifest over HTTPS with fallback branch support on HTTP 404. */
     fun fetchManifest(): RemoteCatalog {
         val json = try {
             ContentPackManager.downloadJsonOverHttps(PRIMARY_MANIFEST_URL)
@@ -86,6 +90,7 @@ object RemoteCatalogManager {
         return parseManifest(json)
     }
 
+    /** Downloads raw JSON for a [RemotePackItem] over HTTPS, falling back to the secondary branch on HTTP 404. */
     fun downloadPackJson(item: RemotePackItem): String {
         return try {
             ContentPackManager.downloadJsonOverHttps(item.downloadUrl)

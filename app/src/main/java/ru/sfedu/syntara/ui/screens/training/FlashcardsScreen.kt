@@ -73,6 +73,7 @@ import ru.sfedu.syntara.ui.components.StatusBadge
 import ru.sfedu.syntara.ui.theme.LexiTheme
 import kotlin.math.roundToInt
 
+/** Displays the 3D flip flashcard training session with pronunciation controls, swipe/button self-assessment, and completion summary. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun FlashcardsScreen(

@@ -60,6 +60,7 @@ import ru.sfedu.syntara.ui.components.EmptyStateCard
 import ru.sfedu.syntara.ui.components.LevelTagChip
 import ru.sfedu.syntara.ui.theme.LexiTheme
 
+/** Displays the listening comprehension training screen with US/UK TTS playback, choice and dictation sub-modes, and session summary. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ListeningScreen(

@@ -17,6 +17,9 @@ import ru.sfedu.syntara.domain.engine.TestEvaluationSummary
 import ru.sfedu.syntara.domain.model.DeckWithStats
 import ru.sfedu.syntara.domain.model.TrainingMode
 
+/**
+ * Immutable UI state for the control test setup, question flow, and evaluation report.
+ */
 @Immutable
 data class ControlTestUiState(
     val isLoading: Boolean = true,
@@ -35,6 +38,9 @@ data class ControlTestUiState(
     val progress: Float get() = if (questions.isEmpty()) 0f else currentIndex.toFloat() / questions.size.toFloat()
 }
 
+/**
+ * ViewModel orchestrating control test scope selection, question generation, grading, and session persistence.
+ */
 class ControlTestViewModel(
     private val initialDeckId: Long,
     private val repository: SyntaraRepository
@@ -67,10 +73,12 @@ class ControlTestViewModel(
         }
     }
 
+    /** Selects the target deck scope (`-1L` for all due words) prior to starting the test. */
     fun selectScope(deckId: Long) {
         _uiState.update { it.copy(selectedDeckId = deckId) }
     }
 
+    /** Generates questions and begins a new control test session for [deckId]. */
     fun startTest(deckId: Long = _uiState.value.selectedDeckId) {
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true, showSetupPicker = false, summary = null) }
@@ -104,16 +112,19 @@ class ControlTestViewModel(
         }
     }
 
+    /** Updates the typed English answer draft for the active written question. */
     fun onTypedInputChange(value: String) {
         _uiState.update { it.copy(currentTypedInput = value) }
     }
 
+    /** Submits a multiple-choice [option] for the current question. */
     fun submitChoice(option: String) {
         val state = _uiState.value
         val question = state.currentQuestion ?: return
         recordAndAdvance(question.id, option)
     }
 
+    /** Submits the current typed text input for the active written question. */
     fun submitTypedAnswer() {
         val state = _uiState.value
         val question = state.currentQuestion ?: return
@@ -162,8 +173,11 @@ class ControlTestViewModel(
         }
     }
 
+    /** Factory helpers for constructing [ControlTestViewModel]. */
     companion object {
+        /** Creates a [ViewModelProvider.Factory] for [ControlTestViewModel]. */
         fun factory(deckId: Long, repository: SyntaraRepository) = object : ViewModelProvider.Factory {
+            /** Instantiates [ControlTestViewModel] for the given [deckId] and [repository]. */
             @Suppress("UNCHECKED_CAST")
             override fun <T : ViewModel> create(modelClass: Class<T>): T =
                 ControlTestViewModel(deckId, repository) as T

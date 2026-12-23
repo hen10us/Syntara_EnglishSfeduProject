@@ -64,6 +64,9 @@ val OnErrorDark = Color(0xFF5F0B0B)
 val ErrorContainerDark = Color(0xFF7F1D1D)
 val OnErrorContainerDark = Color(0xFFFEE2E2)
 
+/**
+ * Extended semantic color tokens beyond the standard Material 3 color scheme.
+ */
 @Immutable
 data class LexiExtendedColors(
     val success: Color,
@@ -81,6 +84,7 @@ data class LexiExtendedColors(
     val heroEnd: Color
 )
 
+/** Extended semantic colors for the light theme. */
 val LightLexiExtendedColors = LexiExtendedColors(
     success = Color(0xFF15803D),
     onSuccess = Color(0xFFFFFFFF),
@@ -97,6 +101,7 @@ val LightLexiExtendedColors = LexiExtendedColors(
     heroEnd = Color(0xFF145369)
 )
 
+/** Extended semantic colors for the OLED-friendly dark theme. */
 val DarkLexiExtendedColors = LexiExtendedColors(
     success = Color(0xFF4ADE80),
     onSuccess = Color(0xFF052E16),
@@ -113,4 +118,5 @@ val DarkLexiExtendedColors = LexiExtendedColors(
     heroEnd = Color(0xFF123B4D)
 )
 
+/** CompositionLocal providing the active [LexiExtendedColors] palette. */
 val LocalLexiColors = staticCompositionLocalOf { LightLexiExtendedColors }

@@ -59,6 +59,7 @@ import ru.sfedu.syntara.ui.components.EmptyStateCard
 import ru.sfedu.syntara.ui.components.LevelTagChip
 import ru.sfedu.syntara.ui.theme.LexiTheme
 
+/** Displays the letter-tile word-building exercise with CEFR and difficulty filters, hint controls, and completion summary. */
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 fun WordBuilderScreen(

@@ -16,6 +16,7 @@ import java.util.zip.GZIPInputStream
 import java.util.zip.GZIPOutputStream
 import java.util.zip.Inflater
 
+/** Legacy single-link encoding result including card inclusion counts and truncation status. */
 data class ShareLinkResult(
     val deepLink: String,
     val includedCards: Int,
@@ -24,6 +25,7 @@ data class ShareLinkResult(
     val payloadLength: Int
 )
 
+/** Single scannable QR code segment belonging to a full or multi-part deck share package. */
 data class QrShareChunk(
     val partIndex: Int,
     val totalParts: Int,
@@ -35,6 +37,7 @@ data class QrShareChunk(
     val payloadLength: Int
 )
 
+/** Complete QR sharing bundle containing the full deep link, QR chunks, and an optional compact single QR link. */
 data class QrSharePackage(
     val fullDeepLink: String,
     val chunks: List<QrShareChunk>,
@@ -45,12 +48,15 @@ data class QrSharePackage(
     val isMultiPart: Boolean get() = chunks.size > 1
 }
 
+/** Decoded representation of a `syntara://import` deep link payload. */
 sealed interface DecodedShareLink {
+    /** Complete self-contained content pack decoded directly from a single link or QR code. */
     data class InlinePack(
         val pack: ParsedContentPack,
         val rawPackJson: String
     ) : DecodedShareLink
 
+    /** One indexed fragment of a multi-part QR deck transfer awaiting assembly. */
     data class PartialPack(
         val shareId: String,
         val partIndex: Int,
@@ -59,11 +65,13 @@ sealed interface DecodedShareLink {
         val rawPackJson: String
     ) : DecodedShareLink
 
+    /** Reference to an external HTTPS content pack URL to download and import. */
     data class RemotePackUrl(
         val url: String
     ) : DecodedShareLink
 }
 
+/** Progress snapshot of a multi-part QR deck import, including received/missing part indices and merged cards. */
 data class MultiPartCollectSnapshot(
     val shareId: String,
     val deckTitle: String,
@@ -84,6 +92,7 @@ class MultiPartShareAssembler {
     private var expectedTotalParts: Int = 0
     private val partsByIndex = LinkedHashMap<Int, ParsedContentPack>()
 
+    /** Records a scanned partial chunk, resetting previous state if a different share session starts. */
     fun accept(part: DecodedShareLink.PartialPack): MultiPartCollectSnapshot {
         if (activeShareId != part.shareId || expectedTotalParts != part.totalParts) {
             activeShareId = part.shareId
@@ -94,11 +103,13 @@ class MultiPartShareAssembler {
         return buildSnapshot()
     }
 
+    /** Returns the current merged progress snapshot, or `null` if no parts have been collected yet. */
     fun currentSnapshot(): MultiPartCollectSnapshot? {
         if (activeShareId == null || partsByIndex.isEmpty()) return null
         return buildSnapshot()
     }
 
+    /** Clears all accumulated partial QR scan state. */
     fun reset() {
         activeShareId = null
         expectedTotalParts = 0
@@ -349,6 +360,7 @@ object DeckShareCodec {
         )
     }
 
+    /** Wraps a validated HTTPS pack URL into a `syntara://import?url=...` deep link. */
     fun encodeRemotePackLink(httpsUrl: String): String {
         val cleanUrl = httpsUrl.trim()
         val uri = runCatching { URI(cleanUrl) }.getOrNull()
@@ -360,6 +372,7 @@ object DeckShareCodec {
         return "$SCHEME://$HOST_IMPORT?url=$encoded"
     }
 
+    /** Decodes a v2 inline/multi-part, legacy v1 gzip, or remote HTTPS `syntara://import` deep link. */
     fun decodeDeepLink(uriString: String): DecodedShareLink {
         val trimmed = extractShareLink(uriString) ?: uriString.trim()
         val uri = runCatching { URI(trimmed) }.getOrNull()

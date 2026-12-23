@@ -84,6 +84,7 @@ import ru.sfedu.syntara.ui.components.StatusBadge
 private val PartOfSpeechOptions = listOf("noun", "verb", "adj", "adv", "phrase")
 private val CardLevelOptions = listOf("A1", "A2", "B1", "B2", "C1")
 
+/** Displays the contents of a single deck with progress summary, training shortcuts, search/status filters, and card management. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DeckDetailScreen(
@@ -227,6 +228,9 @@ fun DeckDetailScreen(
                 }
 
                 if (state.allCardsCount > 0) {
+                    val canBuildWords = state.allCards.any { card ->
+                        card.english.lowercase().count { it in 'a'..'z' } in 2..14
+                    }
                     item(key = "training_launchers") {
                         LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             item(key = "m_flash") {
@@ -245,21 +249,25 @@ fun DeckDetailScreen(
                                     modifier = Modifier.defaultMinSize(minHeight = 44.dp)
                                 )
                             }
-                            item(key = "m_builder") {
-                                AssistChip(
-                                    onClick = { onStartTraining(TrainingMode.WORD_BUILDER, deck.id) },
-                                    label = { Text("Сбор слова") },
-                                    leadingIcon = { Icon(Icons.Rounded.Abc, null, Modifier.size(18.dp)) },
-                                    modifier = Modifier.defaultMinSize(minHeight = 44.dp)
-                                )
+                            if (canBuildWords) {
+                                item(key = "m_builder") {
+                                    AssistChip(
+                                        onClick = { onStartTraining(TrainingMode.WORD_BUILDER, deck.id) },
+                                        label = { Text("Сбор слова") },
+                                        leadingIcon = { Icon(Icons.Rounded.Abc, null, Modifier.size(18.dp)) },
+                                        modifier = Modifier.defaultMinSize(minHeight = 44.dp)
+                                    )
+                                }
                             }
-                            item(key = "m_match") {
-                                AssistChip(
-                                    onClick = { onStartTraining(TrainingMode.MATCH_PAIRS, deck.id) },
-                                    label = { Text("Пары") },
-                                    leadingIcon = { Icon(Icons.AutoMirrored.Rounded.CompareArrows, null, Modifier.size(18.dp)) },
-                                    modifier = Modifier.defaultMinSize(minHeight = 44.dp)
-                                )
+                            if (state.allCardsCount >= 2) {
+                                item(key = "m_match") {
+                                    AssistChip(
+                                        onClick = { onStartTraining(TrainingMode.MATCH_PAIRS, deck.id) },
+                                        label = { Text("Пары") },
+                                        leadingIcon = { Icon(Icons.AutoMirrored.Rounded.CompareArrows, null, Modifier.size(18.dp)) },
+                                        modifier = Modifier.defaultMinSize(minHeight = 44.dp)
+                                    )
+                                }
                             }
                             item(key = "m_listen") {
                                 AssistChip(

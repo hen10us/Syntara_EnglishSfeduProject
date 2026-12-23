@@ -219,5 +219,6 @@ object GrammarCatalog {
         )
     )
 
+    /** Finds a built-in grammar topic by its unique [topicId], or returns `null` if absent. */
     fun findById(topicId: String): GrammarTopic? = topics.firstOrNull { it.id == topicId }
 }

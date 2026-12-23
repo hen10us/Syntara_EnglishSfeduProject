@@ -9,6 +9,7 @@ import ru.sfedu.syntara.domain.model.CefrLevel
 import ru.sfedu.syntara.domain.model.SpeechAccent
 import ru.sfedu.syntara.domain.model.ThemePreference
 
+/** SharedPreferences-backed reactive store for user study settings, AI config, and content metadata. */
 class UserPreferencesStore(context: Context) {
     private val prefs = context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
 
@@ -39,22 +40,26 @@ class UserPreferencesStore(context: Context) {
     private val _aiApiKey = MutableStateFlow(prefs.getString(KEY_AI_API_KEY, "").orEmpty())
     val aiApiKey: StateFlow<String> = _aiApiKey.asStateFlow()
 
+    /** Persists and emits the selected app [ThemePreference]. */
     fun setThemePreference(preference: ThemePreference) {
         prefs.edit().putString(KEY_THEME, preference.name).apply()
         _themePreference.value = preference
     }
 
+    /** Persists and emits the daily word review goal, clamped to the range 5..100. */
     fun setDailyGoalWords(goal: Int) {
         val clamped = goal.coerceIn(5, 100)
         prefs.edit().putInt(KEY_DAILY_GOAL, clamped).apply()
         _dailyGoalWords.value = clamped
     }
 
+    /** Enables or disables Material You dynamic color theming. */
     fun setDynamicColor(enabled: Boolean) {
         prefs.edit().putBoolean(KEY_DYNAMIC_COLOR, enabled).apply()
         _dynamicColor.value = enabled
     }
 
+    /** Updates the learner's CEFR [level] and optionally marks placement onboarding as completed. */
     fun setUserLevel(level: CefrLevel, markPlacementCompleted: Boolean = true) {
         prefs.edit()
             .putString(KEY_USER_LEVEL, level.code)
@@ -70,17 +75,21 @@ class UserPreferencesStore(context: Context) {
         }
     }
 
+    /** Returns the highest bundled asset content pack version applied to the local database. */
     fun getContentPackVersion(): Int = prefs.getInt(KEY_CONTENT_PACK_VERSION, 0)
 
+    /** Persists the applied bundled asset content pack [version]. */
     fun setContentPackVersion(version: Int) {
         prefs.edit().putInt(KEY_CONTENT_PACK_VERSION, version).apply()
     }
 
+    /** Persists and emits the preferred TTS [SpeechAccent]. */
     fun setSpeechAccent(accent: SpeechAccent) {
         prefs.edit().putString(KEY_SPEECH_ACCENT, accent.code).apply()
         _speechAccent.value = accent
     }
 
+    /** Records that remote content pack [packId] at [version] has been installed locally. */
     fun markRemotePackInstalled(packId: String, version: Int) {
         val updated = _installedRemotePacks.value.toMutableMap().apply {
             this[packId.trim()] = version
@@ -90,19 +99,23 @@ class UserPreferencesStore(context: Context) {
         _installedRemotePacks.value = updated
     }
 
+    /** Persists and emits the selected [AiProvider] for AI deck generation. */
     fun setAiProvider(provider: AiProvider) {
         prefs.edit().putString(KEY_AI_PROVIDER, provider.code).apply()
         _aiProvider.value = provider
     }
 
+    /** Persists and emits the trimmed user-supplied API key for external AI providers. */
     fun setAiApiKey(apiKey: String) {
         val cleaned = apiKey.trim()
         prefs.edit().putString(KEY_AI_API_KEY, cleaned).apply()
         _aiApiKey.value = cleaned
     }
 
+    /** Returns the word card ID currently displayed by the home screen widget, or `-1L` if unset. */
     fun getWidgetCardId(): Long = prefs.getLong(KEY_WIDGET_CARD_ID, -1L)
 
+    /** Persists the word [cardId] displayed by the home screen widget. */
     fun setWidgetCardId(cardId: Long) {
         prefs.edit().putLong(KEY_WIDGET_CARD_ID, cardId).apply()
     }
@@ -128,6 +141,7 @@ class UserPreferencesStore(context: Context) {
             .getOrDefault(ThemePreference.SYSTEM)
     }
 
+    /** SharedPreferences file name, preference keys, and default values. */
     companion object {
         private const val PREFS_NAME = "syntara_user_prefs"
         private const val KEY_THEME = "theme_preference"

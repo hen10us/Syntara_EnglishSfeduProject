@@ -6,8 +6,10 @@ package ru.sfedu.syntara.data.content
  */
 object MiniJson {
 
+    /** Parses a JSON string into Kotlin primitives, [List], [Map], or `null`. */
     fun parse(source: String): Any? = Parser(source).parseRoot()
 
+    /** Serializes a Kotlin value graph into JSON with the specified [indent] width (`0` for compact output). */
     fun stringify(value: Any?, indent: Int = 2): String = buildString {
         writeValue(this, value, indent, 0)
     }
@@ -76,6 +78,7 @@ object MiniJson {
     private class Parser(private val text: String) {
         private var pos = 0
 
+        /** Parses the root JSON value and ensures no trailing non-whitespace characters remain. */
         fun parseRoot(): Any? {
             skipWhitespace()
             val v = parseValue()

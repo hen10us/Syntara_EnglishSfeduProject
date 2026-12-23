@@ -51,6 +51,9 @@ import ru.sfedu.syntara.ui.components.AnimatedLinearProgress
 import ru.sfedu.syntara.ui.components.LevelTagChip
 import ru.sfedu.syntara.ui.theme.LexiTheme
 
+/**
+ * Onboarding screen guiding the user through CEFR level selection or the 10-question placement test.
+ */
 @Composable
 fun PlacementTestScreen(
     viewModel: PlacementTestViewModel,

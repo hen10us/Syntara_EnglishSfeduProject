@@ -93,6 +93,7 @@ object QrCodeHelper {
         )
     }
 
+    /** Generates an Android [Bitmap] containing the pixel-aligned QR code for [content]. */
     fun generateQrBitmap(content: String, sizePx: Int = 960): Bitmap {
         val raster = renderQrRaster(content = content, targetSizePx = sizePx)
         return Bitmap.createBitmap(raster.pixels, raster.width, raster.height, Bitmap.Config.ARGB_8888)
@@ -121,6 +122,7 @@ object QrCodeHelper {
         return null
     }
 
+    /** Decodes a QR payload from an Android [Bitmap], handling hardware bitmaps and high-resolution downscaling. */
     fun decodeQrFromBitmap(source: Bitmap): String? {
         // Ensure ARGB_8888 readable pixels even for hardware-backed bitmaps
         val softwareBitmap = if (source.config == Bitmap.Config.HARDWARE) {

@@ -67,6 +67,9 @@ import ru.sfedu.syntara.domain.model.Deck
 import ru.sfedu.syntara.domain.model.WordCard
 import ru.sfedu.syntara.ui.theme.LexiTheme
 
+/**
+ * Modal bottom sheet for sharing a vocabulary deck via single/multi-part QR codes, PNG image, deep link, or JSON export.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ShareDeckBottomSheet(
@@ -389,6 +392,9 @@ fun ShareDeckBottomSheet(
     }
 }
 
+/**
+ * Confirmation dialog previewing an imported content pack and tracking multi-part QR assembly progress.
+ */
 @Composable
 fun ImportPackPreviewDialog(
     pack: ParsedContentPack,

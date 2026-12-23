@@ -13,6 +13,9 @@ enum class CefrLevel(val code: String, val titleRu: String, val order: Int) {
     C1("C1", "Продвинутый", 5);
 
     companion object {
+        /**
+         * Resolves a CEFR level from its string code, defaulting to [A1] if unrecognized.
+         */
         fun fromCode(raw: String?): CefrLevel =
             entries.firstOrNull { it.code.equals(raw?.trim(), ignoreCase = true) } ?: A1
     }
@@ -74,6 +77,9 @@ enum class AiProvider(
     );
 
     companion object {
+        /**
+         * Resolves an [AiProvider] from its serialized code, defaulting to [FREE_AUTO] if unknown.
+         */
         fun fromCode(raw: String?): AiProvider =
             entries.firstOrNull { it.code.equals(raw?.trim(), ignoreCase = true) } ?: FREE_AUTO
     }
@@ -87,6 +93,9 @@ enum class SpeechAccent(val code: String, val labelRu: String, val badge: String
     UK("UK", "Британский (UK)", "UK");
 
     companion object {
+        /**
+         * Resolves a [SpeechAccent] from its code, defaulting to [US] if unrecognized.
+         */
         fun fromCode(raw: String?): SpeechAccent =
             entries.firstOrNull { it.code.equals(raw?.trim(), ignoreCase = true) } ?: US
     }
@@ -113,6 +122,9 @@ enum class ThemePreference(val titleRu: String) {
     DARK("Тёмная")
 }
 
+/**
+ * Domain model representing a vocabulary deck and its visual metadata.
+ */
 @Immutable
 data class Deck(
     val id: Long = 0L,
@@ -125,6 +137,9 @@ data class Deck(
     val createdAt: Long = System.currentTimeMillis()
 )
 
+/**
+ * Pairs a [Deck] with aggregated card counts across learning statuses and due reviews.
+ */
 @Immutable
 data class DeckWithStats(
     val deck: Deck,
@@ -138,6 +153,9 @@ data class DeckWithStats(
         get() = if (totalCards == 0) 0f else learnedCards.toFloat() / totalCards.toFloat()
 }
 
+/**
+ * Vocabulary flashcard storing lexical details alongside SM-2 spaced-repetition state.
+ */
 @Immutable
 data class WordCard(
     val id: Long = 0L,
@@ -159,6 +177,9 @@ data class WordCard(
     val createdAt: Long = System.currentTimeMillis()
 )
 
+/**
+ * Record of a completed training or assessment session with accuracy and duration metrics.
+ */
 @Immutable
 data class TrainingSession(
     val id: Long = 0L,
@@ -174,6 +195,9 @@ data class TrainingSession(
         get() = if (totalQuestions == 0) 0 else ((correctAnswers * 100f) / totalQuestions).toInt()
 }
 
+/**
+ * Aggregated study activity metrics for a single calendar day (`yyyy-MM-dd`).
+ */
 @Immutable
 data class DailyActivity(
     val dateKey: String, // yyyy-MM-dd
@@ -183,12 +207,18 @@ data class DailyActivity(
     val totalAnswers: Int
 )
 
+/**
+ * Bilingual example sentence pair illustrating a grammar rule.
+ */
 @Immutable
 data class GrammarExample(
     val english: String,
     val russian: String
 )
 
+/**
+ * Structured grammar reference article with rules, formula, examples, and bookmark state.
+ */
 @Immutable
 data class GrammarTopic(
     val id: String,
@@ -204,6 +234,9 @@ data class GrammarTopic(
     val isBookmarked: Boolean = false
 )
 
+/**
+ * Snapshot of overall learning progress, review backlog, accuracy, and daily streak metrics.
+ */
 @Immutable
 data class ProgressOverview(
     val totalWords: Int = 0,

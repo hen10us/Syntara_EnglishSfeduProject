@@ -15,6 +15,9 @@ import ru.sfedu.syntara.domain.model.CefrLevel
 import ru.sfedu.syntara.domain.model.DeckWithStats
 import ru.sfedu.syntara.domain.model.ProgressOverview
 
+/**
+ * Immutable UI state snapshot for the home dashboard screen.
+ */
 @Immutable
 data class HomeUiState(
     val isLoading: Boolean = true,
@@ -23,6 +26,9 @@ data class HomeUiState(
     val decks: List<DeckWithStats> = emptyList()
 )
 
+/**
+ * ViewModel supplying progress overview, user CEFR level, and deck statistics for [HomeScreen].
+ */
 class HomeViewModel(
     private val repository: SyntaraRepository,
     private val preferences: UserPreferencesStore
@@ -51,11 +57,14 @@ class HomeViewModel(
         initialValue = HomeUiState()
     )
 
+    /** Factory helpers for constructing [HomeViewModel]. */
     companion object {
+        /** Creates a [ViewModelProvider.Factory] for [HomeViewModel]. */
         fun factory(
             repository: SyntaraRepository,
             preferences: UserPreferencesStore
         ) = object : ViewModelProvider.Factory {
+            /** Instantiates [HomeViewModel] with the supplied dependencies. */
             @Suppress("UNCHECKED_CAST")
             override fun <T : ViewModel> create(modelClass: Class<T>): T =
                 HomeViewModel(repository, preferences) as T

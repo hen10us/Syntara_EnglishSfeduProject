@@ -71,6 +71,9 @@ import java.util.Locale
 
 private val DailyGoalOptions = listOf(10, 15, 25, 40)
 
+/**
+ * User profile screen displaying KPI metrics, 7-day activity chart, mastery breakdown, settings, and session history.
+ */
 @Composable
 fun ProfileScreen(
     viewModel: ProfileViewModel,

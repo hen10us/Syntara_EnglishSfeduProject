@@ -15,6 +15,7 @@ import ru.sfedu.syntara.domain.engine.SpacedRepetitionEngine
 import ru.sfedu.syntara.domain.model.TrainingMode
 import ru.sfedu.syntara.domain.model.WordCard
 
+/** Represents a multiple-choice question with the target [WordCard], shuffled [options], and the [correctOption]. */
 @Immutable
 data class ChoiceQuestion(
     val card: WordCard,
@@ -22,6 +23,7 @@ data class ChoiceQuestion(
     val correctOption: String
 )
 
+/** Immutable UI state for [MultipleChoiceScreen], tracking questions, active selection, score, and completion. */
 @Immutable
 data class MultipleChoiceUiState(
     val isLoading: Boolean = true,
@@ -38,6 +40,7 @@ data class MultipleChoiceUiState(
     val progress: Float get() = if (questions.isEmpty()) 0f else currentIndex.toFloat() / questions.size.toFloat()
 }
 
+/** Drives multiple-choice translation sessions, distractor generation, answer evaluation, and progress persistence. */
 class MultipleChoiceViewModel(
     private val deckId: Long,
     private val repository: SyntaraRepository
@@ -53,6 +56,7 @@ class MultipleChoiceViewModel(
         loadSession()
     }
 
+    /** Loads prioritized cards and builds shuffled four-option translation questions for a new session. */
     fun loadSession() {
         viewModelScope.launch {
             _uiState.value = MultipleChoiceUiState(isLoading = true)
@@ -87,6 +91,7 @@ class MultipleChoiceViewModel(
         }
     }
 
+    /** Evaluates the chosen translation [option] for the current question and records its SM-2 review outcome. */
     fun selectOption(option: String) {
         val state = _uiState.value
         if (state.isAnswered) return
@@ -107,6 +112,7 @@ class MultipleChoiceViewModel(
         }
     }
 
+    /** Advances to the next question or finalizes and persists the completed multiple-choice session. */
     fun nextQuestion() {
         val state = _uiState.value
         if (!state.isAnswered) return
@@ -143,8 +149,11 @@ class MultipleChoiceViewModel(
         }
     }
 
+    /** Provides factory construction helpers for [MultipleChoiceViewModel]. */
     companion object {
+        /** Creates a [ViewModelProvider.Factory] for [MultipleChoiceViewModel] scoped to [deckId]. */
         fun factory(deckId: Long, repository: SyntaraRepository) = object : ViewModelProvider.Factory {
+            /** Instantiates [MultipleChoiceViewModel] with the configured deck ID and repository. */
             @Suppress("UNCHECKED_CAST")
             override fun <T : ViewModel> create(modelClass: Class<T>): T =
                 MultipleChoiceViewModel(deckId, repository) as T

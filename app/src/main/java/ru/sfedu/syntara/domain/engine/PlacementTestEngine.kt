@@ -3,6 +3,9 @@ package ru.sfedu.syntara.domain.engine
 import androidx.compose.runtime.Immutable
 import ru.sfedu.syntara.domain.model.CefrLevel
 
+/**
+ * Single multiple-choice diagnostic question calibrated to a specific [CefrLevel].
+ */
 @Immutable
 data class PlacementQuestion(
     val id: Int,
@@ -13,6 +16,9 @@ data class PlacementQuestion(
     val correctOption: String
 )
 
+/**
+ * Outcome of the placement test, including the detected [CefrLevel] and raw/weighted scores.
+ */
 @Immutable
 data class PlacementResult(
     val detectedLevel: CefrLevel,
@@ -110,6 +116,9 @@ object PlacementTestEngine {
         )
     )
 
+    /**
+     * Scores [answersById] weighted by CEFR difficulty and maps the total to a detected [CefrLevel].
+     */
     fun evaluate(answersById: Map<Int, String>): PlacementResult {
         var correctCount = 0
         var weightedScore = 0

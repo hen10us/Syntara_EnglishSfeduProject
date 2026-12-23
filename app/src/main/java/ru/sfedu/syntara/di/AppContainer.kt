@@ -7,6 +7,9 @@ import ru.sfedu.syntara.data.local.UserPreferencesStore
 import ru.sfedu.syntara.data.repository.SyntaraRepository
 import ru.sfedu.syntara.widget.WordOfDayWidgetProvider
 
+/**
+ * Manual dependency injection container providing lazily initialized app-wide singletons.
+ */
 class AppContainer(context: Context) {
     private val appContext = context.applicationContext
     val database: SyntaraDatabase by lazy { SyntaraDatabase.getInstance(appContext) }
